@@ -180,20 +180,9 @@ p { margin: 0; }
 .cmp-old { font-size: 24px; line-height: 1.4; color: var(--body); background: #F0EFF5; border-radius: 12px; padding: 14px 24px; }
 .cmp-new { font-size: 24px; line-height: 1.4; color: var(--ink); background: var(--purple-50); border-radius: 12px; padding: 14px 24px; }
 
-/* Needs */
-.needs { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 24px; margin-top: 44px; flex: 1; }
-.need { display: flex; flex-direction: column; gap: 14px; background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 26px 28px; box-sizing: border-box; }
-.need .ltag { align-self: flex-start; font-size: 24px; font-weight: 600; line-height: 1.2; padding: 4px 14px; border-radius: 999px; }
-.need .lt0 { background: var(--blue-50); color: var(--blue-ink); }
-.need .lt1 { background: var(--purple-50); color: var(--purple-ink); }
-.need .lt2 { background: var(--orange-50); color: var(--orange-ink); }
-.need .lt3 { background: #ECEBF2; color: var(--ink); }
-.need h3 { font-size: 30px; font-weight: 600; line-height: 1.2; }
-.need .need-text { font-size: 24px; line-height: 1.4; color: var(--body); }
-
 /* Motion */
 @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
-.lane, .arrow, .need, .dim, .ent, .ccard, .cgroup, .pcard { animation: rise 500ms ease-out both; animation-delay: calc(var(--i, 0) * 120ms); }
+.lane, .arrow, .dim, .ent, .ccard, .cgroup, .pcard { animation: rise 500ms ease-out both; animation-delay: calc(var(--i, 0) * 120ms); }
 
 .arrow { background: none; color: var(--purple); display: block; }
 .xi { display: block; flex: none; }
@@ -211,7 +200,7 @@ p { margin: 0; }
 <aside>Esta presentación muestra, a alto nivel, cómo fluye la información entre los tres productos. Se lee de izquierda a derecha: la configuración define qué se busca, las fuentes de datos traen vacantes, empresas, decisores y talento, Solvo Platform procesa y guarda todo en un solo lugar, y los equipos de Ventas y Talent Acquisition lo consumen por aplicaciones web, correo y exports.</aside>
 </section>
 <section id="comparacion" lang="es" data-transition="fade">
-<p class="eyebrow">Estrategia</p>
+<p class="eyebrow">Necesidades de negocio y estrategia</p>
 <h2 class="title">Modelo actual y nuevo sistema</h2>
 <div class="cmp">
 <div class="cmp-corner"></div>
@@ -234,53 +223,6 @@ p { margin: 0; }
 <p class="cmp-new">Estructurada y centralizada en una base única para todas las fuentes y países, integrada con CRM y ATS.</p>
 </div>
 <aside>Comparación a nivel de negocio entre el modelo actual y el nuevo sistema. Hoy las vacantes salen de una sola fuente, Indeed, en EE. UU. y España. Cada estado de EE. UU. se recorre un solo día por semana con una ventana de un día, por eso se ve cerca de una quinta parte de lo que se publica en cada ciudad; el nuevo sistema busca en todas las ciudades del trigger cada día que se activa. Hoy cada caso de uso es un flujo propio, y sumar una fuente o un país implica rehacerlo; en el nuevo sistema son servicios independientes que se combinan por configuración. Por último, la información ya está estructurada y centralizada en Solvo Platform; el nuevo sistema mantiene esa base única para todas las fuentes y países y la integra con CRM y ATS, que hoy solo reciben exports de archivo.</aside>
-</section>
-<section id="necesidades" lang="es" data-transition="fade">
-<p class="eyebrow">Estrategia</p>
-<h2 class="title">Necesidades de cada capa</h2>
-<div class="needs">
-<div class="need" style="--i:0">
-<p class="ltag lt0">0 · Configuración</p>
-<h3>Configuración sin desarrollo</h3>
-<p class="need-text">Nuevos países, portales y triggers se habilitan por configuración, sin rehacer flujos.</p>
-</div>
-<div class="need" style="--i:1">
-<p class="ltag lt1">1 · Fuentes de datos</p>
-<h3>Nuevas fuentes de vacantes</h3>
-<p class="need-text">Incorporación de portales y proveedores de vacantes como servicios independientes.</p>
-</div>
-<div class="need" style="--i:2">
-<p class="ltag lt1">1 · Fuentes de datos</p>
-<h3>Procesamiento en paralelo</h3>
-<p class="need-text">Solicitudes y servicios simultáneos para crecer en volumen sin alargar los tiempos.</p>
-</div>
-<div class="need" style="--i:3">
-<p class="ltag lt2">2 · Núcleo</p>
-<h3>Base de datos centralizada</h3>
-<p class="need-text">Vacantes, empresas, contactos y talento humano en una sola base.</p>
-</div>
-<div class="need" style="--i:4">
-<p class="ltag lt2">2 · Núcleo</p>
-<h3>Información estructurada</h3>
-<p class="need-text">Localización, rol, salario, fechas, modalidad e industria normalizados para el análisis.</p>
-</div>
-<div class="need" style="--i:5">
-<p class="ltag lt2">2 · Núcleo</p>
-<h3>Control de consumo y costos</h3>
-<p class="need-text">Consumo y costo de cada servicio por país, proveedor y trigger.</p>
-</div>
-<div class="need" style="--i:6">
-<p class="ltag lt3">3 · Consumo</p>
-<h3>Interoperabilidad</h3>
-<p class="need-text">Exportación e integración con plataformas externas como CRM y ATS.</p>
-</div>
-<div class="need" style="--i:7">
-<p class="ltag lt3">3 · Consumo</p>
-<h3>Análisis de datos</h3>
-<p class="need-text">Diagramas de tendencia, modelos predictivos y lectura de mercados por país, rol e industria.</p>
-</div>
-</div>
-<aside>Antes de ver la arquitectura, estas son las necesidades que la guían, ordenadas por la capa que las resuelve. En configuración: habilitar países, portales y triggers sin desarrollo nuevo. En fuentes de datos: sumar portales y proveedores de vacantes, y procesar en paralelo para crecer en volumen. En el núcleo: una base centralizada con vacantes, empresas, contactos y talento humano; información estructurada (localización, rol, salario, fechas, modalidad e industria) lista para el análisis; y control del consumo y el costo de cada servicio. En consumo: interoperabilidad con plataformas externas como CRM y ATS, y análisis de datos para tendencias, modelos predictivos y lectura de mercados.</aside>
 </section>
 <section id="mapa" lang="es" data-transition="fade">
 <h2 class="title">Arquitectura de la información</h2>
