@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visión estratégica — Prospect Engine, Solvo Platform y Recruiter Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Open+Sans:wght@400;600;700&display=swap">
+<style>
+* { margin: 0 }
+html, body { height: 100%; }
+body { font: 32px/1.2 sans-serif; background: #1A1838; overflow: hidden; }
+h1 { font-size: 96px; font-weight: 600 } h2 { font-size: 64px; font-weight: 600 } h3 { font-size: 44px; font-weight: 600 }
+table { width: 100%; border-collapse: separate; border-spacing: 0; border: solid #26292B22; border-width: 2px 0 0 2px }
+th, td { padding: .35em .6em; text-align: left; border: solid #26292B22; border-width: 0 2px 2px 0 }
+th { font-weight: 700 }
+.stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform: translate(-50%, -50%) scale(var(--s, 0.5)); }
+.stage > section { position: absolute; inset: 0; width: 1920px; height: 1080px; box-sizing: border-box; overflow: hidden; visibility: hidden; }
+.stage > section.on { visibility: visible; }
+.stage > section:not(.on) * { animation: none !important; }
+aside { display: none; }
+#notes { position: fixed; left: 0; right: 0; bottom: 0; max-height: 30vh; overflow: auto; background: #F9F9F9; color: #26292B; font: 16px/1.5 'Open Sans', Arial, sans-serif; padding: 16px 24px; border-top: 4px solid #775AE5; display: none; }
+body.notes #notes { display: block; }
+#hint { position: fixed; right: 16px; bottom: 12px; color: #CFCCE6; font: 13px 'Open Sans', Arial, sans-serif; opacity: .7; }
+body.notes #hint { display: none; }
+@media print {
+  @page { size: 1920px 1080px; margin: 0 }
+  html, body { height: auto; overflow: visible; background: none; }
+  .stage { position: static; transform: none; width: auto; height: auto; }
+  .stage > section { position: relative; visibility: visible; page-break-after: always; break-after: page; }
+  .stage > section * { animation: none !important; }
+  #notes, #hint { display: none !important; }
+}
+
+/* ---- estilos del deck (Solvo GenAI) ---- */
+:root {
+  --ink: #1A1838;
+  --body: #47445F;
+  --muted: #625F7D;
+  --bg: #F8F7FC;
+  --card: #FEFEFF;
+  --line: #E2DFEF;
+  --purple: #775AE5;
+  --purple-ink: #5038B3;
+  --purple-50: #F0ECFD;
+  --orange: #F19556;
+  --orange-ink: #A0531E;
+  --orange-50: #FEF3EC;
+  --blue: #3869E0;
+  --blue-ink: #2D55C4;
+  --blue-50: #EBF0FC;
+  --dark: #1A1838;
+  --dark-card: #27234F;
+  --on-dark: #CFCCE6;
+  --light-text: #FBFAFF;
+}
+
+section {
+  padding: 128px;
+  box-sizing: border-box;
+  background: var(--bg);
+  font-family: 'Open Sans', Arial, sans-serif;
+  color: var(--body);
+  display: flex;
+  flex-direction: column;
+}
+h1, h2, h3 { font-family: 'Poppins', Arial, sans-serif; color: var(--ink); margin: 0; }
+p { margin: 0; }
+
+.eyebrow { font-family: 'Poppins', Arial, sans-serif; font-size: 24px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--purple-ink); line-height: 1.3; margin-bottom: 12px; }
+.title { font-size: 56px; font-weight: 600; line-height: 1.15; }
+.lead { font-size: 28px; line-height: 1.4; margin-top: 16px; max-width: 1500px; color: var(--body); }
+.note { font-size: 24px; line-height: 1.4; color: var(--muted); margin-top: 24px; }
+
+/* Cover */
+.cover { background: var(--blue); justify-content: flex-end; }
+.cover-bg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+.cover-logo { position: absolute; left: 128px; top: 112px; width: 262px; height: 90px; object-fit: contain; }
+.cover-eyebrow { font-family: 'Poppins', Arial, sans-serif; font-size: 24px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--light-text); }
+.cover-title { font-size: 80px; font-weight: 700; line-height: 1.1; color: var(--light-text); max-width: 1320px; margin-top: 20px; }
+.cover-sub { font-size: 32px; line-height: 1.4; color: var(--light-text); margin-top: 32px; max-width: 1200px; }
+
+/* Overview flow */
+.flow { display: flex; gap: 16px; margin-top: 32px; height: 628px; }
+.lane { display: flex; flex-direction: column; gap: 10px; flex: none; }
+.l0 { width: 280px; }
+.l1 { width: 392px; }
+.l2 { width: 344px; }
+.l3 { width: 408px; }
+.lane-head { border-top: 6px solid var(--purple); padding-top: 10px; height: 80px; box-sizing: border-box; flex: none; }
+.hd-blue { border-top-color: var(--blue); }
+.hd-purple { border-top-color: var(--purple); }
+.hd-orange { border-top-color: var(--orange); }
+.hd-ink { border-top-color: var(--ink); }
+.lane-num { font-family: 'Poppins', Arial, sans-serif; font-size: 24px; font-weight: 600; color: var(--ink); line-height: 1.3; }
+.lane-sub { font-size: 24px; line-height: 1.3; color: var(--muted); }
+.node { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; background: var(--card); border: 2px solid var(--line); border-radius: 12px; padding: 12px 16px; box-sizing: border-box; }
+.node h3 { font-size: 26px; font-weight: 600; line-height: 1.25; }
+.node .nt { font-size: 24px; line-height: 1.3; color: var(--body); }
+.node-blue { border-left: 6px solid var(--blue); }
+.node-purple { border-left: 6px solid var(--purple); }
+.group { font-family: 'Poppins', Arial, sans-serif; font-size: 24px; font-weight: 600; line-height: 1.3; color: var(--purple-ink); flex: none; }
+.group-blue { color: var(--blue-ink); }
+.core { flex: 1; display: flex; flex-direction: column; gap: 18px; background: var(--orange-50); border: 3px solid var(--orange); border-radius: 16px; padding: 20px 18px; box-sizing: border-box; }
+.core h3 { font-size: 32px; font-weight: 700; line-height: 1.2; }
+.core .ct { font-size: 24px; line-height: 1.3; color: var(--body); }
+.core b { color: var(--orange-ink); }
+.arrow { align-self: center; width: 48px; height: 24px; background: var(--purple); flex: none; }
+.brackets { display: flex; gap: 80px; margin-top: 16px; }
+.bk { border-top: 3px solid var(--ink); padding-top: 10px; font-size: 24px; line-height: 1.3; font-weight: 600; color: var(--ink); flex: none; }
+.bA { width: 752px; }
+.bB { width: 344px; }
+.bC { width: 408px; }
+
+/* Configuration dimensions */
+.dims { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 24px; margin-top: 48px; flex: 1; }
+.dim { display: flex; flex-direction: column; gap: 16px; background: var(--card); border: 2px solid var(--line); border-top: 6px solid var(--blue); border-radius: 16px; padding: 32px; box-sizing: border-box; }
+.dim .xi { width: 48px; height: 48px; color: var(--blue); }
+.dim h3 { font-size: 32px; font-weight: 600; line-height: 1.2; }
+.dim .dim-text { font-size: 26px; line-height: 1.4; color: var(--body); }
+.dim .dim-label { margin-top: auto; padding-top: 16px; border-top: 2px solid var(--line); font-family: 'Poppins', Arial, sans-serif; font-size: 24px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--blue-ink); }
+.dim .dim-ex { font-size: 24px; line-height: 1.4; color: var(--ink); }
+
+/* Triggers table */
+.tbl { width: 100%; margin-top: 36px; font-family: 'Open Sans', Arial, sans-serif; font-size: 24px; color: var(--body); }
+.tbl thead tr { background: var(--purple-50); }
+.tbl th { color: var(--ink); font-weight: 700; text-align: left; }
+.tbl td.tn { color: var(--ink); font-weight: 700; }
+
+/* Entities */
+.ents { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 24px; margin-top: 40px; flex: 1; }
+.ent { display: flex; flex-direction: column; gap: 14px; background: var(--card); border: 2px solid var(--line); border-top: 6px solid var(--purple); border-radius: 16px; padding: 28px 30px; box-sizing: border-box; }
+.ent-ta { border-top-color: var(--blue); }
+.ent .tag { align-self: flex-start; font-size: 24px; font-weight: 600; line-height: 1.2; padding: 4px 14px; border-radius: 999px; background: var(--purple-50); color: var(--purple-ink); }
+.ent .tag-ta { background: var(--blue-50); color: var(--blue-ink); }
+.ent h3 { font-size: 34px; font-weight: 600; line-height: 1.2; }
+.ent .ent-desc { font-size: 24px; line-height: 1.4; color: var(--body); }
+.ent .ent-label { margin-top: 8px; padding-top: 14px; border-top: 2px solid var(--line); font-family: 'Poppins', Arial, sans-serif; font-size: 24px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+.src { margin: 0; padding-left: 30px; font-size: 24px; line-height: 1.5; color: var(--ink); }
+
+/* Core detail */
+.core-row { display: flex; gap: 48px; margin-top: 48px; flex: 1; }
+.stmt { width: 520px; flex: none; display: flex; flex-direction: column; justify-content: center; border-left: 6px solid var(--orange); padding-left: 36px; box-sizing: border-box; }
+.stmt .stmt-text { font-family: 'Poppins', Arial, sans-serif; font-size: 40px; font-weight: 600; line-height: 1.3; color: var(--ink); }
+.cgrid { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.ccard { display: flex; flex-direction: column; gap: 14px; background: var(--card); border: 2px solid var(--line); border-top: 6px solid var(--orange); border-radius: 16px; padding: 28px 32px; box-sizing: border-box; }
+.ccard .xi { width: 44px; height: 44px; color: var(--orange-ink); }
+.ccard h3 { font-size: 32px; font-weight: 600; line-height: 1.2; }
+.ccard .cc-text { font-size: 26px; line-height: 1.4; color: var(--body); }
+
+/* Consumption */
+.cons { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 40px; flex: 1; }
+.cgroup { display: flex; flex-direction: column; background: var(--card); border: 2px solid var(--line); border-top: 6px solid var(--purple); border-radius: 16px; padding: 28px 36px; box-sizing: border-box; }
+.cg-ta { border-top-color: var(--blue); }
+.cgroup .cg-title { font-size: 36px; font-weight: 600; line-height: 1.2; padding-bottom: 8px; }
+.citem { display: flex; gap: 20px; padding: 22px 0; border-top: 2px solid var(--line); }
+.citem .xi { width: 40px; height: 40px; color: var(--purple); flex: none; }
+.cg-ta .citem .xi { color: var(--blue); }
+.ci-body { display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.ci-body h3 { font-size: 28px; font-weight: 600; line-height: 1.25; }
+.ci-body .ci-text { font-size: 24px; line-height: 1.4; color: var(--body); }
+
+/* Principles (dark statement) */
+.dark { background: var(--dark); }
+.dark .eyebrow { color: var(--orange); }
+.dark .title { color: var(--light-text); }
+.pgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 48px; flex: 1; }
+.pcard { display: flex; flex-direction: column; gap: 12px; background: var(--dark-card); border-radius: 16px; padding: 32px 40px; box-sizing: border-box; }
+.pcard .pnum { font-family: 'Poppins', Arial, sans-serif; font-size: 24px; font-weight: 600; color: var(--orange); }
+.pcard h3 { font-size: 36px; font-weight: 600; line-height: 1.2; color: var(--light-text); }
+.pcard .ptext { font-size: 26px; line-height: 1.45; color: var(--on-dark); }
+
+/* Motion */
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+.lane, .arrow, .dim, .ent, .ccard, .cgroup, .pcard { animation: rise 500ms ease-out both; animation-delay: calc(var(--i, 0) * 120ms); }
+
+.arrow { background: none; color: var(--purple); display: block; }
+.xi { display: block; flex: none; }
+.cover-eyebrow, .cover-title, .cover-sub { position: relative; }
+</style>
+</head>
+<body>
+<div class="stage">
+<section id="cover" class="cover" lang="es" data-transition="fade">
+<img class="cover-bg" src="bg-blue.jpg" alt="">
+<img class="cover-logo" src="logo-white.png" alt="Solvo GenAI">
+<p class="cover-eyebrow">Visión estratégica · Diciembre 2026</p>
+<h1 class="cover-title">Prospect Engine Modular, Solvo Platform y Solvo Recruiter Platform</h1>
+<p class="cover-sub">Arquitectura de la información: configuración, fuentes de datos, núcleo y consumo</p>
+<aside>Esta presentación muestra, a alto nivel, cómo fluye la información entre los tres productos. Se lee de izquierda a derecha: la configuración define qué se busca, las fuentes de datos traen vacantes, empresas, decisores y talento, Solvo Platform procesa y guarda todo en un solo lugar, y los equipos de Ventas y Talent Acquisition lo consumen por aplicaciones web, correo y exports.</aside>
+</section>
+<section id="mapa" lang="es" data-transition="fade">
+<h2 class="title">Arquitectura de la información</h2>
+<div class="flow">
+<div class="lane l0" style="--i:0">
+<div class="lane-head hd-blue"><p class="lane-num">0 · Configuración</p><p class="lane-sub">Triggers y flujos</p></div>
+<div class="node"><h3>Mercado</h3><p class="nt">Países y ciudades</p></div>
+<div class="node"><h3>Plataformas</h3><p class="nt">Fuentes de datos</p></div>
+<div class="node"><h3>Temporalidad</h3><p class="nt">Cron o a pedido</p></div>
+<div class="node"><h3>Servicios</h3><p class="nt">Vacantes, empresas y decisores</p></div>
+</div>
+<svg class="arrow" style="--i:1" viewBox="0 0 48 24" aria-hidden="true"><path d="M0 7h29V0l19 12-19 12v-7H0z" fill="currentColor"/></svg>
+<div class="lane l1" style="--i:2">
+<div class="lane-head hd-purple"><p class="lane-num">1 · Fuentes de datos</p><p class="lane-sub">Servicios por proveedor</p></div>
+<div class="node node-purple"><h3>Vacantes</h3><p class="nt">Indeed · LinkedIn<br>Glassdoor · Tecnoempleo<br>TheirStack · Computrabajo</p></div>
+<div class="node node-purple"><h3>Empresas</h3><p class="nt">Apollo · Bright Data</p></div>
+<div class="node node-purple"><h3>Decisores</h3><p class="nt">Apollo: personas, correo y teléfono</p></div>
+<div class="node node-blue"><h3>Talento humano</h3><p class="nt">LinkedIn: perfiles open-to-work</p></div>
+</div>
+<svg class="arrow" style="--i:3" viewBox="0 0 48 24" aria-hidden="true"><path d="M0 7h29V0l19 12-19 12v-7H0z" fill="currentColor"/></svg>
+<div class="lane l2" style="--i:4">
+<div class="lane-head hd-orange"><p class="lane-num">2 · Núcleo</p><p class="lane-sub">Procesamiento y datos</p></div>
+<div class="core">
+<h3>Solvo Platform</h3>
+<p class="ct"><b>Procesa:</b> la IA normaliza y califica, con prompts por país</p>
+<p class="ct"><b>Guarda:</b> un formato único para vacantes, empresas, decisores y talento</p>
+<p class="ct"><b>Configura:</b> triggers, posiciones, prompts y roles</p>
+<p class="ct"><b>Registra:</b> ejecución y consumo de cada servicio</p>
+</div>
+</div>
+<svg class="arrow" style="--i:5" viewBox="0 0 48 24" aria-hidden="true"><path d="M0 7h29V0l19 12-19 12v-7H0z" fill="currentColor"/></svg>
+<div class="lane l3" style="--i:6">
+<div class="lane-head hd-ink"><p class="lane-num">3 · Consumo</p><p class="lane-sub">Ventas y Talent Acquisition</p></div>
+<p class="group">Ventas</p>
+<div class="node node-purple"><h3>WebApp de Ventas</h3><p class="nt">Solvo Platform</p></div>
+<div class="node node-purple"><h3>Correo a vendedores</h3><p class="nt">De clientes actuales</p></div>
+<div class="node node-purple"><h3>Export a CRM</h3></div>
+<p class="group group-blue">Talent Acquisition</p>
+<div class="node node-blue"><h3>WebApp de Reclutadores</h3><p class="nt">Solvo Recruiter Platform</p></div>
+<div class="node node-blue"><h3>Export a ATS</h3></div>
+</div>
+</div>
+<div class="brackets">
+<p class="bk bA">Prospect Engine Modular · Talent Pool Scraping</p>
+<p class="bk bB">Solvo Platform</p>
+<p class="bk bC">Solvo Platform y Solvo Recruiter Platform</p>
+</div>
+<aside>El diagrama se lee de izquierda a derecha, en cuatro capas.
+0, Configuración: cada trigger o flujo define el mercado (países y ciudades), las plataformas de donde se toman los datos, la temporalidad (cron o a pedido) y los servicios que recorre: scraping de vacantes, enriquecimiento de empresas y búsqueda de decisores.
+1, Fuentes de datos: un servicio por proveedor trae cada tipo de dato. Vacantes, empresas y decisores alimentan a Ventas; talento humano alimenta a Talent Acquisition.
+2, Núcleo: Solvo Platform procesa con IA, guarda todo en un formato único, concentra la configuración y registra la ejecución y el consumo.
+3, Consumo: Ventas trabaja desde su aplicación web, recibe por correo las vacantes de los clientes actuales y exporta al CRM; Talent Acquisition trabaja desde Solvo Recruiter Platform y exporta al ATS.
+La banda inferior indica qué producto construye cada capa.</aside>
+</section>
+<section id="config" lang="es" data-transition="fade">
+<p class="eyebrow">0 · Configuración</p>
+<h2 class="title">Triggers y flujos</h2>
+<p class="lead">Cada trigger define un flujo a partir de cuatro parámetros. Un país o una plataforma nueva se suma por configuración, sin rehacer flujos.</p>
+<div class="dims">
+<div class="dim" style="--i:0">
+<svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+<h3>Mercado</h3>
+<p class="dim-text">Países y ciudades donde se busca.</p>
+<p class="dim-label">Ejemplo</p>
+<p class="dim-ex">EE. UU., España y los siete países de contratación</p>
+</div>
+<div class="dim" style="--i:1">
+<svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>
+<h3>Plataformas</h3>
+<p class="dim-text">Portales y proveedores de datos habilitados en cada país.</p>
+<p class="dim-label">Ejemplo</p>
+<p class="dim-ex">Indeed y LinkedIn en EE. UU.; Computrabajo en Colombia</p>
+</div>
+<div class="dim" style="--i:2">
+<svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+<h3>Temporalidad</h3>
+<p class="dim-text">Cron por días de la semana y hora, o solicitud desde la plataforma.</p>
+<p class="dim-label">Ejemplo</p>
+<p class="dim-ex">De lunes a viernes, una vez al día</p>
+</div>
+<div class="dim" style="--i:3">
+<svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg>
+<h3>Servicios incluidos</h3>
+<p class="dim-text">Etapas que recorre el flujo, en orden.</p>
+<p class="dim-label">Opciones</p>
+<p class="dim-ex">Scraping de vacantes<br>Enriquecimiento de empresas<br>Búsqueda de decisores</p>
+</div>
+</div>
+<aside>Los cuatro parámetros son los mismos para todos los triggers. Un trigger puede recorrer las tres etapas, como Clientes nuevos, o terminar antes: Clientes actuales solo busca vacantes, e Investigación a pedido entra directo al enriquecimiento de empresas y sigue a decisores. Los servicios no saben qué trigger los activó; la configuración decide qué proveedores se usan, en qué orden y en qué países. Los valores son ejemplos de la configuración inicial.</aside>
+</section>
+<section id="triggers" lang="es" data-transition="fade">
+<p class="eyebrow">0 · Configuración</p>
+<h2 class="title">Triggers de referencia</h2>
+<table class="tbl">
+<thead>
+<tr><th style="width:17%">Trigger</th><th style="width:25%">Mercado</th><th style="width:24%">Plataformas</th><th style="width:15%">Temporalidad</th><th style="width:19%">Servicios</th></tr>
+</thead>
+<tbody>
+<tr><td class="tn">Clientes nuevos</td><td>EE. UU. y España</td><td>Indeed, LinkedIn, Glassdoor, Tecnoempleo y TheirStack</td><td>Cron, lunes a viernes</td><td>Vacantes, empresas y decisores</td></tr>
+<tr><td class="tn">Clientes actuales</td><td>Empresas cliente en EE. UU.</td><td>Indeed, LinkedIn y TheirStack</td><td>Cron, lunes a viernes</td><td>Vacantes</td></tr>
+<tr><td class="tn">A pedido</td><td>País de la empresa</td><td>Las habilitadas en ese país</td><td>Solicitud desde la plataforma</td><td>Vacantes</td></tr>
+<tr><td class="tn">Investigación a pedido</td><td>Empresa creada en la plataforma</td><td>Apollo y Bright Data</td><td>Solicitud desde la plataforma</td><td>Empresas y decisores</td></tr>
+<tr><td class="tn">Países de contratación</td><td>Colombia, México, Argentina, Perú, Guatemala, Kenia y Filipinas</td><td>Indeed, LinkedIn y Computrabajo</td><td>Cron, lunes a viernes</td><td>Vacantes</td></tr>
+<tr><td class="tn">Talent Pool</td><td>Países y ciudades activas</td><td>LinkedIn</td><td>Cron, cada 7 días</td><td>Talento humano</td></tr>
+</tbody>
+</table>
+<p class="note">Valores de la configuración inicial. Talent Pool se configura desde Solvo Recruiter Platform.</p>
+<aside>Cinco triggers alimentan a Ventas y uno a Talent Acquisition. Clientes nuevos busca empresas que todavía no son clientes y recorre las tres etapas hasta dejar los decisores con su contacto. Clientes actuales busca las vacantes que publican las empresas que ya son clientes y termina en el aviso al vendedor de la cuenta. A pedido es la búsqueda de vacantes de una empresa desde la plataforma (Search Positions). Investigación a pedido parte de una empresa creada en la plataforma. Países de contratación apunta a los países donde Solvo busca y contrata perfiles para sus clientes; no busca decisores. Talent Pool mantiene el pool de candidatos con señal open-to-work, con la frecuencia que define el administrador de Recruiter (siete días por defecto).</aside>
+</section>
+<section id="fuentes" lang="es" data-transition="fade">
+<p class="eyebrow">1 · Fuentes de datos</p>
+<h2 class="title">Entidades y plataformas de origen</h2>
+<div class="ents">
+<div class="ent" style="--i:0">
+<p class="tag">Ventas</p>
+<h3>Vacantes</h3>
+<p class="ent-desc">Avisos de empleo por posición y ciudad, o por empresa.</p>
+<p class="ent-label">Fuentes</p>
+<ul class="src"><li>Indeed</li><li>LinkedIn</li><li>Glassdoor</li><li>Tecnoempleo</li><li>TheirStack</li><li>Computrabajo</li></ul>
+</div>
+<div class="ent" style="--i:1">
+<p class="tag">Ventas</p>
+<h3>Empresas</h3>
+<p class="ent-desc">Dominio, tamaño e industria de cada empresa.</p>
+<p class="ent-label">Fuentes</p>
+<ul class="src"><li>Apollo</li><li>Bright Data</li></ul>
+</div>
+<div class="ent" style="--i:2">
+<p class="tag">Ventas</p>
+<h3>Decisores</h3>
+<p class="ent-desc">Personas con cargo de decisión y su contacto.</p>
+<p class="ent-label">Fuentes</p>
+<ul class="src"><li>Apollo: personas</li><li>Apollo: correo y teléfono, con búsqueda en cascada</li></ul>
+</div>
+<div class="ent ent-ta" style="--i:3">
+<p class="tag tag-ta">Talent Acquisition</p>
+<h3>Talento humano</h3>
+<p class="ent-desc">Perfiles disponibles fuera de EE. UU.</p>
+<p class="ent-label">Fuentes</p>
+<ul class="src"><li>LinkedIn: perfiles open-to-work</li><li>Hunter y Apollo: correo de contacto</li></ul>
+</div>
+</div>
+<p class="note">Cada fuente entrega el dato en su propio formato y Solvo Platform lo normaliza con IA. Cada portal o país nuevo entra con una prueba de concepto.</p>
+<aside>Cuatro tipos de dato alimentan el sistema. Vacantes, empresas y decisores los obtiene Prospect Engine Modular, con un servicio por proveedor: sumar un portal es sumar su servicio y habilitarlo en los triggers que lo usen. Las empresas se enriquecen primero con Apollo y, si falta un dato esencial, con Bright Data. Los decisores salen de Apollo, que también entrega el correo y el teléfono. El talento humano lo obtiene el pipeline de Talent Pool de Solvo Recruiter Platform: perfiles de LinkedIn con señal open-to-work y su correo de contacto.</aside>
+</section>
+<section id="nucleo" lang="es" data-transition="fade">
+<p class="eyebrow">2 · Núcleo</p>
+<h2 class="title">Solvo Platform</h2>
+<div class="core-row">
+<div class="stmt">
+<p class="stmt-text">El lugar único donde se procesan, se guardan y se configuran los datos de todos los flujos.</p>
+</div>
+<div class="cgrid">
+<div class="ccard" style="--i:0">
+<svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+<h3>Procesa</h3>
+<p class="cc-text">Un servicio de IA normaliza vacantes, empresas y decisores, decide la viabilidad remota y califica cada empresa frente al ICP.</p>
+</div>
+<div class="ccard" style="--i:1">
+<svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>
+<h3>Guarda</h3>
+<p class="cc-text">Vacantes, empresas, decisores y talento en un formato único, en una sola base.</p>
+</div>
+<div class="ccard" style="--i:2">
+<svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg>
+<h3>Configura</h3>
+<p class="cc-text">Triggers, catálogo de posiciones y términos, prompts por país y roles de decisión.</p>
+</div>
+<div class="ccard" style="--i:3">
+<svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+<h3>Registra</h3>
+<p class="cc-text">Ejecución y consumo de cada servicio, por país, proveedor y trigger.</p>
+</div>
+</div>
+</div>
+<aside>Solvo Platform concentra el procesamiento y los datos. Las fuentes entregan el dato crudo y un único servicio de IA lo lleva a un formato común; cambia solo el prompt según el uso (vacantes, empresas o decisores) y el país. Los prompts viven en la base, se editan desde la plataforma y cada guardado queda versionado. Todo queda en una sola base, que es la que consumen las aplicaciones, los correos y los exports. El registro de ejecución y consumo permite ver el costo y el resultado de cada servicio por país, proveedor y trigger.</aside>
+</section>
+<section id="consumo" lang="es" data-transition="fade">
+<p class="eyebrow">3 · Consumo</p>
+<h2 class="title">Ventas y Talent Acquisition</h2>
+<div class="cons">
+<div class="cgroup" style="--i:0">
+<h3 class="cg-title">Ventas</h3>
+<div class="citem"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><div class="ci-body"><h3>WebApp de Ventas · Solvo Platform</h3><p class="ci-text">Vacantes, empresas calificadas y decisores con su contacto. Desde la misma aplicación se piden búsquedas e investigaciones a pedido.</p></div></div>
+<div class="citem"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg><div class="ci-body"><h3>Correo a vendedores de clientes actuales</h3><p class="ci-text">Aviso al vendedor de la cuenta con las vacantes que publican las empresas que ya son clientes.</p></div></div>
+<div class="citem"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><div class="ci-body"><h3>Export a CRM</h3><p class="ci-text">Empresas y decisores hacia el CRM del equipo comercial.</p></div></div>
+</div>
+<div class="cgroup cg-ta" style="--i:1">
+<h3 class="cg-title">Talent Acquisition</h3>
+<div class="citem"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><div class="ci-body"><h3>WebApp de Reclutadores · Solvo Recruiter Platform</h3><p class="ci-text">Búsqueda y filtrado de candidatos del Talent Pool, con su disponibilidad y contacto por correo.</p></div></div>
+<div class="citem"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><div class="ci-body"><h3>Export a ATS</h3><p class="ci-text">Candidatos hacia el ATS del equipo de Talent Acquisition.</p></div></div>
+</div>
+</div>
+<aside>Los dos equipos consumen la misma base por canales distintos. Ventas trabaja desde la aplicación web de Solvo Platform, donde además pide búsquedas de vacantes e investigaciones de empresas; los vendedores de clientes actuales reciben por correo las vacantes nuevas de sus cuentas; y los datos se exportan al CRM. Talent Acquisition trabaja desde Solvo Recruiter Platform, donde busca, filtra y contacta candidatos, y los exporta al ATS.</aside>
+</section>
+<section id="principios" class="dark" lang="es">
+<p class="eyebrow">Principios</p>
+<h2 class="title">Cómo se construye la arquitectura</h2>
+<div class="pgrid">
+<div class="pcard" style="--i:0">
+<p class="pnum">01</p>
+<h3>Configurable</h3>
+<p class="ptext">Cada trigger combina mercado, plataformas, temporalidad y servicios. Un país o una plataforma nueva se habilita por configuración.</p>
+</div>
+<div class="pcard" style="--i:1">
+<p class="pnum">02</p>
+<h3>Modular</h3>
+<p class="ptext">Un servicio por proveedor y por etapa, con la misma entrada y salida. Sumar un portal no cambia los demás servicios.</p>
+</div>
+<div class="pcard" style="--i:2">
+<p class="pnum">03</p>
+<h3>Dato crudo, análisis con IA</h3>
+<p class="ptext">Las fuentes entregan el dato en su formato y la IA lo lleva a un formato único, con prompts por país editables desde la plataforma.</p>
+</div>
+<div class="pcard" style="--i:3">
+<p class="pnum">04</p>
+<h3>Una sola base</h3>
+<p class="ptext">Vacantes, empresas, decisores y talento se guardan en Solvo Platform y abastecen todas las salidas: aplicaciones, correos y exports.</p>
+</div>
+</div>
+<aside>Estos cuatro principios permiten crecer en países, portales y proveedores sin rehacer los flujos. La configuración decide qué se busca y con qué fuentes; los servicios son independientes entre sí; la IA absorbe las diferencias de formato entre proveedores; y una sola base sirve a Ventas y a Talent Acquisition por todos sus canales.</aside>
+</section>
+</div>
+<div id="notes"></div>
+<div id="hint">← → navegar · N notas · F pantalla completa</div>
+<script>
+const S=[...document.querySelectorAll('.stage > section')];let i=0;
+const fit=()=>document.querySelector('.stage').style.setProperty('--s',Math.min(innerWidth/1920,innerHeight/1080));
+const show=n=>{i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,k)=>s.classList.toggle('on',k===i));
+ document.querySelectorAll('video').forEach(v=>{if(S[i].contains(v)){v.currentTime=0;v.play().catch(()=>{})}else v.pause()});
+ const a=S[i].querySelector('aside');document.getElementById('notes').textContent=a?a.textContent.trim():'Sin notas.';history.replaceState(null,'','#'+(i+1));};
+addEventListener('resize',fit);
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();show(i+1)}
+ else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(i-1)}
+ else if(e.key==='Home')show(0);else if(e.key==='End')show(S.length-1);
+ else if(e.key==='n'||e.key==='N')document.body.classList.toggle('notes');
+ else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}});
+addEventListener('click',e=>{if(e.target.closest('#notes'))return;show(e.clientX<innerWidth/3?i-1:i+1)});
+fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>
