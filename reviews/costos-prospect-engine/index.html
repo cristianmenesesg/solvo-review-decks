@@ -54,7 +54,21 @@ table.res tr.grp td{font-size:0;padding:0}
 .ctl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;background:var(--panel);border-radius:12px;padding:12px 16px;margin-bottom:20px}
 table.res small.add{display:block;font-size:12px;color:var(--ink2)}
 table.res th.hc,table.res td.hc{color:var(--acc)}
-table.hcx{margin-top:16px}
+.ib{display:inline-grid;place-items:center;width:20px;height:20px;margin-left:6px;padding:0;border:1px solid var(--acc);border-radius:50%;background:none;color:var(--acc);font:600 12px/1 Poppins,sans-serif;cursor:pointer;vertical-align:1px}
+.ib:hover,.ib:focus-visible{background:var(--acc);color:#fff;outline:none}
+#dr-bg{position:fixed;inset:0;background:rgb(0 0 0/.35);z-index:40}
+#dr[hidden],#dr-bg[hidden]{display:none}
+#dr{position:fixed;top:0;right:0;bottom:0;width:min(440px,100vw);background:var(--bg,Canvas);border-left:1px solid var(--line);box-shadow:-8px 0 24px rgb(0 0 0/.15);z-index:41;display:flex;flex-direction:column}
+#dr header{display:flex;align-items:flex-start;gap:12px;padding:20px 20px 12px;border-bottom:1px solid var(--line)}
+#dr h2{margin:0;font:600 18px/1.3 Poppins,sans-serif;flex:1}
+#dr-x{border:0;background:none;font-size:24px;line-height:1;cursor:pointer;color:inherit;opacity:.85;padding:0 4px}#dr-x:hover{opacity:1}
+#dr .bd{padding:12px 20px 24px;overflow-y:auto;font-size:14px;line-height:1.55}
+#dr h3{margin:16px 0 4px;font:600 12px Poppins,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--acc)}
+#dr p{margin:0 0 6px}#dr ul{margin:0;padding-left:18px}#dr li{margin-bottom:4px}
+#dr .fx{background:var(--panel);border-radius:10px;padding:10px 12px;margin:4px 0}
+#dr .fx b{font-family:Poppins,sans-serif}
+#dr .src{color:var(--ink2);font-size:13px}
+table.hcx{margin-top:16px}table.gdx{margin-top:16px}table.gdx th small{font-weight:400;color:var(--ink2)}table.gdx small.calc{display:block;font-size:12px;color:var(--ink2);font-weight:400}
 table.res th.hc{white-space:normal;width:190px}table.res th.hc small{display:block;text-transform:none;letter-spacing:0}
 @media(max-width:640px){table.res td.hc:empty{display:none}}
 .ctl label{display:block;font-size:13px;color:var(--ink2);margin-bottom:4px}
@@ -266,6 +280,7 @@ const SUP=[
   '<b>Catálogo de la semana del 7-dic:</b> las mismas 15 posiciones en EE. UU. y en España, con 5 términos cada una, y 1 ciudad por estado. España busca sus 20 ciudades cada día hábil. El mes tiene 21,5 días hábiles. <b>Motor actual:</b> EE. UU. busca de 8 a 12 estados por día hábil; de 45.000 a 52.000 búsquedas, de 30.000 a 35.000 avisos nuevos y de 75.000 a 86.000 peticiones a Oxylabs al mes (se usa el centro), el 85% de los avisos de EE. UU. <b>Motor Modular:</b> EE. UU. busca los 50 estados cada día, 3.750 búsquedas por día hábil, y sus avisos nuevos se multiplican por cinco (techo).',
   '<b>Avisos nuevos:</b> 0,67 por búsqueda, medido con la mezcla anterior y supuesto igual para España. España repite sus 20 ciudades cada día, así que probablemente traiga menos: la detección y el análisis de vacantes quedarían por debajo de lo estimado.',
   '<b>Frente al mercado</b> (muestra del 13-dic, últimos 7 días, cada término en los 50 estados y en las 20 ciudades de España): Indeed publica unos 2,2–2,4 M avisos nuevos al mes en EE. UU. y unos 26.500 en España. Con las 15 posiciones, la búsqueda devuelve de 635.000 a 1,55 M avisos al mes en EE. UU. y de 17.000 a 36.000 en España; con el término en el título son de 107.000 a 163.000 y de 1.700 a 2.900. Los avisos del Modular en EE. UU. son el 9%–22% de lo que devuelve la búsqueda: caben. En España los avisos de un rol de Solvo (36% de 4.900) ya rozan todo lo que hay con el término en el título: buscar más no suma volumen.',
+  '<b>Glassdoor</b> (prueba del 7-dic: 120 búsquedas del catálogo en New York, Houston, Chicago y Phoenix, último día; memo23 en 96). Por búsqueda trajo: valig 3,6 resultados cobrados y 1,4 avisos de empresas que no están en Indeed; Bright Data 7,0 y 2,6; memo23 19 y 7,7. Precios de lista: valig USD 0,36 por 1.000 resultados más 0,0009 por ejecución; Bright Data USD 1,50 por 1.000 registros, que cobra también los repetidos; memo23 USD 4,75 por 1.000 más 0,005 por ejecución (en la prueba casi no cobró, no se cuenta con eso). Las cuatro ciudades son de las más grandes: el rendimiento se escala con el de Indeed, 0,67 avisos nuevos por búsqueda en producción frente a 2,82 en la prueba (×0,24). El máximo usa el de la prueba. Cada aviso nuevo pasa por el análisis de vacantes con IA. Los proveedores de Apify suman al consumo de la cuenta de ventas: con memo23 pasa el máximo de Starter y hace falta Scale (USD 199, que se descuentan del consumo).',
   '<b>Motor actual:</b> los topes fijan el volumen. Investigación, 288 empresas por día; decisores, 100 por día; correo frío, 50 empresas por día hábil. La investigación y los decisores trabajan los 7 días con la cola que deja la detección de los días hábiles, así que el mes cuenta 30 días para ellos y 21,5 para la detección y el correo frío. Hoy entran de 345 a 539 empresas nuevas con vacante viable por día hábil, más que el tope de investigación: sigue saturada.',
   '<b>Motor Modular:</b> el mismo catálogo, todos los estados de EE. UU. cada día y sin topes. Investiga todas las empresas nuevas con vacante viable: en EE. UU., 0,135 por aviso nuevo (modelo de PEM); en España, las mismas de hoy. No incluye LinkedIn ni TheirStack.',
   '<b>Países de contratación con Indeed, aparte del total y en los dos motores</b>: Colombia, México, Argentina, Perú y Filipinas, los que tienen servicio de Indeed (Guatemala entra solo con Computrabajo). Llegan hasta el análisis de empresas, sin decisores, y suman el mismo volumen en los dos motores; en el actual, por encima del tope de investigación de 288 empresas por día (unas 96 más por día): si el tope no se amplía, desplazan empresas de EE. UU. y España. Las POC del 27-nov midieron, con una página por búsqueda, unas 18.800–23.900 vacantes nuevas y 24.000–28.000 consultas a Oxylabs al mes (se usa el centro). Sin medir: cuántas empresas califican, del 10% (solo multinacionales o extranjeras) al 37% de España; se usa el 23,5%. También se suponen como en EE. UU. las vacantes viables (40%).',
@@ -293,9 +308,59 @@ function hcTab(s){const G=s?gk(s):null,cost=(P,k)=>{const x=P.L.find(y=>y.k===k)
   if(!rows.length)return '';
   const ba=s?svcCost(PA_,s):PA_.own,bm=s?svcCost(PM,s):PM.own,da=rows.reduce((t,r)=>t+r.a.dc,0),dm=rows.reduce((t,r)=>t+r.m.dc,0);
   const vc=z=>z.dv>=1?`+${vf(z.dv,z.u)}`:'—',cc=z=>`+${usd(z.dc)}`;
-  return `<table class="list hcx"><caption>Países de contratación con Indeed (${HC_LIST}): lo que suman a cada motor</caption>${thead('Plataforma')}<tbody>`+
+  return `<table class="list hcx"><caption>Países de contratación con Indeed (${HC_LIST}): lo que suman a cada motor${ib('hc')}</caption>${thead('Plataforma')}<tbody>`+
     rows.map(r=>row(r.n,'',vc({...r.a,u:r.u}),cc(r.a),vc({...r.m,u:r.u}),cc(r.m))).join('')+
     `</tbody><tfoot><tr><th scope="row">Con los países de contratación</th><td data-l="Actual">${usd(ba)} + ${usd(da)} (+${pc(da/ba)})</td><td class="r cost" data-l="Actual · total">${usd(ba+da)}</td><td data-l="Modular">${usd(bm)} + ${usd(dm)} (+${pc(dm/bm)})</td><td class="r cost" data-l="Modular · total">${usd(bm+dm)}</td></tr></tfoot></table>`}
+// Glassdoor sobre el motor actual, aparte: EE. UU., las mismas búsquedas que Indeed. Prueba del 7-dic (120 búsquedas en NY, Houston, Chicago y Phoenix, último día;
+// memo23 en 96). Por búsqueda: resultados cobrados y avisos de empresas que no están en Indeed. Se escalan a las ciudades del motor con Indeed:
+// 0,67 avisos nuevos por búsqueda en producción frente a 2,82 en la prueba (GD_K). El máximo usa el rendimiento de la prueba sin escalar.
+const GD_K=.67/2.82,GD_SRCH=SR.us*DH;
+const GD=[{n:'valig',via:'Apify',res:431/120,out:173/120,pr:.00036,st:.0009},{n:'Bright Data',via:'',res:838/120,out:309/120,pr:.0015,st:0},{n:'memo23',via:'Apify',res:19,out:738/96,pr:.00475,st:.005}];
+function gdCalc(x,k){const res=x.res*k*GD_SRCH,av=x.out*k*GD_SRCH,prov=GD_SRCH*x.st+res*x.pr,ia=av*TOK.avac*OAI5/1e6;return {res,av,prov,ia,t:prov+ia}}
+function glTab(){const b=PA_.own;
+  const rows=GD.map(x=>{const c=gdCalc(x,GD_K),u=gdCalc(x,1);
+    return `<tr><th scope="row">${x.n}${x.via?` <small>${x.via}</small>`:""}</th><td class="r" data-l="Resultados cobrados">${g(c.res)}</td><td class="r" data-l="Avisos nuevos">${g(c.av)}</td><td class="r" data-l="Proveedor">${usd(c.prov)}</td><td class="r" data-l="Análisis de vacantes">${usd(c.ia)}</td><td class="r cost" data-l="Suma al motor actual">+${usd(c.t)} (+${pc(c.t/b)})<small class="calc">hasta +${usd(u.t)} con el rendimiento de las ciudades grandes</small></td></tr>`}).join('');
+  return `<table class="list gdx"><caption>Glassdoor sobre el motor actual, EE. UU.: lo que suma con cada proveedor, aparte${ib('gd')}</caption><thead><tr><th scope="col">Proveedor</th><th class="r" scope="col">Resultados cobrados</th><th class="r" scope="col">Avisos nuevos</th><th class="r" scope="col">Proveedor</th><th class="r" scope="col">Análisis de vacantes</th><th class="r" scope="col">Suma al motor actual</th></tr></thead><tbody>${rows}</tbody></table>`+
+    `<p class="note">${g(GD_SRCH)} búsquedas al mes, las mismas de Indeed en EE. UU. Glassdoor trae la descripción en el listado: no necesita la consulta de detalle en Oxylabs. Las empresas nuevas entran bajo el tope de investigación de 288 por día, que ya está saturado: no suman costo de empresas ni de decisores, reemplazan empresas de Indeed. España no se probó.</p>`}
+// Panel lateral: de dónde sale cada cifra
+const sec=(t,h)=>`<h3>${t}</h3>${h}`;
+const EXP={
+ av:()=>({t:'Avisos nuevos detectados',h:sec('Qué es','<p>Avisos de Indeed que el motor ve por primera vez en el mes, de cualquier rol. Todavía no se filtran.</p>')+
+  sec('Cómo se calcula',`<div class="fx">Búsquedas al mes × <b>0,67</b> avisos nuevos por búsqueda</div><ul><li><b>Motor actual:</b> unas ${g((SR.us+SR.es)*DH)} búsquedas al mes = <b>${g(RA.av)}</b> avisos. El 85% viene de EE. UU.</li><li><b>Motor Modular:</b> EE. UU. busca los 50 estados todos los días, cinco veces más, y sus avisos se multiplican por cinco. España no cambia. Total: <b>${g(RM.av)}</b>.</li></ul>`)+
+  sec('De dónde salen los datos','<ul><li>0,67 avisos nuevos por búsqueda: logs de Oxylabs en producción, noviembre.</li><li>Búsquedas: catálogo de la semana del 7-dic, 15 posiciones × 5 términos por país.</li></ul>')+
+  sec('Frente al mercado','<p>Indeed publica unos <b>2,2–2,4 M</b> avisos nuevos al mes en EE. UU. y unos <b>26.500</b> en España.</p><ul><li><b>EE. UU.:</b> con las 15 posiciones, la búsqueda devuelve 635.000–1,55 M avisos al mes. El Modular capta el 9%–22%: cabe.</li><li><b>España:</b> devuelve 17.000–36.000. El motor capta el 14%–29%, pero los avisos del rol ya están en el techo: buscar más no suma.</li></ul><p class="src">Muestra del 13-dic: 5.250 búsquedas en Indeed, últimos 7 días. Informe «Volumen real de vacantes en Indeed».</p>')+
+  sec('Qué tan firme','<p>El ×5 del Modular es un techo: buscar el mismo estado cada día puede repetir avisos.</p>')}),
+ via:()=>({t:'Vacantes viables',h:sec('Qué es','<p>Avisos de una posición que Solvo cubre y que se puede hacer en remoto. Lo decide el análisis con IA de cada aviso.</p>')+
+  sec('Cómo se calcula',`<div class="fx">Avisos nuevos × <b>40%</b> en EE. UU. y × <b>56%</b> en España</div><ul><li><b>Motor actual:</b> ${g(RA.via)}</li><li><b>Motor Modular:</b> ${g(RM.via)}</li></ul>`)+
+  sec('De dónde salen los datos','<p>Las tasas son las del modelo de la página. Como contraste, el rendimiento del catálogo (exports de producción) midió en EE. UU. un 63% de viables cuando el aviso tiene el término en el título y un 42% cuando es de otro rol.</p>')}),
+ newco:()=>({t:'Empresas nuevas con vacante viable',h:sec('Qué es','<p>Empresas que el motor no tenía y que publican al menos una vacante viable.</p>')+
+  sec('Cómo se calcula',`<ul><li><b>Motor actual:</b> unas 442 por día hábil, el centro de las 345–539 que entran hoy = <b>${g(RA.newco)}</b> al mes.</li><li><b>Motor Modular:</b> en EE. UU., 0,135 empresas por aviso nuevo; en España, las de hoy = <b>${g(RM.newco)}</b>.</li></ul>`)+
+  sec('De dónde salen los datos','<ul><li>345–539 por día hábil: producción, semana del 23-nov.</li><li>0,135 por aviso: modelo de PEM.</li></ul>')}),
+ E:()=>({t:'Empresas investigadas',h:sec('Qué es','<p>Empresas que pasan por el enriquecimiento con Apollo, Bright Data e IA.</p>')+
+  sec('Cómo se calcula',`<ul><li><b>Motor actual:</b> el tope de 288 por día × 30 días = <b>${g(RA.E)}</b>. La cola trabaja los 7 días y hoy está saturada: entran más empresas de las que investiga.</li><li><b>Motor Modular:</b> sin tope, todas las empresas nuevas con vacante viable = <b>${g(RM.E)}</b>.</li></ul>`)}),
+ Q:()=>({t:'Empresas que califican',h:sec('Qué es','<p>Empresas con puntaje de ICP de 50 o más, después del análisis con IA.</p>')+
+  sec('Cómo se calcula',`<div class="fx">Empresas investigadas × <b>34%</b> en EE. UU. y × <b>37%</b> en España</div><ul><li><b>Motor actual:</b> ${g(RA.Q)}</li><li><b>Motor Modular:</b> ${g(RM.Q)}</li></ul>`)+
+  sec('De dónde salen los datos','<p>Informe de consumo de APIs (§3), producción de noviembre. El rendimiento del catálogo lo confirma: califica entre el 34% y el 36% sin importar el título del aviso.</p>')}),
+ dm:()=>({t:'Decisores',h:sec('Qué es','<p>Personas con cargo de decisión en las empresas que califican: hasta 5 por empresa, o 2 si no hay de nivel 1.</p>')+
+  sec('Cómo se calcula',`<div class="fx">Empresas buscadas × <b>88,5%</b> con decisores × <b>3,55</b> por empresa</div><ul><li><b>Motor actual:</b> tope de 100 empresas por día = <b>${g(RA.dm)}</b> decisores.</li><li><b>Motor Modular:</b> sin tope = <b>${g(RM.dm)}</b>.</li></ul>`)+
+  sec('De dónde salen los datos','<p>Export de producción del 28-nov al 1-dic, con las horas corregidas.</p>')}),
+ mail:()=>({t:'Decisores con correo',h:sec('Cómo se calcula','<div class="fx">Decisores × <b>99%</b> con correo, el 80% verificado</div>')+sec('De dónde salen los datos','<p>Export de producción del 28-nov al 1-dic. El correo sale de Apollo; Hunter lo verifica mientras siga en el motor.</p>')}),
+ ph:()=>({t:'Decisores con número',h:sec('Qué es','<p>Decisores de nivel 1 con un teléfono móvil o directo, hasta 2 por empresa.</p>')+
+  sec('Cómo se calcula',`<div class="fx">Empresas con decisores × <b>1,77</b> pedidos de número × hallazgo de Apollo (<b>77%</b> EE. UU., <b>74%</b> España)</div><p>Con una cascada detrás de Apollo, se suma el 46% de los que Apollo no encuentra; de esos, 9 de cada 13 traen número de EE. UU. y cuentan como lead.</p><ul><li><b>Motor actual:</b> ${g(RA.ph)}</li><li><b>Motor Modular:</b> ${g(RM.ph)}</li></ul>`)+
+  sec('De dónde salen los datos','<ul><li>Pedidos y hallazgo de Apollo: producción.</li><li>Cascada: prueba del 7-dic con la cuenta de desarrollo, 28 decisores. La muestra es chica.</li></ul>')}),
+ hc:()=>({t:'Países de contratación',h:sec('Qué es',`<p>Vacantes de Indeed en ${HC_LIST}. Llegan hasta el análisis de empresas; no se buscan decisores. Suman lo mismo a los dos motores y van aparte del total.</p>`)+
+  sec('Cómo se calcula','<ul><li>Vacantes nuevas: 18.800–23.900 al mes; se usa el centro, 21.350.</li><li>Viables: 40%, como en EE. UU.</li><li>Califican: entre 10% (solo multinacionales o extranjeras) y 37% (como España); se usa 23,5%.</li></ul>')+
+  sec('De dónde salen los datos','<p>POC de Indeed del 27-nov (HUPEM-1.4 a 1.12), con una página por búsqueda. Viables y empresas que califican no están medidos.</p>')}),
+ gd:()=>({t:'Glassdoor sobre el motor actual',h:sec('Qué es','<p>Lo que suma buscar también en Glassdoor, en EE. UU., con las mismas búsquedas que Indeed. Va aparte del total.</p>')+
+  sec('Cómo se calcula',`<div class="fx">${g(GD_SRCH)} búsquedas × resultados por búsqueda × precio del proveedor + análisis con IA de los avisos nuevos</div><ul><li><b>valig:</b> 3,6 resultados por búsqueda, USD 0,36 por 1.000 más 0,0009 por ejecución.</li><li><b>Bright Data:</b> 7,0 registros, USD 1,50 por 1.000; cobra también los repetidos.</li><li><b>memo23:</b> 19 resultados, USD 4,75 por 1.000 más 0,005 por ejecución.</li></ul>`)+
+  sec('De dónde salen los datos','<p>Prueba del 7-dic: 120 búsquedas en New York, Houston, Chicago y Phoenix, último día. Son ciudades grandes, así que el rendimiento se reduce con la misma relación de Indeed: 0,67 avisos nuevos por búsqueda en producción frente a 2,82 en la prueba. El «hasta» usa el de la prueba sin reducir.</p>')+
+  sec('Qué no suma','<p>Glassdoor trae la descripción en el listado: no hace falta la consulta de detalle. Las empresas nuevas entran bajo el tope de investigación, que ya está lleno, así que reemplazan empresas de Indeed. España no se probó.</p>')})
+};
+const ib=k=>`<button type="button" class="ib" data-x="${k}" aria-label="De dónde sale esta cifra" title="De dónde sale">i</button>`;
+const ibl=(l,k)=>!k||!EXP[k]?l:l.includes('<small')?l.replace('<small',ib(k)+'<small'):l+ib(k);
+let drLast=null;
+function drOpen(k,btn){const e=EXP[k]();drLast=btn;$('dr-t').textContent=e.t;$('dr-b').innerHTML=e.h;$('dr').hidden=false;$('dr-bg').hidden=false;$('dr-x').focus()}
+function drClose(){$('dr').hidden=true;$('dr-bg').hidden=true;if(drLast)drLast.focus()}
 function svcPage(s,i){
   const f=INFO[s],G=gk(s),has=x=>G.some(k=>(x.svc[k]||0)>0||(x.vol[k]||0)>0),ks=[...new Set([...PA_.L,...PM.L].filter(has).map(x=>x.k))];
   const rows=ks.map(k=>{const a=PA_.L.find(x=>x.k===k),m=PM.L.find(x=>x.k===k),n=(a||m).n;
@@ -306,10 +371,10 @@ function svcPage(s,i){
   return `<section class="page" id="p-${s}" hidden><div class="ph"><div class="n">Servicio ${i} de ${Object.keys(SVC).length}</div><h1>${SVC[s]}</h1><p>${f.d}</p></div>`+
     kpi(ca,cm,`al mes · ${g(f.u[0])} ${f.u[2]}`,`al mes · ${g(f.u[1])} ${f.u[2]}`)+
     rtab(s)+`<table class="list"><caption>Costo por plataforma</caption>${thead('Plataforma')}<tbody>${rows}</tbody>${ks.length>1?foot(ca,cm):''}</table>`+
-    (NOTE[s]?`<p class="note">${NOTE[s]}</p>`:'')+hcTab(s)+`</section>`;
+    (NOTE[s]?`<p class="note">${NOTE[s]}</p>`:'')+hcTab(s)+(s==='vac'?glTab():'')+`</section>`;
 }
 function resPage(){
-  RES.fun=[['Vacantes viables',r=>g(r.via),'via'],['Empresas que califican',r=>g(r.Q),'Q'],['Decisores <small>hasta 5 por empresa</small>',r=>g(r.dm)],['· con correo <small>hasta 5 por empresa</small>',r=>g(r.mail)+pp(r.mail,r.dm)],['· con número <small>hasta 2 por empresa</small>',r=>g(r.ph)+pp(r.ph,r.dm)],['·· contactados con 4% de contactabilidad',r=>g(r.ph*.04)],['·· con 7%',r=>g(r.ph*.07)],['·· con 10%, la meta',r=>g(r.ph*.10)],...FUNNEL,['Correos fríos enviados',r=>g(r.sends)]];
+  RES.fun=[['Avisos nuevos detectados',r=>g(r.av),'av'],['Vacantes viables',r=>g(r.via),'via'],['Empresas que califican',r=>g(r.Q),'Q'],['Decisores <small>hasta 5 por empresa</small>',r=>g(r.dm),null,'dm'],['· con correo <small>hasta 5 por empresa</small>',r=>g(r.mail)+pp(r.mail,r.dm),null,'mail'],['· con número <small>hasta 2 por empresa</small>',r=>g(r.ph)+pp(r.ph,r.dm),null,'ph'],['·· contactados con 4% de contactabilidad',r=>g(r.ph*.04)],['·· con 7%',r=>g(r.ph*.07)],['·· con 10%, la meta',r=>g(r.ph*.10)],...FUNNEL,['Correos fríos enviados',r=>g(r.sends)]];
   const svc=Object.keys(SVC).map(s=>{const f=INFO[s];return row(SVC[s],'',`${g(f.u[0])} ${f.u[2]}`,usd(svcCost(PA_,s)),`${g(f.u[1])} ${f.u[2]}`,usd(svcCost(PM,s)))}).join('');
   const ks=[...new Set([...PA_.L,...PM.L].map(x=>x.k))];
   const plat=ks.map(k=>{const a=PA_.L.find(x=>x.k===k),m=PM.L.find(x=>x.k===k);const own=x=>x?x.c-(x.shared||0):0;
@@ -317,13 +382,14 @@ function resPage(){
   return `<section class="page" id="p-res" hidden><div class="ph"><div class="n">Resumen</div><h1>Costo al mes por servicio</h1><p>Lo que cuesta cada servicio de ventas con el catálogo de la semana del 7-dic: 15 posiciones con 5 términos cada una, 75 términos por país. Búsquedas por día hábil:</p><ul class="params">
 <li><b>EE. UU.</b> Motor actual: 75 términos × 8 a 12 ciudades, una por estado, rotando en la semana = <b>600 a 900</b>. Motor Modular: 75 términos × 50 ciudades, una por estado, todos los días = <b>3.750</b>.</li>
 <li><b>España</b>, en los dos motores: 75 términos × 20 ciudades = <b>1.500</b>.</li>
-<li><b>Países de contratación con Indeed</b>: Colombia, México, Argentina, Perú y Filipinas, los que tienen servicio de Indeed; Guatemala entra solo con Computrabajo y no se cuenta. Unas <b>220</b>, según las POC, en los dos motores y aparte del total. Llegan hasta el análisis de empresas; no se buscan decisores.</li></ul>
+<li><b>Países de contratación con Indeed</b>: Colombia, México, Argentina, Perú y Filipinas, los que tienen servicio de Indeed; Guatemala entra solo con Computrabajo y no se cuenta. Unas <b>220</b>, según las POC, en los dos motores y aparte del total. Llegan hasta el análisis de empresas; no se buscan decisores.</li>
+<li><b>Glassdoor</b>, sobre el motor actual y solo en EE. UU.: las mismas búsquedas de Indeed, con valig, Bright Data o memo23. Aparte del total.</li></ul>
 <p>El motor actual trabaja con sus topes; el Modular no tiene topes. Cada servicio tiene su página con el detalle por plataforma.</p></div>`+
     kpi(PA_.own,PM.own,`al mes · ${g(PA_.ph.leads)} decisores con número · ${uu(PA_.own/PA_.ph.leads)} por lead · +${usd(PAX.own-PA_.own)} con los países de contratación, aparte`,`al mes · ${g(PM.ph.leads)} decisores con número · ${uu(PM.own/PM.ph.leads)} por lead · +${usd(PMX.own-PM.own)} con los países de contratación, aparte`)+
     rtab('fun','Resultados estimados al mes')+`<table class="list"><caption>Costo por servicio</caption>${thead('Servicio')}<tbody>${svc}</tbody>${foot(PA_.own,PM.own)}</table>`+
     `<table class="list"><caption>Por plataforma: volumen, plan y costo</caption>${thead('Plataforma')}<tbody>${plat}</tbody>${foot(PA_.own,PM.own)}</table>`+
     `<p class="note">Lo que más pesa es Apollo: ${pc(pick(PM,'apollo').c/PM.own)} del Motor Modular, y dentro de Apollo, el teléfono. El precio del crédito de Apollo no está confirmado.</p>`+
-    hcTab(null)+`<details><summary>Supuestos</summary><ul>${SUP.map(x=>`<li>${x}</li>`).join('')}</ul></details></section>`;
+    hcTab(null)+glTab()+`<details><summary>Supuestos</summary><ul>${SUP.map(x=>`<li>${x}</li>`).join('')}</ul></details></section>`;
 }
 const pick=(P,k)=>P.L.find(x=>x.k===k)||{c:0};
 // Resultados estimados de cada engine
@@ -337,13 +403,13 @@ const RES={
   avac:[['Vacantes viables',r=>g(r.via)+pp(r.via,r.av),'via'],['Empresas nuevas con vacante viable',r=>g(r.newco),'newco']],
   enr:[['Empresas investigadas',r=>g(r.E)+pp(r.E,r.newco),'E']],
   aemp:[['Empresas que califican (ICP ≥ 50)',r=>g(r.Q)+pp(r.Q,r.E),'Q']],
-  dec:[['Empresas con decisores',r=>g(r.D)],['Decisores <small>hasta 5 por empresa (o 2 si no hay de nivel 1)</small>',r=>g(r.dm)],['· con correo <small>uno por decisor: hasta 5 por empresa</small>',r=>g(r.mail)+pp(r.mail,r.dm)],['· con número <small>hasta 2 por empresa, solo de nivel 1</small>',r=>g(r.ph)+pp(r.ph,r.dm)+(r.add>0?`<small class="add">+${g(Math.round(r.add/10)*10)} por la cascada</small>`:'')],['·· contactados con 4% de contactabilidad',r=>g(r.ph*.04)],['·· con 7%',r=>g(r.ph*.07)],['·· con 10%, la meta',r=>g(r.ph*.10)],['Empresas con al menos un número',r=>g(r.coPh)+pp(r.coPh,r.D)],...FUNNEL],
+  dec:[['Empresas con decisores',r=>g(r.D)],['Decisores <small>hasta 5 por empresa (o 2 si no hay de nivel 1)</small>',r=>g(r.dm),null,'dm'],['· con correo <small>uno por decisor: hasta 5 por empresa</small>',r=>g(r.mail)+pp(r.mail,r.dm),null,'mail'],['· con número <small>hasta 2 por empresa, solo de nivel 1</small>',r=>g(r.ph)+pp(r.ph,r.dm)+(r.add>0?`<small class="add">+${g(Math.round(r.add/10)*10)} por la cascada</small>`:''),null,'ph'],['·· contactados con 4% de contactabilidad',r=>g(r.ph*.04)],['·· con 7%',r=>g(r.ph*.07)],['·· con 10%, la meta',r=>g(r.ph*.10)],['Empresas con al menos un número',r=>g(r.coPh)+pp(r.coPh,r.D)],...FUNNEL],
   out:[['Empresas que reciben correo frío',r=>g(r.cos)],['Decisores contactados',r=>g(r.rcp)],['Correos enviados, con recordatorios',r=>g(r.sends)]],
   lin:[['Ejecuciones al mes',r=>d2(r.runs,1)]]
 };
 const HC_LIST='Colombia, México, Argentina, Perú y Filipinas',HCN='Países de contratación con Indeed, aparte <small>suman lo mismo a cada motor</small>';
 const rtab=(s,cap)=>{const x=RES[s].some(r=>r[2]),xc=r=>r[2]?`+${g(RX[r[2]]-RM[r[2]])}`:'';
-  return `<table class="list res${x?' x3':''}"><caption>${cap||'Resultados estimados al mes'}</caption><thead><tr><th scope="col">Resultado</th><th class="r" scope="col">Motor actual</th><th class="r" scope="col">Motor Modular</th>${x?`<th class="r hc" scope="col">${HCN}</th>`:''}</tr></thead><tbody>${RES[s].map(r=>{const [l,f]=r;return `<tr${l.startsWith('··')?' class="sub2"':l.startsWith('·')?' class="sub"':f(RA)===''?' class="grp"':''}><th scope="row">${l}</th><td class="r" data-l="Actual">${f(RA)}</td><td class="r" data-l="Modular">${f(RM)}</td>${x?`<td class="r hc" data-l="Países de contratación">${xc(r)}</td>`:''}</tr>`}).join('')}</tbody></table>`};
+  return `<table class="list res${x?' x3':''}"><caption>${cap||'Resultados estimados al mes'}</caption><thead><tr><th scope="col">Resultado</th><th class="r" scope="col">Motor actual</th><th class="r" scope="col">Motor Modular</th>${x?`<th class="r hc" scope="col">${HCN}</th>`:''}</tr></thead><tbody>${RES[s].map(r=>{const [l,f]=r;return `<tr${l.startsWith('··')?' class="sub2"':l.startsWith('·')?' class="sub"':f(RA)===''?' class="grp"':''}><th scope="row">${ibl(l,r[3]||r[2])}</th><td class="r" data-l="Actual">${f(RA)}</td><td class="r" data-l="Modular">${f(RM)}</td>${x?`<td class="r hc" data-l="Países de contratación">${xc(r)}</td>`:''}</tr>`}).join('')}</tbody></table>`};
 // Desglose del costo de cada plataforma en cada servicio
 function calc(x,s,P){const v=x.vol[s],c=x.svc[s]||0;
   switch(x.k){
@@ -366,6 +432,9 @@ function build(){
 const opts=v=>ALTS.map(([k,n])=>`<option value="${k}"${k===v?' selected':''}>${n}</option>`).join('');
 $('selA').innerHTML=opts(COMP_A);$('selM').innerHTML=opts(COMP_M);
 $('ctl').addEventListener('change',e=>{COMP_A=$('selA').value;COMP_M=$('selM').value;const cur=KEYS.find(k=>!$('p-'+k).hidden)||'res';build();show(cur)});
+document.body.insertAdjacentHTML('beforeend','<div id="dr-bg" hidden></div><aside id="dr" role="dialog" aria-modal="true" aria-labelledby="dr-t" hidden><header><h2 id="dr-t"></h2><button type="button" id="dr-x" aria-label="Cerrar">×</button></header><div class="bd" id="dr-b"></div></aside>');
+document.addEventListener('click',e=>{const b=e.target.closest('.ib');if(b){drOpen(b.dataset.x,b);return}if(e.target.id==='dr-bg'||e.target.id==='dr-x')drClose()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dr').hidden)drClose()});
 build();
 function show(k){KEYS.forEach(x=>{$('p-'+x).hidden=x!==k});document.querySelectorAll('#nav button').forEach(b=>b.dataset.p===k?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));const cur=document.querySelector('#nav button[aria-current=page]');if(cur&&innerWidth<=900)cur.scrollIntoView({block:'nearest',inline:'center'});if(location.hash.slice(1)!==k)history.replaceState(null,'','#'+k)}
 $('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(b){show(b.dataset.p);window.scrollTo({top:0})}});
