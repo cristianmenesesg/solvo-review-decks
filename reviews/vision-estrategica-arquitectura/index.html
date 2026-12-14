@@ -197,7 +197,7 @@ p { margin: 0; }
 <div class="node"><h3>Mercado</h3><p class="nt">Países y ciudades</p></div>
 <div class="node"><h3>Plataformas</h3><p class="nt">Fuentes de datos</p></div>
 <div class="node"><h3>Temporalidad</h3><p class="nt">Cron o a pedido</p></div>
-<div class="node"><h3>Servicios</h3><p class="nt">Vacantes, empresas, decisores y talento</p></div>
+<div class="node"><h3>Servicios</h3><p class="nt">Vacantes, empresas, decisores y perfiles</p></div>
 </div>
 <svg class="arrow" style="--i:1" viewBox="0 0 48 24" aria-hidden="true"><path d="M0 7h29V0l19 12-19 12v-7H0z" fill="currentColor"/></svg>
 <div class="lane l1" style="--i:2">
@@ -236,7 +236,7 @@ p { margin: 0; }
 <p class="bk bC">Solvo Platform y Solvo Recruiter Platform</p>
 </div>
 <aside>El diagrama se lee de izquierda a derecha, en cuatro capas.
-0, Configuración: cada trigger o flujo define el mercado (países y ciudades), las plataformas de donde se toman los datos, la temporalidad (cron o a pedido) y los servicios que recorre: scraping de vacantes, enriquecimiento de empresas, búsqueda de decisores y búsqueda de talento.
+0, Configuración: cada trigger o flujo define el mercado (países y ciudades), las plataformas de donde se toman los datos, la temporalidad (cron o a pedido) y los servicios que recorre: scraping de vacantes, enriquecimiento de empresas, búsqueda de decisores y scraping de perfiles.
 1, Fuentes de datos: un servicio por proveedor trae cada tipo de dato. Vacantes, empresas y decisores alimentan a Ventas; talento humano alimenta a Talent Acquisition.
 2, Núcleo: Solvo Platform procesa con IA, guarda todo en un formato único, concentra la configuración y registra la ejecución y el consumo.
 3, Consumo: Ventas trabaja desde su aplicación web, recibe por correo las vacantes de los clientes actuales y exporta al CRM; Talent Acquisition trabaja desde Solvo Recruiter Platform y exporta al ATS.
@@ -273,10 +273,10 @@ La banda inferior indica qué producto construye cada capa.</aside>
 <h3>Servicios incluidos</h3>
 <p class="dim-text">Etapas que recorre el flujo, en orden.</p>
 <p class="dim-label">Opciones</p>
-<p class="dim-ex">Scraping de vacantes<br>Enriquecimiento de empresas<br>Búsqueda de decisores<br>Búsqueda de talento</p>
+<p class="dim-ex">Scraping de vacantes<br>Enriquecimiento de empresas<br>Búsqueda de decisores<br>Scraping de perfiles</p>
 </div>
 </div>
-<aside>Los cuatro parámetros son los mismos para todos los triggers. Un trigger puede recorrer las tres etapas, como Clientes nuevos, o terminar antes: Clientes actuales solo busca vacantes, e Investigación a pedido entra directo al enriquecimiento de empresas y sigue a decisores. Talent Pool usa la búsqueda de talento sobre un listado de posiciones y ciudades. Los servicios no saben qué trigger los activó; la configuración decide qué proveedores se usan, en qué orden y en qué países. Los valores son ejemplos de la configuración inicial.</aside>
+<aside>Los cuatro parámetros son los mismos para todos los triggers. Un trigger puede recorrer las tres etapas, como Clientes nuevos, o terminar antes: Clientes actuales solo busca vacantes, e Investigación a pedido entra directo al enriquecimiento de empresas y sigue a decisores. Talent Pool usa el scraping de perfiles sobre un listado de posiciones y ciudades. Los servicios no saben qué trigger los activó; la configuración decide qué proveedores se usan, en qué orden y en qué países. Los valores son ejemplos de la configuración inicial.</aside>
 </section>
 <section id="triggers" lang="es" data-transition="fade">
 <p class="eyebrow">0 · Configuración</p>
@@ -291,7 +291,7 @@ La banda inferior indica qué producto construye cada capa.</aside>
 <tr><td class="tn">A pedido</td><td>País de la empresa</td><td>Las habilitadas en ese país</td><td>Solicitud desde la plataforma</td><td>Vacantes</td></tr>
 <tr><td class="tn">Investigación a pedido</td><td>Empresa creada en la plataforma</td><td>Apollo y Bright Data</td><td>Solicitud desde la plataforma</td><td>Empresas y decisores</td></tr>
 <tr><td class="tn">Países de contratación</td><td>Colombia, México, Argentina, Perú, Guatemala, Kenia y Filipinas</td><td>Indeed, LinkedIn y Computrabajo</td><td>Cron, lunes a viernes</td><td>Vacantes</td></tr>
-<tr><td class="tn">Talent Pool</td><td>Posiciones y ciudades del listado</td><td>LinkedIn</td><td>Cron, cada 7 días</td><td>Búsqueda de talento</td></tr>
+<tr><td class="tn">Talent Pool</td><td>Posiciones y ciudades del listado</td><td>LinkedIn</td><td>Cron, cada 7 días</td><td>Scraping de perfiles</td></tr>
 </tbody>
 </table>
 <p class="note">Valores de la configuración inicial.</p>
