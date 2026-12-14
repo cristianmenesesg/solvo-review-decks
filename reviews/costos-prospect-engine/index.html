@@ -68,6 +68,7 @@ table.res th.hc,table.res td.hc{color:var(--acc)}
 #dr .fx{background:var(--panel);border-radius:10px;padding:10px 12px;margin:8px 0 10px}
 #dr .fx b{font-family:Poppins,sans-serif}
 #dr .src{color:var(--ink2);font-size:13px}
+#dr table.dt{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0 8px}#dr table.dt th,#dr table.dt td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}#dr table.dt thead th{font-weight:600;color:var(--ink2)}#dr table.dt td{text-align:right}
 table.hcx{margin-top:16px}table.gdp small.calc,table.gdp th small{display:block;font-size:12px;color:var(--ink2);font-weight:400}table.gdr td.hc,table.gdr th.hc{color:var(--acc)}table.gdx th small{font-weight:400;color:var(--ink2)}table.gdx small.calc{display:block;font-size:12px;color:var(--ink2);font-weight:400}
 table.res th.hc{white-space:normal;width:190px}table.res th.hc small{display:block;text-transform:none;letter-spacing:0}
 @media(max-width:640px){table.res td.hc:empty{display:none}}
@@ -334,9 +335,25 @@ function gdPage(){const c=gdCalc(GD,GD_K),u=gdCalc(GD,1),b=PA_.own,oai=pick(PA_,
 // Panel lateral: de dónde sale cada cifra
 const vv=(a,m)=>`<p><b>Motor actual:</b> ${a} · <b>Modular:</b> ${m}</p>`,src=l=>`<h3>Fuente</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul>`,ojo=t=>`<p class="src">${t}</p>`,fx=t=>`<div class="fx">${t}</div>`;
 const EXP={
- av:()=>({t:'Avisos nuevos detectados',h:fx('Búsquedas al mes × <b>0,67</b> avisos nuevos por búsqueda')+vv(g(RA.av),g(RM.av)+' (EE. UU. busca los 50 estados cada día: ×5)')+
-  src(['0,67 por búsqueda: logs de producción, noviembre.','Mercado: Indeed publica ~<b>2,2–2,4 M</b> avisos al mes en EE. UU. y ~<b>26.500</b> en España. Medición propia en Indeed (Oxylabs, 13-dic): búsqueda sin término, últimos 7 días, por estado. Indeed no publica esta cifra.'])+
-  ojo('El Modular toma el 9%–22% de lo que devuelven sus búsquedas en EE. UU.: cabe. En España ya está en el techo.')}),
+ av:()=>{const su=SR.us*DH,se=SR.es*DH,mu=SR.us*US_X*DH;return {t:'Avisos nuevos detectados',h:
+  `<h3>Búsquedas proyectadas al mes</h3><table class="dt"><thead><tr><th></th><th>EE. UU.</th><th>España</th><th>Total</th></tr></thead><tbody>
+   <tr><th>Motor actual</th><td>${g(su)}</td><td>${g(se)}</td><td><b>${g(su+se)}</b></td></tr>
+   <tr><th>Modular</th><td>${g(mu)}</td><td>${g(se)}</td><td><b>${g(mu+se)}</b></td></tr></tbody></table>
+   <ul><li><b>Actual:</b> así trabaja hoy. EE. UU.: 75 términos × 8 a 12 estados por día hábil (una ciudad por estado; rota los estados en la semana). España: 75 términos × 20 ciudades cada día hábil.</li>
+   <li><b>Modular:</b> EE. UU. busca los 50 estados todos los días: 75 × 50 = 3.750 por día hábil, cinco veces las de hoy. España igual.</li>
+   <li>75 términos = catálogo del 7-dic, 15 posiciones × 5 términos. El mes tiene 21,5 días hábiles.</li></ul>`+
+  `<h3>Avisos nuevos proyectados</h3>`+fx(`Actual: ${g(su+se)} búsquedas × <b>0,67</b> = <b>${g(RA.av)}</b> (EE. UU. ${g(RA.avUs)} · España ${g(RA.avEs)})`)+
+  `<ul><li><b>0,67 avisos nuevos por búsqueda</b> y el reparto 85% EE. UU. / 15% España: medidos en producción (logs de noviembre y rendimiento del catálogo).</li>
+   <li><b>Modular:</b> EE. UU. hace 5 veces las búsquedas, así que sus avisos × 5 = ${g(RM.avUs)}; España no cambia. Total <b>${g(RM.av)}</b>. Es un techo: buscar el mismo estado cada día puede repetir avisos.</li></ul>`+
+  `<h3>Mercado general: cuánto publica Indeed</h3><table class="dt"><thead><tr><th></th><th>EE. UU.</th><th>España</th></tr></thead><tbody>
+   <tr><th>Todo Indeed, al mes</th><td><b>2,2–2,4 M</b></td><td><b>~26.500</b></td></tr>
+   <tr><th>Con nuestros 75 términos</th><td>635.000–1,55 M</td><td>17.000–36.000</td></tr>
+   <tr><th>Lo que toma el motor</th><td>Actual 2%–4% · Modular 9%–22%</td><td>14%–29%</td></tr></tbody></table>
+   <p><b>Cómo se obtuvo</b> (medición propia, 13-dic-2026, por la API de Oxylabs; Indeed no publica estas cifras):</p>
+   <ul><li><b>Todo Indeed:</b> búsqueda sin término con el filtro «últimos 7 días» en cada uno de los 50 estados: 546.652 avisos por semana; con 92% de únicos, ~500.000. × 4,33 semanas = 2,2–2,4 M. España: una búsqueda en todo el país, 6.110 por semana.</li>
+   <li><b>Con nuestros términos:</b> cada uno de los 75 términos en los 50 estados y en las 20 ciudades de España, últimos 7 días: 5.250 búsquedas. El rango va de contar solo el término más grande de cada posición a sumar todos.</li>
+   <li><b>Contraste:</b> Lightcast cuenta 3,8 M avisos nuevos al mes en todos los portales de EE. UU. (oct-2026): Indeed sería el 57%–62%.</li></ul>`+
+  ojo('EE. UU. tiene volumen de sobra: el límite es cómo se busca. En España los avisos del rol ya están en el techo.')}},
  via:()=>({t:'Vacantes viables',h:fx('Avisos nuevos × <b>40%</b> EE. UU. · <b>56%</b> España')+vv(g(RA.via),g(RM.via))+
   src(['Tasas del modelo de la página.','Contraste: el rendimiento del catálogo midió 63% de viables con el término en el título y 42% en avisos de otro rol (EE. UU.).'])}),
  newco:()=>({t:'Empresas nuevas con vacante viable',h:fx('Actual: <b>442</b> por día hábil · Modular: <b>0,135</b> por aviso nuevo en EE. UU.')+vv(g(RA.newco),g(RM.newco))+
