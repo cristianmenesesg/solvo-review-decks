@@ -65,7 +65,7 @@ table.res th.hc,table.res td.hc{color:var(--acc)}
 #dr .bd{padding:12px 20px 24px;overflow-y:auto;font-size:14px;line-height:1.55}
 #dr h3{margin:16px 0 4px;font:600 12px Poppins,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--acc)}
 #dr p{margin:0 0 6px}#dr ul{margin:0;padding-left:18px}#dr li{margin-bottom:4px}
-#dr .fx{background:var(--panel);border-radius:10px;padding:10px 12px;margin:4px 0}
+#dr .fx{background:var(--panel);border-radius:10px;padding:10px 12px;margin:8px 0 10px}
 #dr .fx b{font-family:Poppins,sans-serif}
 #dr .src{color:var(--ink2);font-size:13px}
 table.hcx{margin-top:16px}table.gdp small.calc,table.gdp th small{display:block;font-size:12px;color:var(--ink2);font-weight:400}table.gdr td.hc,table.gdr th.hc{color:var(--acc)}table.gdx th small{font-weight:400;color:var(--ink2)}table.gdx small.calc{display:block;font-size:12px;color:var(--ink2);font-weight:400}
@@ -332,38 +332,26 @@ function gdPage(){const c=gdCalc(GD,GD_K),u=gdCalc(GD,1),b=PA_.own,oai=pick(PA_,
     `</tbody><tfoot><tr><th scope="row">Total</th><td data-l=""></td><td class="r cost" data-l="Total">+${usd(c.t)}</td></tr></tfoot></table>`+
     `<p class="note">El rendimiento sale de una prueba en cuatro ciudades grandes y se reduce con la relación de Indeed entre producción y la prueba. Con el rendimiento de la prueba sin reducir, Glassdoor suma hasta +${usd(u.t)} al mes y ${g(u.av)} avisos nuevos. España no se probó.</p></section>`}
 // Panel lateral: de dónde sale cada cifra
-const sec=(t,h)=>`<h3>${t}</h3>${h}`;
+const vv=(a,m)=>`<p><b>Motor actual:</b> ${a} · <b>Modular:</b> ${m}</p>`,src=l=>`<h3>Fuente</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul>`,ojo=t=>`<p class="src">${t}</p>`,fx=t=>`<div class="fx">${t}</div>`;
 const EXP={
- av:()=>({t:'Avisos nuevos detectados',h:sec('Qué es','<p>Avisos de Indeed que el motor ve por primera vez en el mes, de cualquier rol. Todavía no se filtran.</p>')+
-  sec('Cómo se calcula',`<div class="fx">Búsquedas al mes × <b>0,67</b> avisos nuevos por búsqueda</div><ul><li><b>Motor actual:</b> unas ${g((SR.us+SR.es)*DH)} búsquedas al mes = <b>${g(RA.av)}</b> avisos. El 85% viene de EE. UU.</li><li><b>Motor Modular:</b> EE. UU. busca los 50 estados todos los días, cinco veces más, y sus avisos se multiplican por cinco. España no cambia. Total: <b>${g(RM.av)}</b>.</li></ul>`)+
-  sec('De dónde salen los datos','<ul><li>0,67 avisos nuevos por búsqueda: logs de Oxylabs en producción, noviembre.</li><li>Búsquedas: catálogo de la semana del 7-dic, 15 posiciones × 5 términos por país.</li></ul>')+
-  sec('Frente al mercado','<p>Indeed publica unos <b>2,2–2,4 M</b> avisos nuevos al mes en EE. UU. y unos <b>26.500</b> en España.</p><p class="src">Fuente: medición propia en Indeed del 13-dic-2026 por la API de Oxylabs; Indeed no publica esta cifra. Búsqueda sin término con el filtro de los últimos 7 días, en cada uno de los 50 estados (546.652 avisos por semana; con el 92% de únicos, unos 500.000) y en toda España (6.110 por semana), × 4,33 semanas. Contraste: Lightcast cuenta 3,8 M avisos nuevos únicos al mes en todos los portales de EE. UU. (oct-2026, vía Hireology): Indeed sería el 57%–62%.</p><ul><li><b>EE. UU.:</b> con las 15 posiciones, la búsqueda devuelve 635.000–1,55 M avisos al mes. El Modular capta el 9%–22%: cabe.</li><li><b>España:</b> devuelve 17.000–36.000. El motor capta el 14%–29%, pero los avisos del rol ya están en el techo: buscar más no suma.</li></ul><p class="src">Muestra del 13-dic: 5.250 búsquedas en Indeed, últimos 7 días. Informe «Volumen real de vacantes en Indeed».</p>')+
-  sec('Qué tan firme','<p>El ×5 del Modular es un techo: buscar el mismo estado cada día puede repetir avisos.</p>')}),
- via:()=>({t:'Vacantes viables',h:sec('Qué es','<p>Avisos de una posición que Solvo cubre y que se puede hacer en remoto. Lo decide el análisis con IA de cada aviso.</p>')+
-  sec('Cómo se calcula',`<div class="fx">Avisos nuevos × <b>40%</b> en EE. UU. y × <b>56%</b> en España</div><ul><li><b>Motor actual:</b> ${g(RA.via)}</li><li><b>Motor Modular:</b> ${g(RM.via)}</li></ul>`)+
-  sec('De dónde salen los datos','<p>Las tasas son las del modelo de la página. Como contraste, el rendimiento del catálogo (exports de producción) midió en EE. UU. un 63% de viables cuando el aviso tiene el término en el título y un 42% cuando es de otro rol.</p>')}),
- newco:()=>({t:'Empresas nuevas con vacante viable',h:sec('Qué es','<p>Empresas que el motor no tenía y que publican al menos una vacante viable.</p>')+
-  sec('Cómo se calcula',`<ul><li><b>Motor actual:</b> unas 442 por día hábil, el centro de las 345–539 que entran hoy = <b>${g(RA.newco)}</b> al mes.</li><li><b>Motor Modular:</b> en EE. UU., 0,135 empresas por aviso nuevo; en España, las de hoy = <b>${g(RM.newco)}</b>.</li></ul>`)+
-  sec('De dónde salen los datos','<ul><li>345–539 por día hábil: producción, semana del 23-nov.</li><li>0,135 por aviso: modelo de PEM.</li></ul>')}),
- E:()=>({t:'Empresas investigadas',h:sec('Qué es','<p>Empresas que pasan por el enriquecimiento con Apollo, Bright Data e IA.</p>')+
-  sec('Cómo se calcula',`<ul><li><b>Motor actual:</b> el tope de 288 por día × 30 días = <b>${g(RA.E)}</b>. La cola trabaja los 7 días y hoy está saturada: entran más empresas de las que investiga.</li><li><b>Motor Modular:</b> sin tope, todas las empresas nuevas con vacante viable = <b>${g(RM.E)}</b>.</li></ul>`)}),
- Q:()=>({t:'Empresas que califican',h:sec('Qué es','<p>Empresas con puntaje de ICP de 50 o más, después del análisis con IA.</p>')+
-  sec('Cómo se calcula',`<div class="fx">Empresas investigadas × <b>34%</b> en EE. UU. y × <b>37%</b> en España</div><ul><li><b>Motor actual:</b> ${g(RA.Q)}</li><li><b>Motor Modular:</b> ${g(RM.Q)}</li></ul>`)+
-  sec('De dónde salen los datos','<p>Informe de consumo de APIs (§3), producción de noviembre. El rendimiento del catálogo lo confirma: califica entre el 34% y el 36% sin importar el título del aviso.</p>')}),
- dm:()=>({t:'Decisores',h:sec('Qué es','<p>Personas con cargo de decisión en las empresas que califican: hasta 5 por empresa, o 2 si no hay de nivel 1.</p>')+
-  sec('Cómo se calcula',`<div class="fx">Empresas buscadas × <b>88,5%</b> con decisores × <b>3,55</b> por empresa</div><ul><li><b>Motor actual:</b> tope de 100 empresas por día = <b>${g(RA.dm)}</b> decisores.</li><li><b>Motor Modular:</b> sin tope = <b>${g(RM.dm)}</b>.</li></ul>`)+
-  sec('De dónde salen los datos','<p>Export de producción del 28-nov al 1-dic, con las horas corregidas.</p>')}),
- mail:()=>({t:'Decisores con correo',h:sec('Cómo se calcula','<div class="fx">Decisores × <b>99%</b> con correo, el 80% verificado</div>')+sec('De dónde salen los datos','<p>Export de producción del 28-nov al 1-dic. El correo sale de Apollo; Hunter lo verifica mientras siga en el motor.</p>')}),
- ph:()=>({t:'Decisores con número',h:sec('Qué es','<p>Decisores de nivel 1 con un teléfono móvil o directo, hasta 2 por empresa.</p>')+
-  sec('Cómo se calcula',`<div class="fx">Empresas con decisores × <b>1,77</b> pedidos de número × hallazgo de Apollo (<b>77%</b> EE. UU., <b>74%</b> España)</div><p>Con una cascada detrás de Apollo, se suma el 46% de los que Apollo no encuentra; de esos, 9 de cada 13 traen número de EE. UU. y cuentan como lead.</p><ul><li><b>Motor actual:</b> ${g(RA.ph)}</li><li><b>Motor Modular:</b> ${g(RM.ph)}</li></ul>`)+
-  sec('De dónde salen los datos','<ul><li>Pedidos y hallazgo de Apollo: producción.</li><li>Cascada: prueba del 7-dic con la cuenta de desarrollo, 28 decisores. La muestra es chica.</li></ul>')}),
- hc:()=>({t:'Países de contratación',h:sec('Qué es',`<p>Vacantes de Indeed en ${HC_LIST}. Llegan hasta el análisis de empresas; no se buscan decisores. Suman lo mismo a los dos motores y van aparte del total.</p>`)+
-  sec('Cómo se calcula','<ul><li>Vacantes nuevas: 18.800–23.900 al mes; se usa el centro, 21.350.</li><li>Viables: 40%, como en EE. UU.</li><li>Califican: entre 10% (solo multinacionales o extranjeras) y 37% (como España); se usa 23,5%.</li></ul>')+
-  sec('De dónde salen los datos','<p>POC de Indeed del 27-nov (HUPEM-1.4 a 1.12), con una página por búsqueda. Viables y empresas que califican no están medidos.</p>')}),
- gd:()=>({t:'Glassdoor en el motor actual',h:sec('Qué es','<p>Glassdoor como segundo portal de vacantes del motor actual, en EE. UU., con las mismas búsquedas que Indeed y su API en Apify. Va aparte del total.</p>')+
-  sec('Cómo se calcula',`<div class="fx">${g(GD_SRCH)} búsquedas × <b>1,4</b> avisos nuevos por búsqueda × <b>0,24</b> = <b>${g(gdCalc(GD,GD_K).av)}</b> avisos nuevos al mes</div><ul><li>Avisos nuevos: los de empresas que no están en Indeed.</li><li>0,24 ajusta a las ciudades del motor: 0,67 avisos nuevos por búsqueda de Indeed en producción frente a 2,82 en la prueba.</li><li>Costo: 3,6 resultados cobrados por búsqueda × USD 0,36 por 1.000, más USD 0,0009 por ejecución, más el análisis con IA de cada aviso nuevo.</li></ul>`)+
-  sec('De dónde salen los datos','<p>Prueba del 7-dic: 120 búsquedas del catálogo en New York, Houston, Chicago y Phoenix, último día. El «hasta» usa el rendimiento de la prueba sin reducir.</p>')+
-  sec('Qué no suma','<p>No hace falta la consulta de detalle en Oxylabs. Las empresas nuevas entran bajo el tope de investigación, que ya está lleno, así que reemplazan empresas de Indeed. España no se probó.</p>')})
+ av:()=>({t:'Avisos nuevos detectados',h:fx('Búsquedas al mes × <b>0,67</b> avisos nuevos por búsqueda')+vv(g(RA.av),g(RM.av)+' (EE. UU. busca los 50 estados cada día: ×5)')+
+  src(['0,67 por búsqueda: logs de producción, noviembre.','Mercado: Indeed publica ~<b>2,2–2,4 M</b> avisos al mes en EE. UU. y ~<b>26.500</b> en España. Medición propia en Indeed (Oxylabs, 13-dic): búsqueda sin término, últimos 7 días, por estado. Indeed no publica esta cifra.'])+
+  ojo('El Modular toma el 9%–22% de lo que devuelven sus búsquedas en EE. UU.: cabe. En España ya está en el techo.')}),
+ via:()=>({t:'Vacantes viables',h:fx('Avisos nuevos × <b>40%</b> EE. UU. · <b>56%</b> España')+vv(g(RA.via),g(RM.via))+
+  src(['Tasas del modelo de la página.','Contraste: el rendimiento del catálogo midió 63% de viables con el término en el título y 42% en avisos de otro rol (EE. UU.).'])}),
+ newco:()=>({t:'Empresas nuevas con vacante viable',h:fx('Actual: <b>442</b> por día hábil · Modular: <b>0,135</b> por aviso nuevo en EE. UU.')+vv(g(RA.newco),g(RM.newco))+
+  src(['442: centro de las 345–539 que entran hoy por día hábil (producción).','0,135: modelo de PEM.'])}),
+ E:()=>({t:'Empresas investigadas',h:fx('Actual: tope de <b>288</b> por día × 30 · Modular: todas las nuevas')+vv(g(RA.E),g(RM.E))+ojo('En el actual la cola está saturada: entran más empresas de las que se investigan.')}),
+ Q:()=>({t:'Empresas que califican',h:fx('Investigadas × <b>34%</b> EE. UU. · <b>37%</b> España (ICP ≥ 50)')+vv(g(RA.Q),g(RM.Q))+src(['Informe de consumo de APIs, producción de noviembre.'])}),
+ dm:()=>({t:'Decisores',h:fx('Empresas buscadas × <b>88,5%</b> con decisores × <b>3,55</b> por empresa')+vv(g(RA.dm)+' (tope de 100 empresas por día)',g(RM.dm))+src(['Export de producción, 28-nov al 1-dic.'])}),
+ mail:()=>({t:'Decisores con correo',h:fx('Decisores × <b>99%</b> con correo (80% verificado)')+vv(g(RA.mail),g(RM.mail))+src(['Export de producción, 28-nov al 1-dic.'])}),
+ ph:()=>({t:'Decisores con número',h:fx('Empresas con decisores × <b>1,77</b> pedidos × hallazgo de Apollo <b>77%</b> EE. UU. · <b>74%</b> España')+vv(g(RA.ph),g(RM.ph))+
+  src(['Pedidos y hallazgo: producción.','Cascada: suma el 46% de lo que Apollo no encuentra; 9 de 13 con número de EE. UU. Prueba del 7-dic, 28 decisores.'])}),
+ hc:()=>({t:'Países de contratación',h:fx('<b>21.350</b> vacantes nuevas × <b>40%</b> viables · califica el <b>23,5%</b>')+
+  src(['Vacantes: POC de Indeed del 27-nov, 18.800–23.900 al mes (centro).','Viables y califican: supuestos, sin medir.'])+ojo('Llegan hasta el análisis de empresas; no se buscan decisores.')}),
+ gd:()=>({t:'Glassdoor en el motor actual',h:fx(`${g(GD_SRCH)} búsquedas × <b>1,4</b> avisos nuevos × <b>0,24</b> = <b>${g(gdCalc(GD,GD_K).av)}</b> al mes`)+
+  `<p><b>Costo:</b> 3,6 resultados por búsqueda × USD 0,36 / 1.000 + USD 0,0009 por ejecución, más el análisis con IA.</p>`+
+  src(['Prueba del 7-dic: 120 búsquedas en New York, Houston, Chicago y Phoenix.','0,24 ajusta a las ciudades del motor (Indeed: 0,67 en producción / 2,82 en la prueba).'])+ojo('Sin consulta de detalle. Las empresas nuevas reemplazan a las de Indeed: el tope de investigación ya está lleno.')})
 };
 const ib=k=>`<button type="button" class="ib" data-x="${k}" aria-label="De dónde sale esta cifra" title="De dónde sale">i</button>`;
 const ibl=(l,k)=>!k||!EXP[k]?l:l.includes('<small')?l.replace('<small',ib(k)+'<small'):l+ib(k);
