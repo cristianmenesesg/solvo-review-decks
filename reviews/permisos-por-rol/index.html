@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Permisos por rol — Solvo Sales Platform y Solvo Recruiter Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Open+Sans:wght@400;600&display=swap">
+<style>
+:root {
+  --ink: #1B1440;
+  --body: #4B4F63;
+  --night: #2E206D;
+  --purple: #775AE5;
+  --purple-d: #5038B3;
+  --purple-l: #F0ECFD;
+  --orange: #F19556;
+  --orange-d: #A0531E;
+  --orange-l: #FEF1E6;
+  --bg: #FAF9FD;
+  --card: #FFFEFD;
+  --line: #E4E1F0;
+  --muted: #EEEDF3;
+}
+
+body { font-family: 'Open Sans', Arial, sans-serif; color: var(--body); }
+
+section {
+  padding: 128px;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+h1, h2, h3 { font-family: 'Poppins', Arial, sans-serif; color: var(--ink); }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Portada ---------- */
+section.cover {
+  background: linear-gradient(125deg, #2E206D 0%, #5038B3 55%, #775AE5 100%);
+  justify-content: space-between;
+}
+.cover-logo { width: 260px; height: 90px; object-fit: contain; }
+.cover-body { display: flex; flex-direction: column; gap: 32px; }
+.cover-kicker { font-size: 32px; font-weight: 600; color: #FBC9A3; letter-spacing: 2px; }
+.cover-title { font-size: 128px; font-weight: 700; line-height: 1.05; color: #FFFEFD; }
+.cover-sub { font-size: 40px; color: #E4DEFB; }
+.cover-platforms { display: flex; gap: 24px; }
+.cover-pill { font-size: 28px; font-weight: 600; color: #FFFEFD; background: rgba(255, 255, 255, 0.14); border: 2px solid rgba(255, 255, 255, 0.35); border-radius: 999px; padding: 12px 32px; }
+
+/* ---------- Encabezado de slide ---------- */
+.head { display: flex; flex-direction: column; gap: 12px; margin-bottom: 40px; }
+.tags { display: flex; align-items: center; gap: 20px; }
+.eyebrow { font-size: 26px; font-weight: 600; letter-spacing: 2px; color: var(--purple-d); }
+.tag { font-size: 24px; font-weight: 600; border-radius: 999px; padding: 6px 22px; }
+.tag-own { background: var(--orange-l); color: var(--orange-d); }
+.tag-all { background: var(--purple-l); color: var(--purple-d); }
+.title { font-size: 80px; font-weight: 700; line-height: 1.1; }
+.lede { font-size: 34px; color: var(--body); }
+
+/* ---------- Mapa de roles ---------- */
+.map { display: grid; grid-template-columns: 1.45fr 1fr; gap: 40px; flex: 1; }
+.panel { background: var(--card); border: 2px solid var(--line); border-radius: 28px; padding: 40px 44px; display: flex; flex-direction: column; gap: 28px; }
+.panel-name { font-size: 40px; font-weight: 600; }
+.group { display: flex; flex-direction: column; gap: 14px; }
+.group-label { font-size: 26px; font-weight: 600; color: var(--body); }
+.chips { display: flex; gap: 16px; }
+.chip { border-radius: 20px; padding: 18px 24px; display: flex; flex-direction: column; gap: 4px; min-width: 210px; box-sizing: border-box; }
+.chip-own { background: var(--orange-l); }
+.chip-all { background: var(--purple-l); }
+.chip-name { font-size: 32px; font-weight: 600; color: var(--ink); }
+.chip-tag { font-size: 24px; color: var(--body); }
+.map-foot { font-size: 28px; color: var(--body); margin-top: 32px; display: flex; align-items: center; gap: 16px; }
+.map-foot-ico { width: 36px; height: 36px; color: var(--purple-d); }
+
+/* ---------- Slide de rol ---------- */
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 32px; margin-bottom: 32px; }
+.item {
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 24px;
+  padding: 20px 28px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  animation: rise 0.5s ease-out both;
+  animation-delay: calc(var(--i) * 90ms);
+}
+.ico { width: 68px; height: 68px; border-radius: 34px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.ico-own { background: var(--orange-l); }
+.ico-all { background: var(--purple-l); }
+.ico-glyph { width: 34px; height: 34px; }
+.ico-own .ico-glyph { color: var(--orange-d); }
+.ico-all .ico-glyph { color: var(--purple-d); }
+.item-text { font-size: 32px; font-weight: 600; color: var(--ink); line-height: 1.3; }
+
+.notes { display: flex; gap: 24px; margin-top: auto; }
+.note { flex: 1; display: flex; align-items: center; gap: 24px; border-radius: 24px; padding: 20px 32px; }
+.note-eq { background: var(--orange-l); border: 2px solid #F7C9A6; }
+.note-origin { background: var(--muted); border: 2px solid var(--line); }
+.note-ico { width: 44px; height: 44px; flex-shrink: 0; }
+.note-eq .note-ico { color: var(--orange-d); }
+.note-origin .note-ico { color: var(--purple-d); }
+.note-body { display: flex; flex-direction: column; gap: 2px; }
+.note-k { font-size: 24px; font-weight: 600; color: var(--orange-d); }
+.note-origin .note-k { color: var(--purple-d); }
+.note-v { font-size: 32px; font-weight: 600; color: var(--ink); line-height: 1.25; }
+
+/* ---------- Administrator: dos columnas ---------- */
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; flex: 1; align-items: start; }
+.col { background: var(--card); border: 2px solid var(--line); border-radius: 28px; padding: 32px 40px; display: flex; flex-direction: column; gap: 14px; }
+.col-sales { border-top: 8px solid var(--purple); }
+.col-ta { border-top: 8px solid var(--orange); }
+.col-title { font-size: 44px; font-weight: 600; line-height: 1.1; }
+.col-platform { font-size: 26px; font-weight: 600; color: var(--purple-d); margin-bottom: 6px; }
+.row { display: flex; align-items: center; gap: 20px; }
+.row-ico { width: 56px; height: 56px; border-radius: 28px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: var(--purple-l); }
+.row-glyph { width: 28px; height: 28px; color: var(--purple-d); }
+.col-ta .row-ico { background: var(--orange-l); }
+.col-ta .row-glyph { color: var(--orange-d); }
+.row-text { font-size: 30px; color: var(--ink); line-height: 1.3; }
+.col .note { margin-top: 6px; padding: 16px 28px; }
+.col .note-v { font-size: 30px; }
+
+
+html, body { margin: 0; height: 100%; background: #14102E; overflow: hidden; }
+* { margin: 0; padding: 0; }
+.stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: center; }
+.slide { position: absolute; inset: 0; width: 1920px; height: 1080px; display: none !important; }
+.slide.active { display: flex !important; }
+.hud { position: fixed; right: 16px; bottom: 14px; padding: 6px 10px; border-radius: 12px; background: rgba(20,16,46,.78); font: 600 14px 'Open Sans', Arial, sans-serif; color: #E4DEFB; display: flex; gap: 10px; align-items: center; user-select: none; }
+.hud button { background: rgba(255,255,255,.1); color: #fff; border: 1px solid rgba(255,255,255,.25); border-radius: 8px; width: 34px; height: 30px; cursor: pointer; font-size: 16px; }
+.hud button:hover { background: rgba(255,255,255,.2); }
+@media print {
+  @page { size: 1920px 1080px; margin: 0; }
+  html, body { overflow: visible; height: auto; background: none; }
+  .stage { position: static; transform: none !important; width: auto; height: auto; }
+  .slide { position: relative; display: flex !important; break-after: page; }
+  .hud { display: none; }
+  .item { animation: none !important; }
+}
+
+</style>
+</head>
+<body>
+<div class="stage">
+<section id="cover" lang="es" class="slide cover">
+<img class="cover-logo" src="data:image/webp;base64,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" alt="Solvo GenAI">
+<div class="cover-body">
+<p class="cover-kicker">ROLES Y PERMISOS</p>
+<h1 class="cover-title">Qué puede hacer<br>cada rol</h1>
+<div class="cover-platforms">
+<p class="cover-pill">Solvo Sales Platform</p>
+<p class="cover-pill">Solvo Recruiter Platform</p>
+</div>
+</div>
+</section>
+<section class="slide" id="roles" lang="es">
+<div class="head">
+<h2 class="title">Los roles de cada plataforma</h2>
+</div>
+<div class="map">
+<div class="panel">
+<h3 class="panel-name">Solvo Sales Platform</h3>
+<div class="group">
+<p class="group-label">De cartera · ven solo lo que tienen asignado</p>
+<div class="chips">
+<div class="chip chip-own"><p class="chip-name">Sales Rep</p><p class="chip-tag">Equipo EE. UU.</p></div>
+<div class="chip chip-own"><p class="chip-name">SDR</p><p class="chip-tag">Equipo Latinoamérica</p></div>
+</div>
+</div>
+<div class="group">
+<p class="group-label">De coordinación · ven todo</p>
+<div class="chips">
+<div class="chip chip-all"><p class="chip-name">Coordinator</p><p class="chip-tag">Equipo EE. UU.</p></div>
+<div class="chip chip-all"><p class="chip-name">Supervisor</p><p class="chip-tag">Equipo Latinoamérica</p></div>
+<div class="chip chip-all"><p class="chip-name">Administrator</p><p class="chip-tag">Configura</p></div>
+</div>
+</div>
+</div>
+<div class="panel">
+<h3 class="panel-name">Solvo Recruiter Platform</h3>
+<div class="group">
+<p class="group-label">Busca y contacta candidatos</p>
+<div class="chips">
+<div class="chip chip-own"><p class="chip-name">Recruiter</p><p class="chip-tag">Equipo de TA</p></div>
+</div>
+</div>
+<div class="group">
+<p class="group-label">Configura la búsqueda</p>
+<div class="chips">
+<div class="chip chip-all"><p class="chip-name">Administrator</p><p class="chip-tag">Configura</p></div>
+</div>
+</div>
+</div>
+</div>
+<p class="map-foot"><svg class="map-foot-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>Cada persona entra con su cuenta de Microsoft y tiene un solo rol.</p>
+</section>
+<section class="slide" id="sales-rep" lang="es">
+<div class="head">
+<div class="tags"><p class="eyebrow">SOLVO SALES PLATFORM</p><p class="tag tag-own">De cartera</p></div>
+<h2 class="title">Sales Rep</h2>
+<p class="lede">Trabaja las empresas y vacantes que tiene asignadas.</p>
+</div>
+<div class="grid">
+<div class="item" style="--i:0"><div class="ico ico-own"><svg class="ico-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div><p class="item-text">Ve sus empresas y vacantes</p></div>
+<div class="item" style="--i:1"><div class="ico ico-own"><svg class="ico-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div><p class="item-text">Edita sus empresas, contactos y etapa</p></div>
+<div class="item" style="--i:2"><div class="ico ico-own"><svg class="ico-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></div><p class="item-text">Cambia el estado de sus vacantes</p></div>
+<div class="item" style="--i:3"><div class="ico ico-own"><svg class="ico-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg></div><p class="item-text">Pide la investigación de sus empresas</p></div>
+<div class="item" style="--i:4"><div class="ico ico-own"><svg class="ico-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></div><p class="item-text">Crea empresas, que quedan a su nombre</p></div>
+<div class="item" style="--i:5"><div class="ico ico-own"><svg class="ico-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></div><p class="item-text">Exporta sus vacantes</p></div>
+</div>
+<div class="notes">
+<div class="note note-eq"><svg class="note-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><div class="note-body"><p class="note-k">Listado de Current Client</p><p class="note-v">Equivale al Supervisor</p></div></div>
+<div class="note note-origin"><svg class="note-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><div class="note-body"><p class="note-k">Origen</p><p class="note-v">Creado para los vendedores de EE. UU.</p></div></div>
+</div>
+</section>
+<section class="slide" id="sdr" lang="es">
+<div class="head">
+<div class="tags"><p class="eyebrow">SOLVO SALES PLATFORM</p><p class="tag tag-own">De cartera</p></div>
+<h2 class="title">SDR</h2>
+<p class="lede">Los mismos permisos que Sales Rep, sobre lo que tiene asignado.</p>
+</div>
+<div class="grid">
+<div class="item" style="--i:0"><div class="ico ico-own"><svg class="ico-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div><p class="item-text">Ve sus empresas y vacantes</p></div>
+<div class="item" style="--i:1"><div class="ico ico-own"><svg class="ico-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div><p class="item-text">Edita sus empresas, contactos y etapa</p></div>
+<div class="item" style="--i:2"><div class="ico ico-own"><svg class="ico-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></div><p class="item-text">Cambia el estado de sus vacantes</p></div>
+<div class="item" style="--i:3"><div class="ico ico-own"><svg class="ico-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg></div><p class="item-text">Pide la investigación de sus empresas</p></div>
+<div class="item" style="--i:4"><div class="ico ico-own"><svg class="ico-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></div><p class="item-text">Crea empresas, que quedan a su nombre</p></div>
+<div class="item" style="--i:5"><div class="ico ico-own"><svg class="ico-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></div><p class="item-text">Exporta sus vacantes</p></div>
+</div>
+<div class="notes">
+<div class="note note-origin"><svg class="note-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><div class="note-body"><p class="note-k">Origen</p><p class="note-v">Se sumó con el equipo de vendedores de Latinoamérica</p></div></div>
+</div>
+</section>
+<section class="slide" id="coordinator" lang="es">
+<div class="head">
+<div class="tags"><p class="eyebrow">SOLVO SALES PLATFORM</p><p class="tag tag-all">De coordinación</p></div>
+<h2 class="title">Coordinator</h2>
+<p class="lede">Ve todo el trabajo del equipo y lo reparte.</p>
+</div>
+<div class="grid">
+<div class="item" style="--i:0"><div class="ico ico-all"><svg class="ico-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div><p class="item-text">Ve todas las empresas y vacantes</p></div>
+<div class="item" style="--i:1"><div class="ico ico-all"><svg class="ico-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><p class="item-text">Asigna el Sales Rep y el SDR</p></div>
+<div class="item" style="--i:2"><div class="ico ico-all"><svg class="ico-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg></div><p class="item-text">Queda a cargo de lo que asigna</p></div>
+<div class="item" style="--i:3"><div class="ico ico-all"><svg class="ico-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></div><p class="item-text">Exporta empresas y vacantes</p></div>
+<div class="item" style="--i:4"><div class="ico ico-all"><svg class="ico-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></svg></div><p class="item-text">Filtra por asignado y por lo ya exportado</p></div>
+<div class="item" style="--i:5"><div class="ico ico-all"><svg class="ico-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/></svg></div><p class="item-text">Crea y borra empresas</p></div>
+</div>
+<div class="notes">
+<div class="note note-eq"><svg class="note-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><div class="note-body"><p class="note-k">Listado de Current Client</p><p class="note-v">Equivale al DP Manager</p></div></div>
+<div class="note note-origin"><svg class="note-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><div class="note-body"><p class="note-k">Origen</p><p class="note-v">Creado para los vendedores de EE. UU.</p></div></div>
+</div>
+</section>
+<section class="slide" id="supervisor" lang="es">
+<div class="head">
+<div class="tags"><p class="eyebrow">SOLVO SALES PLATFORM</p><p class="tag tag-all">De coordinación</p></div>
+<h2 class="title">Supervisor</h2>
+<p class="lede">Los mismos permisos que Coordinator.</p>
+</div>
+<div class="grid">
+<div class="item" style="--i:0"><div class="ico ico-all"><svg class="ico-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div><p class="item-text">Ve todas las empresas y vacantes</p></div>
+<div class="item" style="--i:1"><div class="ico ico-all"><svg class="ico-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><p class="item-text">Asigna el Sales Rep y el SDR</p></div>
+<div class="item" style="--i:2"><div class="ico ico-all"><svg class="ico-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg></div><p class="item-text">Queda a cargo de lo que asigna</p></div>
+<div class="item" style="--i:3"><div class="ico ico-all"><svg class="ico-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></div><p class="item-text">Exporta empresas y vacantes</p></div>
+<div class="item" style="--i:4"><div class="ico ico-all"><svg class="ico-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></svg></div><p class="item-text">Filtra por asignado y por lo ya exportado</p></div>
+<div class="item" style="--i:5"><div class="ico ico-all"><svg class="ico-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/></svg></div><p class="item-text">Crea y borra empresas</p></div>
+</div>
+<div class="notes">
+<div class="note note-origin"><svg class="note-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><div class="note-body"><p class="note-k">Origen</p><p class="note-v">Se sumó con el equipo de Latinoamérica</p></div></div>
+<div class="note note-eq"><svg class="note-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><div class="note-body"><p class="note-k">No confundir</p><p class="note-v">El Supervisor del listado equivale a Sales Rep</p></div></div>
+</div>
+</section>
+<section class="slide" id="recruiter" lang="es">
+<div class="head">
+<div class="tags"><p class="eyebrow">SOLVO RECRUITER PLATFORM</p><p class="tag tag-own">Equipo de TA</p></div>
+<h2 class="title">Recruiter</h2>
+<p class="lede">Busca talento en el pool y contacta a los candidatos.</p>
+</div>
+<div class="grid">
+<div class="item" style="--i:0"><div class="ico ico-own"><svg class="ico-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div><p class="item-text">Busca candidatos por perfil y palabras clave</p></div>
+<div class="item" style="--i:1"><div class="ico ico-own"><svg class="ico-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></svg></div><p class="item-text">Filtra por disponibilidad, idioma y ubicación</p></div>
+<div class="item" style="--i:2"><div class="ico ico-own"><svg class="ico-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><p class="item-text">Lanza AI Search y ve el costo antes</p></div>
+<div class="item" style="--i:3"><div class="ico ico-own"><svg class="ico-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></div><p class="item-text">Registra estatus y notas de cada candidato</p></div>
+<div class="item" style="--i:4"><div class="ico ico-own"><svg class="ico-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></div><p class="item-text">Exporta candidatos, con quién y cuándo</p></div>
+<div class="item" style="--i:5"><div class="ico ico-own"><svg class="ico-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></div><p class="item-text">Envía el correo de invitación</p></div>
+</div>
+</section>
+<section class="slide" id="admin" lang="es">
+<div class="head">
+<div class="tags"><p class="eyebrow">LAS DOS PLATAFORMAS</p><p class="tag tag-all">Configura</p></div>
+<h2 class="title">Administrator</h2>
+</div>
+<div class="cols">
+<div class="col col-sales">
+<p class="col-platform">SOLVO SALES PLATFORM</p>
+<h3 class="col-title">Admin de Sales</h3>
+<div class="row"><div class="row-ico"><svg class="row-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><p class="row-text">Todo lo que hace Coordinator</p></div>
+<div class="row"><div class="row-ico"><svg class="row-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div><p class="row-text">Edita y borra vacantes</p></div>
+<div class="row"><div class="row-ico"><svg class="row-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg></div><p class="row-text">Consulta los usuarios y sus roles</p></div>
+<div class="row"><div class="row-ico"><svg class="row-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M2 14h4M10 8h4M18 16h4"/></svg></div><p class="row-text">Configura posiciones, países y decisores</p></div>
+<div class="note note-eq"><svg class="note-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><div class="note-body"><p class="note-k">Listado de Current Client</p><p class="note-v">Se podría asignar al VP</p></div></div>
+</div>
+<div class="col col-ta">
+<p class="col-platform">SOLVO RECRUITER PLATFORM</p>
+<h3 class="col-title">Admin de TA</h3>
+<div class="row"><div class="row-ico"><svg class="row-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div><p class="row-text">Todo lo que hace Recruiter</p></div>
+<div class="row"><div class="row-ico"><svg class="row-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></div><p class="row-text">Administra los perfiles de búsqueda</p></div>
+<div class="row"><div class="row-ico"><svg class="row-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></div><p class="row-text">Define países, ciudades y frecuencia</p></div>
+<div class="row"><div class="row-ico"><svg class="row-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><p class="row-text">Fija el presupuesto de AI Search</p></div>
+<div class="row"><div class="row-ico"><svg class="row-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></div><p class="row-text">Ve la proyección del costo mensual</p></div>
+</div>
+</div>
+</section>
+</div>
+<div class="hud"><button id="prev" title="Anterior">&#8249;</button><span id="num"></span><button id="next" title="Siguiente">&#8250;</button><button id="full" title="Pantalla completa">&#9974;</button></div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];const stage=document.querySelector('.stage');const num=document.getElementById('num');
+let i=Math.max(0,Math.min(slides.length-1,(parseInt(location.hash.slice(1))||1)-1));
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${s})`;}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.classList.toggle('active',k===i));num.textContent=`${i+1} / ${slides.length}`;history.replaceState(null,'','#'+(i+1));}
+addEventListener('resize',fit);
+addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();show(i+1);}else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(i-1);}else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1);else if(e.key==='f')document.documentElement.requestFullscreen?.();});
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);document.getElementById('full').onclick=()=>document.documentElement.requestFullscreen?.();
+fit();show(i);
+</script>
+</body>
+</html>
