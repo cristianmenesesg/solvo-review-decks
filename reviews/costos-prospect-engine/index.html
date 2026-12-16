@@ -344,10 +344,10 @@ const TG={m:'Medido',c:'Configuración',s:'Supuesto'},qe=t=>`<p class="qe">${t}<
 const EXP={
  av:()=>{const su=SR.us*DH,se=SR.es*DH,mu=SR.us*US_X*DH,ku=RA.avUs/su,ke=RA.avEs/se,lo=[635000,17000],hi=[1550000,36000],rg=(v,i)=>`${pc(v/hi[i])}–${pc(v/lo[i])}`;return {t:'Avisos nuevos detectados',h:
   qe('Avisos de Indeed que el motor no tenía. Cada búsqueda es un término del catálogo en un lugar.')+
-  ct(AM,[['Búsquedas en EE. UU.',g(su),g(mu)],[`× ${d2(ku,2)} avisos nuevos por búsqueda`,g(RA.avUs),g(RM.avUs)],['Búsquedas en España',g(se),g(se)],[`× ${d2(ke,2)} avisos nuevos por búsqueda`,g(RA.avEs),g(RM.avEs)],['=Avisos nuevos al mes',g(RA.av),g(RM.av)]])+
+  ct(AM,[['Búsquedas en EE. UU.',g(su),g(mu)],['Avisos nuevos de EE. UU.',g(RA.avUs),`${g(RM.avUs)}<small>× 5, como las búsquedas</small>`],['Búsquedas en España',g(se),g(se)],['Avisos nuevos de España',g(RA.avEs),`${g(RM.avEs)}<small>igual que hoy</small>`],['=Avisos nuevos al mes',g(RA.av),g(RM.av)]])+
   sp([['c',`<b>Búsquedas.</b> Hoy: 75 términos en unos 10 estados por día hábil en EE. UU. y en 20 ciudades en España. El Modular busca los 50 estados todos los días: 5 veces más en EE. UU.`],
-      ['m',`<b>Avisos por búsqueda.</b> Hoy cada búsqueda trae 0,67 avisos nuevos, el 85% de EE. UU. (noviembre). Por país: ${d2(ku,2)} y ${d2(ke,2)}.`],
-      ['s','<b>Modular.</b> Cada búsqueda rinde como hoy. Es un techo: buscar cada día el mismo estado puede repetir avisos.']])+
+      ['m',`<b>Avisos nuevos.</b> Cada búsqueda devuelve una página de unos 15 avisos, pero solo cuentan los que el motor no tenía. En noviembre fueron 0,67 nuevos por búsqueda, el 85% de EE. UU.: ${g(RA.avUs)} y ${g(RA.avEs)} al mes.`],
+      ['s','<b>Modular.</b> Los avisos nuevos de EE. UU. crecen igual que las búsquedas. Es un techo: buscar el mismo estado todos los días trae avisos que ya vio el día anterior, como pasa hoy en España, que repite sus 20 ciudades cada día.']])+
   h3('Tamaño de Indeed al mes')+qe('Indeed no publica cuántos avisos nuevos recibe. Lo medimos el 13-dic: se cuentan los avisos de una semana y se lleva al mes en proporción.')+
   `<table class="dt ct"><thead><tr><th></th><th>Semana medida</th><th>Al mes (× 4,33)</th></tr></thead><tbody>
    <tr><th colspan="3">EE. UU.</th></tr>
