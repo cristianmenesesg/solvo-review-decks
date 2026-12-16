@@ -68,7 +68,7 @@ table.res th.hc,table.res td.hc{color:var(--acc)}
 #dr .fx{background:var(--panel);border-radius:10px;padding:10px 12px;margin:8px 0 10px}
 #dr .fx b{font-family:Poppins,sans-serif}
 #dr .src{color:var(--ink2);font-size:13px}
-#dr .qe{color:var(--ink2);margin:4px 0 2px}#dr ul.sp{list-style:none;padding:0}#dr ul.sp li{margin-bottom:8px}#dr .tg{display:inline-block;font:600 10.5px Poppins,sans-serif;text-transform:uppercase;letter-spacing:.03em;padding:1px 7px;border-radius:999px;margin-right:4px;vertical-align:1px}#dr .tg.m{background:color-mix(in srgb,#1a7f4b 16%,transparent);color:#1a7f4b}#dr .tg.c{background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc)}#dr .tg.s{background:color-mix(in srgb,#b26a00 18%,transparent);color:#9a5b00}
+#dr table.ct td{white-space:nowrap}#dr table.ct td small{display:block;font-size:11.5px;color:var(--ink2);font-weight:400}#dr table.ct tr.op th{font-weight:400;color:var(--ink2);padding-left:18px}#dr table.ct tr.tot th,#dr table.ct tr.tot td{font-weight:700;border-top:2px solid var(--ink2);border-bottom:0}#dr .qe{color:var(--ink2);margin:4px 0 2px}#dr ul.sp{list-style:none;padding:0}#dr ul.sp li{margin-bottom:8px}#dr .tg{display:inline-block;font:600 10.5px Poppins,sans-serif;text-transform:uppercase;letter-spacing:.03em;padding:1px 7px;border-radius:999px;margin-right:4px;vertical-align:1px}#dr .tg.m{background:color-mix(in srgb,#1a7f4b 16%,transparent);color:#1a7f4b}#dr .tg.c{background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc)}#dr .tg.s{background:color-mix(in srgb,#b26a00 18%,transparent);color:#9a5b00}
 #dr table.dt{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0 8px}#dr table.dt th,#dr table.dt td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}#dr table.dt thead th{font-weight:600;color:var(--ink2)}#dr table.dt td{text-align:right}
 table.hcx{margin-top:16px}table.gdp small.calc,table.gdp th small{display:block;font-size:12px;color:var(--ink2);font-weight:400}table.gdr td.hc,table.gdr th.hc{color:var(--acc)}table.gdx th small{font-weight:400;color:var(--ink2)}table.gdx small.calc{display:block;font-size:12px;color:var(--ink2);font-weight:400}
 table.res th.hc{white-space:normal;width:190px}table.res th.hc small{display:block;text-transform:none;letter-spacing:0}
@@ -337,105 +337,59 @@ function gdPage(){const c=gdCalc(GD,GD_K),u=gdCalc(GD,1),b=PA_.own,oai=pick(PA_,
 const ojo=t=>`<p class="src">${t}</p>`;
 const tb=(h,rows)=>`<table class="dt"><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>i?`<td>${c}</td>`:`<th>${c}</th>`).join('')}</tr>`).join('')}</tbody></table>`,h3=t=>`<h3>${t}</h3>`,ul=l=>`<ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul>`;
 const kk=(sc,k)=>sc.ks.find(x=>x.k===k)||{E:0,S:0,D:0,R:0},anm=c=>(ALTS.find(a=>a[0]===c)||[,''])[1];
-const TG={m:'Medido',c:'Configuración',s:'Supuesto'},qe=t=>`<p class="qe">${t}</p>`,cl=l=>`<div class="fx">${l.join('<br>')}</div>`,
- sp=l=>`<h3>Supuestos</h3><ul class="sp">${l.map(([t,x])=>`<li><span class="tg ${t}">${TG[t]}</span> ${x}</li>`).join('')}</ul>`;
+const TG={m:'Medido',c:'Configuración',s:'Supuesto'},qe=t=>`<p class="qe">${t}</p>`,
+ sp=l=>`<h3>De dónde sale</h3><ul class="sp">${l.map(([t,x])=>`<li><span class="tg ${t}">${TG[t]}</span> ${x}</li>`).join('')}</ul>`,
+ ct=(cols,rows)=>`<table class="dt ct"><thead><tr><th></th>${cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>{const l=r[0],cls=/^[×+]/.test(l)?'op':l[0]==='='?'tot':'';return `<tr class="${cls}"><th>${cls==='tot'?l.slice(1):l}</th>${r.slice(1).map(c=>`<td>${c}</td>`).join('')}</tr>`}).join('')}</tbody></table>`,
+ AM=['Actual','Modular'];
 const EXP={
- av:()=>{const su=SR.us*DH,se=SR.es*DH,mu=SR.us*US_X*DH,lo=[635000,17000],hi=[1550000,36000];return {t:'Avisos nuevos detectados',h:
-  qe('Avisos de Indeed que el motor no tenía. Cada búsqueda es un término del catálogo en un lugar: un estado de EE. UU. o una ciudad de España.')+
-  h3('Cálculo')+tb(['Al mes','EE. UU.','España','Total'],[['Búsquedas, actual',g(su),g(se),g(su+se)],['Búsquedas, Modular',g(mu),g(se),g(mu+se)]])+
-  cl([`<b>Actual:</b> ${g(su+se)} búsquedas × 0,67 avisos nuevos ≈ <b>${g(RA.av)}</b>`,`Por país: EE. UU. 85% = ${g(RA.avUs)} · España 15% = ${g(RA.avEs)}`,
-      `<b>Modular:</b> EE. UU. ${g(RA.avUs)} × 5 = ${g(RM.avUs)} · España ${g(RM.avEs)} = <b>${g(RM.av)}</b>`])+
-  sp([['c','<b>75 términos</b>: 15 posiciones × 5 términos, catálogo de la semana del 7-dic.'],
-      ['c',`<b>${g(SR.us)} búsquedas por día hábil en EE. UU.</b>: 75 términos × 10 estados en promedio (8 a 12 por día, una ciudad por estado; los estados rotan en la semana). <b>España ${g(SR.es)}</b>: 75 términos × 20 ciudades, todos los días hábiles.`],
-      ['s','<b>21,5 días hábiles</b> al mes.'],
-      ['m','<b>0,67 avisos nuevos por búsqueda</b>: informe de consumo de APIs, semana del 20 al 26-nov.'],
-      ['m','<b>85% EE. UU. y 15% España</b>: reparto de los avisos nuevos en los logs de producción de noviembre.'],
-      ['s','<b>Modular, × 5 en EE. UU.</b>: busca los 50 estados cada día en vez de 10, y se supone que los avisos crecen igual que las búsquedas. Es un techo: buscar el mismo estado todos los días puede devolver avisos ya vistos.'],
-      ['s','<b>Modular, España sin cambio</b>: ya busca sus 20 ciudades cada día.']])+
-  h3('Mercado: cuánto publica Indeed al mes')+tb(['','EE. UU.','España'],[['Todo Indeed','<b>2,2–2,4 M</b>','<b>~26.500</b>'],['Con nuestros 75 términos','635.000–1,55 M','17.000–36.000'],['Lo que toma el actual',`${pc(RA.avUs/hi[0])}–${pc(RA.avUs/lo[0])}`,`${pc(RA.avEs/hi[1])}–${pc(RA.avEs/lo[1])}`],['Lo que toma el Modular',`${pc(RM.avUs/hi[0])}–${pc(RM.avUs/lo[0])}`,`${pc(RM.avEs/hi[1])}–${pc(RM.avEs/lo[1])}`]])+
-  `<p>Medición propia del 13-dic-2026 con la API de Oxylabs, filtro «últimos 7 días». Indeed no publica estas cifras.</p>`+
-  ul(['<b>Todo Indeed:</b> búsqueda sin término en cada uno de los 50 estados: 546.652 avisos por semana × 4,33 semanas = 2,37 M al mes. Sin el 8% que se repite entre estados, 2,18 M. España, una búsqueda en todo el país: 6.110 × 4,33 ≈ 26.500.',
-      '<b>Con nuestros términos:</b> los 75 términos en los 50 estados y en las 20 ciudades de España (5.250 búsquedas). EE. UU. da 146.646–357.721 avisos por semana × 4,33. El piso cuenta solo el término más grande de cada posición, porque los términos de una misma posición traen avisos repetidos; el techo los suma todos.',
-      '<b>Lo que toma el motor:</b> sus avisos nuevos divididos por el rango anterior.',
-      '<b>Contraste:</b> Lightcast cuenta 3,8 M avisos nuevos al mes en todos los portales de EE. UU. (oct-2026). Indeed sería el 57%–62%.'])+
-  ojo('EE. UU. tiene volumen de sobra: el límite es cómo se busca. En España los avisos del rol ya están en el techo.')}},
+ av:()=>{const su=SR.us*DH,se=SR.es*DH,mu=SR.us*US_X*DH,ku=RA.avUs/su,ke=RA.avEs/se,lo=[635000,17000],hi=[1550000,36000],rg=(v,i)=>`${pc(v/hi[i])}–${pc(v/lo[i])}`;return {t:'Avisos nuevos detectados',h:
+  qe('Avisos de Indeed que el motor no tenía. Cada búsqueda es un término del catálogo en un lugar.')+
+  ct(AM,[['Búsquedas en EE. UU.',g(su),g(mu)],[`× ${d2(ku,2)} avisos nuevos por búsqueda`,g(RA.avUs),g(RM.avUs)],['Búsquedas en España',g(se),g(se)],[`× ${d2(ke,2)} avisos nuevos por búsqueda`,g(RA.avEs),g(RM.avEs)],['=Avisos nuevos al mes',g(RA.av),g(RM.av)]])+
+  sp([['c',`<b>Búsquedas.</b> Hoy: 75 términos en unos 10 estados por día hábil en EE. UU. y en 20 ciudades en España. El Modular busca los 50 estados todos los días: 5 veces más en EE. UU.`],
+      ['m',`<b>Avisos por búsqueda.</b> Hoy cada búsqueda trae 0,67 avisos nuevos, el 85% de EE. UU. (noviembre). Por país: ${d2(ku,2)} y ${d2(ke,2)}.`],
+      ['s','<b>Modular.</b> Cada búsqueda rinde como hoy. Es un techo: buscar cada día el mismo estado puede repetir avisos.']])+
+  h3('Frente al mercado')+tb(['Al mes','EE. UU.','España'],[['Todo Indeed','2,2–2,4 M','~26.500'],['Con nuestros 75 términos','0,6–1,5 M','17.000–36.000'],['Lo que toma el actual',rg(RA.avUs,0),rg(RA.avEs,1)],['Lo que toma el Modular',rg(RM.avUs,0),rg(RM.avEs,1)]])+
+  ojo('Medición propia en Indeed del 13-dic (API de Oxylabs): avisos de los últimos 7 días en los 50 estados y en España, sin término y con cada término, × 4,33 semanas. Indeed no publica estas cifras.')}},
  via:()=>({t:'Vacantes viables',h:
-  qe('Avisos nuevos que el análisis con IA marca como viables para trabajo remoto.')+
-  h3('Cálculo')+cl([`<b>Actual:</b> EE. UU. ${g(RA.avUs)} × 40% = ${g(RA.avUs*VIA.us)} · España ${g(RA.avEs)} × 56% = ${g(RA.avEs*VIA.es)} → <b>${g(RA.via)}</b>`,
-      `<b>Modular:</b> EE. UU. ${g(RM.avUs)} × 40% = ${g(RM.avUs*VIA.us)} · España ${g(RM.avEs*VIA.es)} → <b>${g(RM.via)}</b>`])+
-  sp([['m','<b>40% en EE. UU. y 56% en España</b>: export de producción del 25-nov al 3-dic. Las 15 posiciones del catálogo del 7-dic tienen la misma proporción que el resto (39% y 56%). La semana anterior, del 20 al 25-nov, dio 42% y 54%.'],
-      ['s','<b>Misma tasa en los dos motores</b>: el Modular busca más lugares, no otros términos.']])+
-  ojo('Contraste: el rendimiento del catálogo midió 63% de viables en avisos con el término en el título y 42% en avisos de otro rol (EE. UU.).')}),
- newco:()=>{const us=NEWCO*SPLIT.us,es=NEWCO*SPLIT.es,mu=RM.avUs*CO_PER_AV,r=us/RA.avUs;return {t:'Empresas nuevas con vacante viable',h:
-  qe('Empresas que aparecen por primera vez en la base con al menos una vacante viable. Son las que entran a la cola de investigación.')+
-  h3('Cálculo')+tb(['Al mes','EE. UU.','España','Total'],[['Actual',g(us),g(es),`<b>${g(RA.newco)}</b>`],['Modular',g(mu),g(es),`<b>${g(RM.newco)}</b>`]])+
-  cl([`<b>Actual:</b> 442 por día hábil × 21,5 = ${g(NEWCO)}; EE. UU. 84,5% y España 15,5%`,`<b>Modular:</b> EE. UU. ${g(RM.avUs)} avisos nuevos × 0,135 = ${g(mu)} · España, como hoy, ${g(es)}`])+
-  sp([['m','<b>442 por día hábil</b>: punto medio entre las 345 del 24-nov y las 539 del 20-nov (export de producción).'],
-      ['m','<b>84,5% EE. UU. y 15,5% España</b>: reparto de las empresas nuevas del export (2.361 y 433).'],
-      ['m','<b>0,135 empresas nuevas por aviso nuevo</b>: proporción del modelo de PEM, medida con la configuración de búsqueda del 23-nov. Es más baja que la de hoy porque buscar el mismo estado cada día repite empresas.'],
-      ['s','<b>España en el Modular, igual que hoy</b>: sus búsquedas no cambian.']])+
-  ojo(`Contraste: hoy salen ${d2(r,2)} empresas nuevas por aviso en EE. UU. (${g(us)} ÷ ${g(RA.avUs)}). Si cada aviso del Modular trajera empresas nuevas como hoy, serían unas ${g(RM.avUs*r)} en EE. UU. Referencia de mercado: en EE. UU. hay unas 212.000 empresas de 50 a 299 empleados (Census SUSB 2022).`)}},
+  qe('Avisos nuevos que la IA marca como viables para trabajo remoto.')+
+  ct(AM,[['Avisos nuevos de EE. UU.',g(RA.avUs),g(RM.avUs)],['× 40% viables',g(RA.avUs*VIA.us),g(RM.avUs*VIA.us)],['Avisos nuevos de España',g(RA.avEs),g(RM.avEs)],['× 56% viables',g(RA.avEs*VIA.es),g(RM.avEs*VIA.es)],['=Vacantes viables',g(RA.via),g(RM.via)]])+
+  sp([['m','<b>40% y 56%.</b> Export de producción del 25-nov al 3-dic.']])}),
+ newco:()=>{const us=NEWCO*SPLIT.us,es=NEWCO*SPLIT.es,mu=RM.avUs*CO_PER_AV;return {t:'Empresas nuevas con vacante viable',h:
+  qe('Empresas que aparecen por primera vez con al menos una vacante viable. Entran a la cola de investigación.')+
+  ct(AM,[['EE. UU.',`${g(us)}<small>442 por día × 21,5 × 84,5%</small>`,`${g(mu)}<small>${g(RM.avUs)} avisos × 0,135</small>`],['España',`${g(es)}<small>442 por día × 21,5 × 15,5%</small>`,`${g(es)}<small>igual que hoy</small>`],['=Empresas nuevas al mes',g(RA.newco),g(RM.newco)]])+
+  sp([['m','<b>442 por día hábil.</b> Hoy entran entre 345 y 539 (producción, 20 y 24-nov); se usa el punto medio.'],
+      ['m','<b>0,135 empresas por aviso.</b> Modelo de PEM con la búsqueda del 23-nov. Es menos que hoy porque buscar cada día repite empresas.']])}},
  E:()=>{const ea=A.ks.reduce((t,x)=>t+x.E,0),em=M.ks.reduce((t,x)=>t+x.E,0);return {t:'Empresas investigadas',h:
-  qe('Empresas nuevas a las que el motor completa los datos para darles un puntaje de ICP: Apollo las busca primero; si no las encuentra, Bright Data trae su información y la IA la consolida.')+
-  h3('Cálculo')+tb(['Al mes','EE. UU.','España','Total'],[['Actual',g(kk(A,'us').E),g(kk(A,'es').E),`<b>${g(ea)}</b>`],['Modular',g(kk(M,'us').E),g(kk(M,'es').E),`<b>${g(em)}</b>`]])+
-  cl([`<b>Actual:</b> 1 empresa cada 5 minutos = 12 por hora × 24 horas = 288 por día × 30 días = <b>${g(ea)}</b>`,`Entran ${g(RA.newco)}: quedan unas ${g(RA.newco-ea)} al mes sin investigar y la cola crece.`,
-      `<b>Modular:</b> investiga todas las que entran: ${g(kk(M,'us').E)} + ${g(kk(M,'es').E)} = <b>${g(em)}</b>`])+
-  sp([['c','<b>Tope de 288 por día</b>: el servicio toma una empresa de la cola cada 5 minutos. En la semana del 20-nov trabajó a 277 por día (informe de consumo de APIs).'],
-      ['c','<b>30 días al mes</b>: la cola trabaja todos los días, también los fines de semana, con lo que dejó la detección de los días hábiles.'],
-      ['s','<b>Reparto por país</b>: el mismo de las empresas que entran (84,5% y 15,5%).'],
-      ['s','<b>Modular sin tope</b>.']])}},
- Q:()=>{const cu=kk(A,'us').E*PA.us.q,ce=kk(A,'es').E*PA.es.q,mu=kk(M,'us').E*PA.us.q,me=kk(M,'es').E*PA.es.q;return {t:'Empresas que califican',h:
+  qe('Empresas nuevas a las que el motor completa los datos para darles un puntaje de ICP.')+
+  ct(AM,[['Empresas nuevas',g(RA.newco),g(RM.newco)],['Tope de investigación',`${g(ea)}<small>288 por día × 30</small>`,'sin tope'],['=Investigadas al mes',g(ea),g(em)]])+
+  sp([['c','<b>288 por día.</b> El motor toma una empresa cada 5 minutos, todos los días.']])+
+  ojo(`En el actual quedan unas ${g(RA.newco-ea)} empresas al mes sin investigar.`)}},
+ Q:()=>{const k=(s,c)=>kk(s,c).E;return {t:'Empresas que califican',h:
   qe('Empresas investigadas con puntaje de ICP de 50 o más. Pasan a la búsqueda de decisores.')+
-  h3('Cálculo')+cl([`<b>Actual:</b> EE. UU. ${g(kk(A,'us').E)} × 34% = ${g(cu)} · España ${g(kk(A,'es').E)} × 37% = ${g(ce)} → <b>${g(RA.Q)}</b>`,
-      `<b>Modular:</b> EE. UU. ${g(kk(M,'us').E)} × 34% = ${g(mu)} · España ${g(kk(M,'es').E)} × 37% = ${g(me)} → <b>${g(RM.Q)}</b>`])+
-  sp([['c','<b>Umbral de 50 puntos</b> de ICP.'],
-      ['m','<b>34% en EE. UU. y 37% en España</b>. En producción calificaron el 29%, el 34% y el 37% en las semanas del 2, 9 y 16-nov (informe de consumo de APIs). El rendimiento del catálogo midió 34%–36%, sin importar el título del aviso.'],
-      ['s','<b>Misma tasa en los dos motores</b>: cambia cuántas empresas se investigan, no cuáles califican.']])}},
+  ct(AM,[['Investigadas en EE. UU.',g(k(A,'us')),g(k(M,'us'))],['× 34% califican',g(k(A,'us')*PA.us.q),g(k(M,'us')*PA.us.q)],['Investigadas en España',g(k(A,'es')),g(k(M,'es'))],['× 37% califican',g(k(A,'es')*PA.es.q),g(k(M,'es')*PA.es.q)],['=Califican al mes',g(RA.Q),g(RM.Q)]])+
+  sp([['m','<b>34% y 37%.</b> Producción de noviembre (informe de consumo de APIs).']])}},
  dm:()=>{const S=sc=>sc.ks.reduce((t,x)=>t+x.S,0),D=sc=>sc.ks.reduce((t,x)=>t+x.D,0);return {t:'Decisores',h:
-  qe('Personas con cargo de decisión en las empresas que califican, buscadas en Apollo por dominio y cargo.')+
-  h3('Cálculo')+tb(['Al mes','Actual','Modular'],[['Empresas que califican',g(RA.Q),g(RM.Q)],['Empresas buscadas',g(S(A)),g(S(M))],['Con decisores (88,5%)',g(D(A)),g(D(M))],['Decisores (× 3,55)',`<b>${g(RA.dm)}</b>`,`<b>${g(RM.dm)}</b>`]])+
-  cl([`<b>Actual:</b> el tope es 100 empresas por día × 30 = 3.000. ${RA.Q>3000?`Califican ${g(RA.Q)}: se buscan 3.000 y las demás quedan en la cola.`:`Califican ${g(RA.Q)}, así que se buscan todas.`}`,`${g(S(A))} × 88,5% = ${g(D(A))} empresas con decisores × 3,55 = <b>${g(RA.dm)}</b>`,
-      `<b>Modular:</b> ${g(S(M))} × 88,5% = ${g(D(M))} × 3,55 = <b>${g(RM.dm)}</b>`])+
-  sp([['c','<b>Tope de 100 empresas por día</b>: fijo en el servicio de decisores. En la semana del 20-nov trabajó a 96 por día.'],
-      ['c','<b>Hasta 5 decisores por empresa</b> (o 2 si no hay de nivel 1).'],
-      ['m','<b>88,5% de las empresas con decisores y 3,55 por empresa</b>: export de producción del 28-nov al 1-dic, con las horas corregidas. En la semana del 20-nov fueron 75% y 3,26; se usa la medición más reciente.'],
-      ['s','<b>Modular sin tope</b>.']])}},
+  qe('Personas con cargo de decisión en las empresas que califican, buscadas en Apollo.')+
+  ct(AM,[['Empresas que califican',g(RA.Q),g(RM.Q)],['Empresas buscadas',`${g(S(A))}<small>tope: 100 por día × 30</small>`,`${g(S(M))}<small>sin tope</small>`],['× 88,5% tienen decisores',g(D(A)),g(D(M))],['=Decisores (× 3,55 por empresa)',g(RA.dm),g(RM.dm)]])+
+  sp([['c','<b>100 empresas por día</b> en el actual. Hoy califican menos, así que alcanza.'],['m','<b>88,5% y 3,55.</b> Export de producción del 28-nov al 1-dic.']])}},
  mail:()=>({t:'Decisores con correo',h:
-  qe('Decisores con dirección de correo.')+
-  h3('Cálculo')+cl([`<b>Actual:</b> ${g(RA.dm)} decisores × 99% = <b>${g(RA.mail)}</b>`,`<b>Modular:</b> ${g(RM.dm)} × 99% = <b>${g(RM.mail)}</b>`])+
-  sp([['m','<b>99% con correo y 80% verificado</b>: export de producción del 28-nov al 1-dic. En la semana del 20-nov, 75% verificado y 23% catch-all.'],
-      ['c','<b>El correo sale de Apollo</b>, 1 crédito por correo. En el motor actual Hunter lo verifica mientras le alcancen los créditos.']])}),
- ph:()=>{const a=PA_.ph,m=PM.ph,D=sc=>sc.ks.reduce((t,x)=>t+x.D,0),ln=(n,P,s)=>`<b>${n}:</b> ${g(D(s))} empresas con decisores × 1,77 = ${g(P.R)} pedidos → Apollo ${g(P.found)}`+(P.leads-P.found>=1?` → la cascada suma ${g(P.leads-P.found)}`:'')+` → <b>${g(P.leads)}</b>`;return {t:'Decisores con número',h:
-  qe('Decisores de nivel 1 con móvil o teléfono directo del país del decisor.')+
-  h3('Cálculo')+tb(['Al mes','Actual','Modular'],[['Empresas con decisores',g(D(A)),g(D(M))],['Pedidos de número (× 1,77)',g(a.R),g(m.R)],['Encontrados por Apollo',g(a.found),g(m.found)],['Sumados por la cascada',a.leads-a.found>=1?'+'+g(a.leads-a.found):'—',m.leads-m.found>=1?'+'+g(m.leads-m.found):'—'],['Con número',`<b>${g(a.leads)}</b>`,`<b>${g(m.leads)}</b>`]])+
-  cl([ln('Actual',a,A),ln('Modular',m,M),'Cascada: de lo que Apollo no encuentra, encuentra el 46% y cuentan 9 de cada 13.'])+
-  sp([['c','<b>Solo decisores de nivel 1, hasta 2 por empresa</b>.'],
-      ['m','<b>1,77 pedidos por empresa con decisores</b>: producción.'],
-      ['m','<b>Apollo encuentra el 77% en EE. UU. y el 74% en España</b>: producción (el análisis de la cascada midió 76%–86% y 74%).'],
-      ['m','<b>Cascada: 13 de 28</b> decisores que Apollo no tenía (46%); <b>9 de esos 13</b> con número de EE. UU. Prueba del 7-dic con la cuenta de desarrollo; la muestra es chica.'],
-      ['s','<b>Las otras cascadas</b> (Clay, APIs independientes) se suponen con el mismo hallazgo.'],
-      ['c',`<b>Alternativa elegida</b> en el selector de arriba: actual «${anm(COMP_A)}», Modular «${anm(COMP_M)}».`]])}},
+  ct(AM,[['Decisores',g(RA.dm),g(RM.dm)],['=Con correo (× 99%)',g(RA.mail),g(RM.mail)]])+
+  sp([['m','<b>99% con correo</b>, 80% verificado. Export de producción del 28-nov al 1-dic.']])}),
+ ph:()=>{const a=PA_.ph,m=PM.ph,D=sc=>sc.ks.reduce((t,x)=>t+x.D,0),cs=P=>P.leads-P.found>=1?g(P.leads-P.found):'—';return {t:'Decisores con número',h:
+  qe('Decisores de nivel 1 con móvil o teléfono directo.')+
+  ct(AM,[['Empresas con decisores',g(D(A)),g(D(M))],['× 1,77 números pedidos',g(a.R),g(m.R)],['× 77% encuentra Apollo (74% en España)',g(a.found),g(m.found)],['+ los que suma la cascada',cs(a),cs(m)],['=Con número al mes',g(a.leads),g(m.leads)]])+
+  sp([['m','<b>1,77 pedidos y 77% de Apollo</b> (74% en España). Producción.'],['m','<b>Cascada.</b> Encuentra el 46% de lo que Apollo no tiene; sirven 9 de cada 13 (prueba del 7-dic, muestra chica).'],
+      ['c',`<b>Alternativa</b> elegida arriba: actual «${anm(COMP_A)}», Modular «${anm(COMP_M)}».`]])}},
  hc:()=>{const e=HCV*CO_PER_AV;return {t:'Países de contratación',h:
-  qe(`${HC_LIST}, buscados en Indeed. Van aparte del total y suman lo mismo a los dos motores.`)+
-  h3('Cálculo')+cl([`<b>${g(HCV)}</b> avisos nuevos al mes`,`Viables: ${g(HCV)} × 40% = ${g(HCV*VIA.hc)}`,`Empresas nuevas: ${g(HCV)} × 0,135 = ${g(e)} (unas ${g(e/30)} por día)`,`Califican: ${g(e)} × 23,5% = <b>${g(e*HC_Q)}</b>`,`Consultas a Oxylabs: <b>${g(HCREQ)}</b> al mes`])+
-  sp([['m',`<b>${g(HCV)} avisos nuevos</b>: la POC de Indeed del 27-nov midió entre 18.800 y 23.900 al mes, con una página por búsqueda. Se usa el punto medio del rango.`],
-      ['m',`<b>${g(HCREQ)} consultas</b>: punto medio de las 24.000–28.000 de la misma POC.`],
-      ['s','<b>40% viables y 0,135 empresas por aviso</b>: como en EE. UU.'],
-      ['s','<b>Califica el 23,5%</b>: sin medir. Es el punto medio entre el 10% (si solo califican multinacionales o empresas extranjeras) y el 37% de España.'],
-      ['c','<b>Llegan hasta el análisis de empresas</b>: no se buscan decisores.']])+
-  ojo('En el motor actual van por encima del tope de investigación de 288 por día. Si el tope no se amplía, desplazan empresas de EE. UU. y España.')}},
- gd:()=>{const c=gdCalc(GD,GD_K),u=gdCalc(GD,1),rk=GD.res*GD_K,ok=GD.out*GD_K,tk=c.av*TOK.avac/1e6;return {t:'Glassdoor en el motor actual',h:
-  qe('Glassdoor como segundo portal del motor actual en EE. UU., con su API en Apify. Hace las mismas búsquedas que Indeed y trae la descripción en el listado.')+
-  h3('Cálculo')+tb(['Por búsqueda','Prueba','Motor (× 0,24)'],[['Resultados que se cobran',d2(GD.res,2),d2(rk,2)],['Avisos de empresas que no están en Indeed',d2(GD.out,2),d2(ok,2)]])+
-  cl([`Búsquedas: ${g(SR.us)} por día hábil × 21,5 = <b>${g(GD_SRCH)}</b>`,`Resultados: ${g(GD_SRCH)} × ${d2(rk,2)} = ${g(c.res)} · avisos nuevos: ${g(GD_SRCH)} × ${d2(ok,2)} = <b>${g(c.av)}</b>`,
-      `Apify: ${g(GD_SRCH)} ejecuciones × USD 0,0009 + ${g(c.res)} resultados × USD 0,00036 = ${usd(c.prov)}`,`IA: ${g(c.av)} avisos × 3.000 tokens = ${d2(tk,1)} M × USD ${d2(OAI5)} por millón = ${usd(c.ia)}`,`Total: <b>+${usd(c.t)}</b> al mes`])+
-  sp([['c','<b>Mismas búsquedas que Indeed</b> en EE. UU. España no se probó.'],
-      ['m','<b>3,59 resultados y 1,44 avisos nuevos por búsqueda</b>: prueba del 7-dic, 120 búsquedas del catálogo en New York, Houston, Chicago y Phoenix, último día. En esas búsquedas Glassdoor trajo 266 avisos e Indeed 338; 143 empresas de Glassdoor no estaban en Indeed.'],
-      ['s','<b>× 0,24</b>: en la prueba Indeed dio 2,82 avisos nuevos por búsqueda y en producción da 0,67 (0,67 ÷ 2,82 = 0,24). Se supone que Glassdoor baja en la misma proporción en las ciudades del motor.'],
-      ['m','<b>Precio</b>: USD 0,36 por 1.000 resultados más USD 0,0009 por ejecución (Apify).'],
-      ['s','<b>3.000 tokens por aviso</b> en el análisis con IA, como en Indeed.']])+
-  h3('Qué pasa después')+ul([`Vacantes viables: ${g(c.av)} × 40% = +${g(c.av*VIA.us)}. Empresas nuevas: ${g(c.av)} × 0,135 = +${g(c.av*CO_PER_AV)}.`,'Empresas investigadas, decisores y números: sin cambio. El tope de investigación ya está lleno, así que las empresas de Glassdoor reemplazan a las de Indeed.'])+
-  ojo(`«Hasta»: con el rendimiento de la prueba sin el ajuste de 0,24, Glassdoor suma ${g(u.av)} avisos nuevos y +${usd(u.t)} al mes.`)}}
+  qe(`${HC_LIST} en Indeed. Suman lo mismo a los dos motores y llegan hasta el análisis de empresas.`)+
+  ct(['Al mes'],[['Avisos nuevos',g(HCV)],['× 40% viables',g(HCV*VIA.hc)],['Empresas nuevas (0,135 por aviso)',g(e)],['=Califican (× 23,5%)',g(e*HC_Q)]])+
+  sp([['m','<b>21.350 avisos.</b> La POC del 27-nov midió entre 18.800 y 23.900 al mes; se usa el punto medio.'],['s','<b>23,5% califican.</b> Sin medir: punto medio entre 10% y 37% (España).'],['s','<b>40% y 0,135.</b> Como en EE. UU.']])}},
+ gd:()=>{const c=gdCalc(GD,GD_K),u=gdCalc(GD,1);return {t:'Glassdoor en el motor actual',h:
+  qe('Glassdoor como segundo portal del motor actual en EE. UU., con su API en Apify.')+
+  ct(['Al mes'],[['Búsquedas (las mismas de Indeed)',g(GD_SRCH)],[`× ${d2(GD.out*GD_K,2)} avisos nuevos por búsqueda`,g(c.av)],['Apify',usd(c.prov)],['Análisis con IA',usd(c.ia)],['=Costo adicional',`+${usd(c.t)}`]])+
+  sp([['m','<b>Prueba del 7-dic.</b> 1,44 avisos de empresas que no están en Indeed por búsqueda, en 4 ciudades grandes.'],
+      ['s','<b>× 0,24</b> para llevarlo a las ciudades del motor: lo mismo que baja Indeed de la prueba (2,82) a producción (0,67).']])+
+  ojo(`Después: +${g(c.av*VIA.us)} vacantes viables y +${g(c.av*CO_PER_AV)} empresas nuevas; las investigadas no cambian porque el tope ya está lleno. Sin el ajuste de 0,24: +${usd(u.t)} al mes.`)}}
 };
 const ib=k=>`<button type="button" class="ib" data-x="${k}" aria-label="De dónde sale esta cifra" title="De dónde sale">i</button>`;
 const ibl=(l,k)=>!k||!EXP[k]?l:l.includes('<small')?l.replace('<small',ib(k)+'<small'):l+ib(k);
