@@ -363,7 +363,7 @@ const EXP={
   qe('Avisos nuevos que el análisis con IA marca como viables para trabajo remoto.')+
   h3('Cálculo')+cl([`<b>Actual:</b> EE. UU. ${g(RA.avUs)} × 40% = ${g(RA.avUs*VIA.us)} · España ${g(RA.avEs)} × 56% = ${g(RA.avEs*VIA.es)} → <b>${g(RA.via)}</b>`,
       `<b>Modular:</b> EE. UU. ${g(RM.avUs)} × 40% = ${g(RM.avUs*VIA.us)} · España ${g(RM.avEs*VIA.es)} → <b>${g(RM.via)}</b>`])+
-  sp([['s','<b>40% en EE. UU. y 56% en España</b>: tasas del modelo de la página. Lo medido en producción (export del 20 al 25-nov) es 42% y 54%; la base consolidada de vacantes (abril a diciembre) da 40,3% en EE. UU.'],
+  sp([['m','<b>40% en EE. UU. y 56% en España</b>: export de producción del 25-nov al 3-dic. Las 15 posiciones del catálogo del 7-dic tienen la misma proporción que el resto (39% y 56%). La semana anterior, del 20 al 25-nov, dio 42% y 54%.'],
       ['s','<b>Misma tasa en los dos motores</b>: el Modular busca más lugares, no otros términos.']])+
   ojo('Contraste: el rendimiento del catálogo midió 63% de viables en avisos con el término en el título y 42% en avisos de otro rol (EE. UU.).')}),
  newco:()=>{const us=NEWCO*SPLIT.us,es=NEWCO*SPLIT.es,mu=RM.avUs*CO_PER_AV,r=us/RA.avUs;return {t:'Empresas nuevas con vacante viable',h:
@@ -372,9 +372,9 @@ const EXP={
   cl([`<b>Actual:</b> 442 por día hábil × 21,5 = ${g(NEWCO)}; EE. UU. 84,5% y España 15,5%`,`<b>Modular:</b> EE. UU. ${g(RM.avUs)} avisos nuevos × 0,135 = ${g(mu)} · España, como hoy, ${g(es)}`])+
   sp([['m','<b>442 por día hábil</b>: punto medio entre las 345 del 24-nov y las 539 del 20-nov (export de producción).'],
       ['m','<b>84,5% EE. UU. y 15,5% España</b>: reparto de las empresas nuevas del export (2.361 y 433).'],
-      ['m','<b>0,135 empresas nuevas por aviso nuevo</b>: medido con la configuración de búsqueda del 23-nov.'],
+      ['m','<b>0,135 empresas nuevas por aviso nuevo</b>: proporción del modelo de PEM, medida con la configuración de búsqueda del 23-nov. Es más baja que la de hoy porque buscar el mismo estado cada día repite empresas.'],
       ['s','<b>España en el Modular, igual que hoy</b>: sus búsquedas no cambian.']])+
-  ojo(`Contraste: hoy salen ${d2(r,2)} empresas nuevas por aviso en EE. UU. (${g(us)} ÷ ${g(RA.avUs)}). Con esa relación el Modular daría unas ${g(RM.avUs*r)} en EE. UU.; con 0,135 la proyección queda del lado bajo. Referencia de mercado: en EE. UU. hay unas 212.000 empresas de 50 a 299 empleados (Census SUSB 2022).`)}},
+  ojo(`Contraste: hoy salen ${d2(r,2)} empresas nuevas por aviso en EE. UU. (${g(us)} ÷ ${g(RA.avUs)}). Si cada aviso del Modular trajera empresas nuevas como hoy, serían unas ${g(RM.avUs*r)} en EE. UU. Referencia de mercado: en EE. UU. hay unas 212.000 empresas de 50 a 299 empleados (Census SUSB 2022).`)}},
  E:()=>{const ea=A.ks.reduce((t,x)=>t+x.E,0),em=M.ks.reduce((t,x)=>t+x.E,0);return {t:'Empresas investigadas',h:
   qe('Empresas nuevas a las que el motor completa los datos para darles un puntaje de ICP: Apollo las busca primero; si no las encuentra, Bright Data trae su información y la IA la consolida.')+
   h3('Cálculo')+tb(['Al mes','EE. UU.','España','Total'],[['Actual',g(kk(A,'us').E),g(kk(A,'es').E),`<b>${g(ea)}</b>`],['Modular',g(kk(M,'us').E),g(kk(M,'es').E),`<b>${g(em)}</b>`]])+
