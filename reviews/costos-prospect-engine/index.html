@@ -184,15 +184,18 @@ function phones(s,comp){
 const dmOf=s=>s.ks.reduce((a,x)=>a+x.D,0)*DMPC;
 
 // ---------- Plataformas: volumen por servicio, plan y costo ----------
+// Clientes actuales en Indeed: logs del 4 al 18-nov con 158 clientes; cartera de 272 desde el 4-dic
+const CCK=272/158,CC={srch:164/11*DH*CCK,det:87/11*DH*CCK,prof:(697/2*4.33+71/11*DH)*CCK};CC.oxy=CC.srch+CC.det+CC.prof;
 const AF={cc:1,cd:false,rs:false},AP_OD=.15,AP_REC=105,AP_SWEEP=127,AP_ST_MAX=119;
-const SVC={vac:'Vacantes',avac:'Análisis de vacantes',enr:'Empresas: enriquecimiento',aemp:'Análisis de empresas',dec:'Decisores',out:'Correo frío',lin:'Clientes actuales: LinkedIn'};
+const SVC={vac:'Vacantes',avac:'Análisis de vacantes',enr:'Empresas: enriquecimiento',aemp:'Análisis de empresas',dec:'Decisores',out:'Correo frío',lin:'Clientes actuales: LinkedIn',cci:'Clientes actuales: Indeed'};
 const round=(n,k=1000)=>Math.ceil(n/k)*k;
 function platforms(s,comp){
   const ph=phones(s,comp),dm=dmOf(s),L=[];
   const alloc=(by,c)=>{const t=Object.values(by).reduce((a,b)=>a+b,0);const o={};for(const k in by)o[k]=t?c*by[k]/t:0;return o};
   // Oxylabs
-  {const v=s.oxy,c=v>0?OXY_PLAN+Math.max(0,v-OXY_CAP)*OXY_TOP/1000:0;
-   L.push({k:'oxy',n:'Oxylabs',v,u:'consultas',c,ps:v<=OXY_CAP?'Starter, USD 99':'Starter, USD 99, más recarga',svc:{vac:c},vol:{vac:v},
+  // Clientes actuales: Indeed carga solo lo que agrega al plan (costo marginal); Vacantes, el resto
+  {const f=x=>x>0?OXY_PLAN+Math.max(0,x-OXY_CAP)*OXY_TOP/1000:0,v=s.oxy+CC.oxy,c=f(v),c0=f(s.oxy);
+   L.push({k:'oxy',n:'Oxylabs',v,u:'consultas',c,ps:v<=OXY_CAP?'Starter, USD 99':'Starter, USD 99, más recarga',svc:{vac:c0,cci:c-c0},vol:{vac:s.oxy,cci:CC.oxy},
     plan:v<=OXY_CAP?`Starter, USD 99 al mes, hasta 220.000 consultas. Usa el ${pc(v/OXY_CAP)}.`:`Starter, USD 99, más ${g(v-OXY_CAP)} consultas en recarga (${usd(c-OXY_PLAN)}).`,
     over:'Sí: recarga a USD 0,90 por 1.000 consultas (1,40 con JavaScript). El plan y si cubre páginas renderizadas falta confirmarlos.'})}
   // Apollo
@@ -268,13 +271,15 @@ const INFO={
   aemp:{d:'Califica con IA a cada empresa enriquecida contra el perfil de cliente ideal.',u:[A.E,M.E,'empresas']},
   dec:{d:'Por cada empresa que califica, en una sola pasada: 1) busca personas en Apollo por dominio y cargo, hasta 10, y si Apollo no devuelve a nadie, en Hunter; 2) analiza con IA cada perfil y elige hasta 5 decisores de nivel 1, o 2 de nivel 2; 3) revela el correo de cada decisor en Apollo, con Hunter de respaldo, y Hunter lo verifica; 4) pide a Apollo el número de hasta 2 decisores de nivel 1. Con cascada, si Apollo no tiene el número, lo buscan otras fuentes (en las pruebas del 7-dic, ContactOut, Wiza y Prospeo) y, si lo confirman las pruebas, Hunter se quita: la búsqueda, el correo y su estado quedan en Apollo. Apollo cobra solo lo que entrega: 1 crédito por correo, 8 por número propio y unos 15,5 por número de la cascada, medido el 7-dic; sin hallazgo no cobra; la búsqueda de personas no cobra. El motor actual toma 1 empresa cada 5 minutos, hasta 100 por día, y la cola se procesa los 7 días; el Modular busca en todas las que califican.',u:[A.S,M.S,'empresas buscadas']},
   out:{d:'Envía el correo frío a 2,3 decisores por empresa, como hoy, con sus recordatorios. Solo a EE. UU. El motor actual escribe a 50 empresas por día hábil, su tope; el Modular, a todas las de EE. UU. con decisores.',u:[A.sends,M.sends,'correos']},
-  lin:{d:'Trae las vacantes de LinkedIn de los clientes de Solvo, en una ejecución por día hábil. Es igual en los dos motores.',u:[21.5,21.5,'ejecuciones']}
+  lin:{d:'Trae las vacantes de LinkedIn de los clientes de Solvo, en una ejecución por día hábil. Es igual en los dos motores.',u:[21.5,21.5,'ejecuciones']},
+  cci:{d:'Trae las vacantes de Indeed de los clientes de Solvo por la API de Oxylabs: cada día hábil busca las vacantes de cada cliente con perfil de Indeed y trae el detalle de las nuevas; los lunes busca el perfil de Indeed y de LinkedIn de los clientes que no lo tienen. Es igual en los dos motores y usa el mismo plan de Oxylabs que Vacantes.',u:[CC.oxy,CC.oxy,'consultas a Oxylabs']}
 };
 const NOTE={
   vac:'Motor actual: el centro de tus rangos, 75.000 a 86.000 peticiones y 30.000 a 35.000 avisos nuevos al mes, con el 85% de los avisos de EE. UU., como en el rendimiento del catálogo (5.520 avisos de EE. UU. y 990 de España). Motor Modular: EE. UU. multiplica por cinco sus búsquedas y, si cada búsqueda trae los mismos avisos nuevos que hoy, también sus avisos; es un techo, porque buscar el mismo estado cada día repite avisos. Las peticiones a Oxylabs son búsquedas más detalles: el Modular pasa el plan de 220.000 y paga recarga.',
   avac:'Viables: 40% de los avisos de EE. UU. y 56% de los de España (export del 25-nov al 3-dic). Las 15 posiciones del catálogo del 7-dic tienen la misma proporción que el resto (39% y 56%), así que el foco no la cambia. Empresas nuevas con vacante viable: en el motor actual, el centro de las 345 a 539 por día hábil que detecta hoy; en el Modular, 0,135 empresas nuevas por aviso de EE. UU., la proporción del modelo de PEM, porque buscar cada día repite empresas. Si cada aviso trajera empresas nuevas como hoy, serían unas 40.000 al mes en EE. UU.',
   enr:'El costo de Apollo y de Bright Data se reparte entre los servicios según los créditos y peticiones que usa cada uno.',
   dec:  '<b>Comprobado con el export del 25-nov al 3-dic</b> (horas corregidas): el sábado 28-nov llegan contactos de 90 empresas y el domingo 29 de 100, contra 83 el lunes 30 y 81 el martes 1-dic; la detección no trae avisos el sábado ni el domingo. En promedio son 88 empresas y 310 decisores por día, con 3,55 decisores por empresa. Hunter tiene un plan fijo y solo se usa en Decisores. <b>Sin Hunter con cascada, pendiente de pruebas:</b> de 1.464 contactos guardados desde el 10-nov, ninguno vino de la búsqueda de Hunter y solo 7 correos (0,5%) vinieron de su respaldo. Lo que se pierde es su verificación (válido o catch-all): el estado del correo pasa a ser el que da Apollo.',
+  cci:`<b>Logs de producción del 4 al 18-nov</b>, con 158 clientes: 164 búsquedas de vacantes y 87 detalles en 11 días hábiles, 697 consultas de perfil en dos lunes (327 y 370) y 71 para el ID de LinkedIn. Desde el 4-dic la cartera tiene 272 clientes (158 más 114 de la carga de los DP), así que todo se escala × 1,72: unas ${g(CC.oxy)} consultas al mes. Los perfiles deberían bajar a medida que se resuelvan; se usa el ritmo de noviembre. Los logs no registran tokens de IA en Clientes actuales. El costo es lo que agrega a Oxylabs: nada mientras quepa en el plan, como en el motor actual; en el Modular, que ya pasa el plan, la recarga de USD 0,90 por 1.000 consultas.`,
   lin:'<b>Apify:</b> USD 1 por ejecución, dato del 7-dic. Recruiter usa la misma cuenta con su presupuesto de USD 105 cada 30 días, y juntos (unos USD 127) pasan el máximo de Starter, de USD 119. Lo más barato son dos cuentas Starter, una de Recruiter y otra de ventas; esta página cuenta solo la de ventas. Una sola cuenta en Scale cuesta USD 199.'
 };
 
@@ -294,7 +299,7 @@ const SUP=[
   '<b>Consumo por unidad:</b> Apollo, 1,46 créditos por empresa, 1 por correo y 8 por teléfono; Bright Data, 2,28 peticiones por empresa; OpenAI, 3.000 tokens por aviso, 21.800 por empresa en el enriquecimiento, 1.030 en la calificación y 500 por persona (6,9 por empresa); Hunter, ~3 créditos en el 10% de las empresas y 0,58 por decisor; correo frío, 2,3 destinatarios por empresa y 0,89 recordatorios por envío.',
   '<b>OpenAI:</b> los tokens son estimados (caracteres / 4) y no ven el razonamiento de gpt-5-mini. Se supone 85% de entrada y 15% de salida; el costo real sale de la facturación y es mayor.',
   '<b>Precios:</b> oficiales, leídos el 7-dic, de Hunter, Bright Data, OpenAI y Apify. Brevo, de terceros. Oxylabs, del Seguimiento de Productos de septiembre, sin confirmar. Apollo, USD 0,0196 por crédito, sin confirmar: si fuera más caro, el teléfono es lo que más sube. Los planes se eligen con el volumen más un 20%.',
-  '<b>No incluye:</b> Recruiter; lo que Clientes actuales, A pedido e Investigación a pedido gastan fuera de Apify, de volumen chico; la redacción del correo con IA del motor actual.'];
+  '<b>No incluye:</b> Recruiter; lo que Clientes actuales gasta en Bright Data y Brevo, y lo que A pedido e Investigación a pedido gastan fuera de Apify, de volumen chico; la redacción del correo con IA del motor actual.'];
 
 // ---------- Vistas ----------
 const KEYS=['res',...Object.keys(SVC),'gd'];
@@ -455,7 +460,8 @@ const RES={
   aemp:[['Empresas que califican (ICP ≥ 50)',r=>g(r.Q)+pp(r.Q,r.E),'Q']],
   dec:[['Empresas con decisores',r=>g(r.D)],['Decisores <small>hasta 5 por empresa (o 2 si no hay de nivel 1)</small>',r=>g(r.dm),null,'dm'],['· con correo <small>uno por decisor: hasta 5 por empresa</small>',r=>g(r.mail)+pp(r.mail,r.dm),null,'mail'],['· con número <small>hasta 2 por empresa, solo de nivel 1</small>',r=>g(r.ph)+pp(r.ph,r.dm)+(r.add>0?`<small class="add">+${g(Math.round(r.add/10)*10)} por la cascada</small>`:''),null,'ph'],['·· contactados con 4% de contactabilidad',r=>g(r.ph*.04)],['·· con 7%',r=>g(r.ph*.07)],['·· con 10%, la meta',r=>g(r.ph*.10)],['Empresas con al menos un número',r=>g(r.coPh)+pp(r.coPh,r.D)],...FUNNEL],
   out:[['Empresas que reciben correo frío',r=>g(r.cos)],['Decisores contactados',r=>g(r.rcp)],['Correos enviados, con recordatorios',r=>g(r.sends)]],
-  lin:[['Ejecuciones al mes',r=>d2(r.runs,1)]]
+  lin:[['Ejecuciones al mes',r=>d2(r.runs,1)]],
+  cci:[['Vacantes nuevas de clientes',r=>g(CC.det)],['Búsquedas de vacantes',r=>g(CC.srch)],['Consultas de perfil de portal',r=>g(CC.prof)]]
 };
 const HC_LIST='Colombia, México, Argentina, Perú y Filipinas',HCN='Países de contratación con Indeed, aparte <small>suman lo mismo a cada motor</small>';
 const rtab=(s,cap)=>{const x=RES[s].some(r=>r[2]),xc=r=>r[2]?`+${g(RX[r[2]]-RM[r[2]])}`:'';
@@ -463,7 +469,7 @@ const rtab=(s,cap)=>{const x=RES[s].some(r=>r[2]),xc=r=>r[2]?`+${g(RX[r[2]]-RM[r
 // Desglose del costo de cada plataforma en cada servicio
 function calc(x,s,P){const v=x.vol[s],c=x.svc[s]||0;
   switch(x.k){
-    case 'oxy':return x.v<=OXY_CAP?`Plan Starter de USD 99, que incluye 220.000 peticiones`:`Starter USD 99 + ${g(x.v-OXY_CAP)} peticiones × USD 0,90 / 1.000`;
+    case 'oxy':if(s==='cci')return x.v<=OXY_CAP?'Cabe en el plan Starter de USD 99 junto con Vacantes: no suma costo':`Lo que agrega a la recarga: ${g(CC.oxy)} consultas × USD 0,90 / 1.000`;return x.v<=OXY_CAP?`Plan Starter de USD 99, que incluye 220.000 peticiones`:`Starter USD 99 + ${g(x.v-OXY_CAP)} peticiones × USD 0,90 / 1.000`;
     case 'apollo':return s==='dec'?`Búsqueda de personas: sin costo. Correo: ${g(x.vol.mail)} créditos (1 por correo, ${usd(x.svc.mail)}). Número: ${g(x.vol.tel)} créditos (${P.comp==='ap'?`8 por número de Apollo y 15,5 por número de la cascada`:'8 por número'}, ${usd(x.svc.tel)}). A USD ${d2(CR,4)} por crédito`:`× USD ${d2(CR,4)} por crédito`;
     case 'hunter':return (x.cov<1?`Necesita ${g(x.v)} créditos y el plan trae ${g(HUN[0][0])}: alcanza para el ${pc(x.cov)} del mes. `:'')+`Respaldo de la búsqueda: ${g(x.vol.dec)} créditos (~3 en el 10% de las empresas). Correo: ${g(x.vol.mail)} créditos (verificación de 0,5 y búsqueda de respaldo). Plan ${x.ps}`;
     case 'bd':return `5.000 gratis; el resto, USD 1,50 por 1.000`;
