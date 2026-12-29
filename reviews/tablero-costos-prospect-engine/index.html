@@ -42,6 +42,27 @@ select:disabled{cursor:default;opacity:.6}
 .kp.tot span,.kp.tot small{color:#D8CFF9}.kp.tot .num{color:#fff;font-size:21px}
 /* Etapas y bento */
 #stages{display:grid;gap:22px}.stage{display:grid;gap:10px}
+#stages[hidden],#cfg[hidden]{display:none}
+/* Página de posiciones */
+.pb{height:30px;padding:0 10px;font:600 12px 'Open Sans',sans-serif;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink2);cursor:pointer;white-space:nowrap}.pb b{color:var(--ink);font-weight:700}.pb:hover{border-color:var(--acc)}
+.pb[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}.pb[aria-pressed=true] b{color:#fff}
+#cfg{display:grid;gap:14px}#cfg h2:focus{outline:none}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.bt{height:30px;padding:0 12px;font:600 12px 'Open Sans',sans-serif;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer}.bt:hover{border-color:var(--acc)}.bt.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.csum{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.cb{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:8px;align-content:start}
+.cb h3{margin:0;font-size:15px;line-height:1.25}.cb h3 small{display:block;font:600 11px/1.4 'Open Sans',sans-serif;color:var(--acc);letter-spacing:0;margin-bottom:2px}.cb .acts .bt{height:26px;padding:0 10px;font-size:11.5px}
+.cmx{display:grid;gap:6px;background:var(--acc2);border-radius:12px;padding:12px 14px}.cmx label{font-size:12px;font-weight:600;color:var(--ink2)}.cmx select{justify-self:start}.cmx .dash{max-width:80ch}
+.tw{overflow:auto;max-height:72vh;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.pt{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
+.pt th,.pt td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;vertical-align:middle}
+.pt thead th{position:sticky;top:0;z-index:2;background:var(--card);font-size:11.5px;color:var(--ink2);font-weight:600}
+.pt th[scope=row]{text-align:left;font-weight:600;white-space:normal;min-width:190px;position:sticky;left:0;z-index:1;background:var(--card)}.pt thead th:first-child{left:0;z-index:3;text-align:left}
+.pt .k{border-left:1px solid var(--line);text-align:center}.pt td.na{text-align:left;color:var(--ink2);font-size:12px}
+.pt tr.g th{text-align:left;background:var(--panel);font:600 12px Poppins,sans-serif;color:var(--acc);position:static}
+.pt td.x{color:var(--ink2);opacity:.55}.pt tr.off th[scope=row]{color:var(--ink2);font-weight:400}
+.pt .sw{width:32px;height:18px;vertical-align:middle}.pt .sw::after{top:2px;left:2px;width:14px;height:14px}.pt .sw:checked::after{left:16px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .sh{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
 .sh h2{margin:0;font-size:17px;display:flex;align-items:center;gap:8px}
 .sh h2 i{font:600 12px Poppins,sans-serif;font-style:normal;width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;background:var(--acc);color:#fff}
@@ -104,19 +125,20 @@ select:disabled{cursor:default;opacity:.6}
  .grid{grid-template-columns:minmax(0,1fr)}.card.w2{grid-column:auto}main{gap:24px}}
 </style>
 </head><body>
-<header class="gut"><div class="in"><b>Prospect Engine · tablero de costos</b><span>Prende, apaga y reparte la carga de cada servicio · precios leídos del 7 al 23-dic-2026 · pruebas hasta el 23-dic</span></div></header>
+<header class="gut"><div class="in"><b>Prospect Engine · tablero de costos</b><span>Prende, apaga y reparte la carga de cada servicio · precios leídos del 7 al 23-dic-2026 · pruebas hasta el 23-dic · posiciones del 29-dic</span></div></header>
 <main class="gut">
   <div class="top" id="top">
   <div class="bar" role="group" aria-label="Filtros">
     <div class="fld"><span class="lb" id="l-per">Período</span><div class="seg" id="per" aria-labelledby="l-per"></div></div>
     <div class="fld"><span class="lb" id="l-mot">Motor</span><div class="seg" id="mot" aria-labelledby="l-mot"></div></div>
-    <div class="fld"><label for="pos">Posiciones activas</label><input type="number" id="pos" class="nb" data-loc="pos" min="0" max="84" step="1" inputmode="numeric" value="15"></div>
+    <div class="fld"><span class="lb">Posiciones</span><button type="button" id="pos" class="pb" data-act="view" aria-pressed="false"></button></div>
     <div class="fld"><span class="lb" id="l-loc">Ubicaciones</span><div class="locs" role="group" aria-labelledby="l-loc"><label>EE. UU. <input type="number" class="nb" data-loc="us" min="0" max="50" step="1" inputmode="numeric" value="50" aria-label="Estados de EE. UU."></label><label>España <input type="number" class="nb" data-loc="es" min="0" max="20" step="1" inputmode="numeric" value="20" aria-label="Ciudades de España"></label><label>Contratación <input type="number" class="nb" data-loc="hc" min="0" max="37" step="1" inputmode="numeric" value="37" aria-label="Ciudades de los países de contratación"></label></div></div>
     <div class="fld"><div class="lbq"><label for="con">Contactabilidad</label><button type="button" class="q" data-open="res" aria-label="De dónde sale la contactabilidad">?</button></div><select id="con"></select></div>
   </div>
   <div class="kpis" id="kpis"></div>
   </div>
   <div id="stages"></div>
+  <div id="cfg" hidden></div>
 </main>
 <div id="dr-bg" hidden></div>
 <aside id="dr" role="dialog" aria-modal="true" aria-labelledby="dr-t" hidden><header style="background:var(--band);color:#fff"><h2 id="dr-t"></h2><button type="button" id="dr-x" aria-label="Cerrar">×</button></header><div class="bd" id="dr-b"></div></aside>
@@ -131,14 +153,17 @@ const CG={cr:[[6000,290],[10000,460],[20000,880],[50000,2125]],act:[[40000,205],
 const stepT=(n,tb,ov)=>{for(const[c,p]of tb)if(n<=c)return p;const[c,p]=tb[tb.length-1];return p+(n-c)*ov};
 const crStep=n=>n<=0?0:Math.min(...CG.cr.map(([c,p])=>p+Math.max(0,n-c)*p/c*1.3));
 const CLAY_CASC=6/13*13+4/13*5+3/13*5;                       // créditos de Clay por número (ContactOut, Wiza, Prospeo)
-const clayG=(found,cr,recs)=>found>0?crStep(found*cr)+stepT(recs*3,CG.act,.00425):0;
-const EMP={apCr:.46+.97*.40,ap:.40,bdPet:4.06,bdOk:.93},TOK={avac:2800,avacMod:1750,empAp:6460,agent:33300,empBd:2020,dec:3500,decMod:1560},HUN_VER=.5,HUN_DOM=53/1117;   // Hunter: 0,5 créditos por correo verificado; búsqueda por dominio, 1 por correo encontrado: 53 correos en 1.117 empresas buscadas (logs del 4 al 18-nov)
+const CL={act:205/40000,cr:290/6000,prem:1.3},CLAY_MAIL=.5;   // Clay: USD por Action y por crédito (Growth: 205 y 290 de sus 495), recarga de créditos con 30% de recargo; 0,5 créditos por correo encontrado (ejemplo de la documentación de Clay)
+const CLAY_P=[['Flex',50,3000,500,10,50000],['Launch',185,15000,2500,4,1e6]];   // plan, USD al mes, Actions, créditos, recargas de hasta N veces los créditos del mes y resultados de búsqueda cada 30 días (centro de ayuda de Clay, 29-dic)
+const clayPlan=(act,cr,res)=>{if(act<=0&&cr<=0&&res<=0)return null;const o=CLAY_P.filter(([,,a,c,k,r])=>act<=a&&res<=r&&cr<=c*(1+k)).map(([n,p,a,c])=>({n,c:p+Math.max(0,cr-c)*CL.cr*CL.prem,fee:p,a,cr:c}));
+  o.push({n:'Growth',c:crStep(Math.max(cr,1))+stepT(act,CG.act,.00425),fee:495,a:40000,cr:6000});return o.reduce((x,y)=>y.c<x.c?y:x)};   // el más barato que cubre las Actions, que no se compran sueltas; Growth con sus tramos de créditos
+const EMP={apCr:.46+.97*.40,ap:.40,bdPet:4.06,bdOk:.93,bs:.666,bsMiss:.16},TOK={avac:2800,avacMod:1750,empAp:6460,agent:33300,empBd:2020,dec:3500,decMod:1560},HUN_VER=.5,HUN_DOM=53/1117;   // Hunter: 0,5 créditos por correo verificado; búsqueda por dominio, 1 por correo encontrado: 53 correos en 1.117 empresas buscadas (logs del 4 al 18-nov)
 // Decisores, por empresa buscada (reporte diario de Apollo de producción, 4-nov al 1-dic; teléfono en los días con créditos, 11 al 20-nov y 25-nov al 1-dic; 81% con decisores en los logs del 4 al 18-nov):
 // personas, elegidos para correo, correos encontrados, decisores guardados con correo, empresas con decisores, teléfonos pedidos y móviles guardados
 const DEC={ppl:7.0,pick:3.37,found:2.69,dm:2.62,co:.81,ph:1.47};   // personas que devuelve Apollo y decisores elegidos para correo (logs y reporte)
 const PH_CR=8,AP_HIT=.94,PH_LOST=.18,PH_USE=.91,MAIL_CR=1.07;   // por persona: entrega el 94%; en el actual se pierde el 18% de lo entregado (decisor descartado por correo); el 91% del resto queda como móvil útil   // Apollo: 8 créditos por número entregado y 1,07 por correo pedido (detalle de cobro de Apollo, 25-nov al 1-dic); entrega número en el 94% de los pedidos; cuenta personas, no los avisos que Apollo reenvía
 const WF_CR=15.5,CF=13/28,COK=9/13,MAIL_OK=.99;
-const DH=21.5,US_X=5;
+const DH=21.5;
 // Empresas (reporte diario de Apollo de producción, 4-nov al 1-dic, 7.533 búsquedas): Apollo encuentra el 40%; según su detalle de cobro (25-nov al 1-dic) cobra 0,46 por búsqueda (la que trae resultados, aunque no sea la empresa) y 0,97 por enriquecimiento: 0,85 por empresa investigada; Bright Data 4,06 peticiones por empresa que investiga, con datos en el 93%
 // Indeed por Oxylabs: promedios generales de producción, los mismos para todos los países (7–11 dic, EE. UU. y España juntos), corregidos por el descarte de avisos orgánicos:
 // avisos nuevos por búsqueda, viables por aviso nuevo, empresas a investigación por viable y créditos por búsqueda (1 por el listado + 1 por el detalle de cada aviso nuevo)
@@ -147,10 +172,101 @@ const IND={av:1.70,via:.452,co:.50,cr:2.70};   // 1,70 = 0,84 medido × 2,02: si
 const LIN={av:15,via:.34,usd:.0142};            // LinkedIn · valig: 35% de nuevos sobre 43 avisos por búsqueda (15,3; 17,4 con el peso real de las ciudades), techo; 39% de títulos acordes contra 52% (45,2% × 39/52); USD por búsqueda medido
 const INA={av:1.42,usd:.0009+.00009*5.5};       // Indeed · Apify valig: 1,70 × 0,84 avisos por cada orgánico de Oxylabs, con el peso real de las ciudades del motor; arranque más 5,5 resultados por búsqueda a precio de lista
 const Q={us:.35,es:.35,hc:.235};   // califican: 35% de las empresas con datos, general para EE. UU. y España (reporte diario de Apollo, 4-nov al 1-dic: 34,0% de las procesadas, con datos el 96%); países de contratación, supuesto
-const LOC0={us:50,es:20,hc:37},POS0=15;   // ubicaciones: estados de EE. UU. (una ciudad por estado), ciudades de España y de países de contratación (Colombia 9, México 10, Argentina 5, Perú 8, Filipinas 5); 15 posiciones llenan el tope de 288 empresas por día hábil
-const TPP={us:55/33,es:51/33,hc:1};   // términos por posición del catálogo del 21-dic: 33 posiciones con 55 términos en EE. UU., 51 en España y 1 en los países de contratación
-// Glassdoor por proveedor, mismas búsquedas de Indeed (7-dic; memo23 en 96 de las 120): por aviso de Indeed, avisos de empresas que no están en Indeed y resultados cobrados; precio de lista por resultado y por ejecución
-const GDP={valig:{n:'valig',pl:'apify',res:431/120,pr:.00036,st:.0009},memo23:{n:'memo23',pl:'apify',res:1818/96,pr:.00475,st:.005},bd:{n:'Bright Data',pl:'bd',res:838/120,pr:0,st:0}};   // resultados cobrados por búsqueda (pruebas del 7 y 10-dic) y precio de lista
+const LOC0={us:50,es:20,hc:37};   // ubicaciones: estados de EE. UU. (una ciudad por estado), ciudades de España y de países de contratación (Colombia 9, México 10, Argentina 5, Perú 8, Filipinas 5)
+// Posiciones: avisos nuevos y viables al mes de cada una en Indeed con las ubicaciones base (50 estados una vez por semana, 20 ciudades cada día hábil), ya con la tasa de 1,70 (puntaje de volumen por posición)
+// PESOS:INICIO · generado por downloads/puntaje-volumen-posiciones/scripts/tablero.py; no editar a mano
+// posición, activa en el catálogo, EE. UU. y España: [términos, avisos nuevos al mes, mínimo, máximo, % viable, fuente (c conocido, e estimado),
+// viabilidad (m medida en el motor, r del rol ajustada, p promedio del país, x mezcla de títulos)], términos por país de contratación
+const PESOS={fecha:"2026-12-29",pos:[
+["Account Executive",0,[1,3230.76,1545.85,6895.76,31.63,"e","r"],[1,438.48,195.47,606.59,56.59,"e","p"],1],
+["Account Manager",1,[1,1860.41,1860.41,1860.41,33.89,"c","m"],[1,316.23,316.23,316.23,77.99,"c","m"],1],
+["Accountant",1,[2,1550.24,1550.24,1550.24,58.58,"c","m"],[2,282.84,282.84,282.84,80.79,"c","m"],1],
+["Accounting Manager",0,[1,744.35,356.15,1588.74,60.58,"e","r"],[1,259.19,115.55,358.56,56.59,"e","p"],1],
+["Accounts Payable Specialist",1,[4,1061.68,1061.68,1061.68,64.95,"c","m"],[4,791.22,791.22,791.22,63.17,"c","m"],1],
+["Accounts Receivable Specialist",0,[4,1050.87,1050.87,1050.87,64.95,"c","m"],[3,289.21,289.21,289.21,63.17,"c","m"],1],
+["Administrative Assistant",1,[4,6091.24,6091.24,6091.24,31.98,"c","m"],[3,1611.71,1611.71,1611.71,33.26,"c","m"],1],
+["AI Engineer",0,[2,2311.0,1105.77,4932.62,41.72,"e","r"],[2,997.79,444.81,1380.32,56.59,"e","p"],1],
+["Appointment Setter",0,[2,899.91,430.59,1920.78,52.62,"e","r"],[2,446.28,198.95,617.37,56.59,"e","p"],1],
+["Benefits Administration",0,[3,1036.6,1036.6,1036.6,77.77,"c","m"],[4,811.34,811.34,811.34,61.64,"c","m"],1],
+["Billing Specialist",0,[4,1442.62,690.27,3079.16,67.32,"e","r"],[4,1005.59,448.29,1391.1,56.59,"e","p"],1],
+["Bookkeeper",1,[4,205.24,205.24,205.24,48.54,"c","m"],[2,166.18,166.18,166.18,63.88,"c","m"],1],
+["Brand Manager",0,[1,416.2,199.15,888.35,49.56,"e","r"],[1,107.18,47.78,148.28,56.59,"e","p"],1],
+["Business Development Manager",0,[1,1686.07,806.75,3598.78,35.01,"e","r"],[1,189.03,84.27,261.51,56.59,"e","p"],1],
+["Campaign Manager",0,[2,1822.33,871.95,3889.6,42.12,"e","p"],[1,5.85,2.61,8.09,56.59,"e","p"],1],
+["Case Manager",0,[2,625.99,299.52,1336.12,63.03,"e","r"],[1,48.72,21.72,67.4,56.59,"e","p"],1],
+["Collections Associate",0,[4,345.02,345.02,345.02,71.73,"c","m"],[4,126.1,126.1,126.1,76.83,"c","m"],1],
+["Compliance Specialist",0,[4,885.21,423.55,1889.39,45.25,"e","r"],[3,621.67,277.14,860.0,56.59,"e","p"],1],
+["Content Creator",0,[1,141.57,67.74,302.17,20.74,"e","r"],[1,179.29,79.93,248.03,56.59,"e","p"],1],
+["Content Marketing Specialist",0,[2,218.47,104.53,466.3,55.66,"e","r"],[1,226.06,100.78,312.73,56.59,"e","p"],1],
+["Controller",0,[1,215.28,103.01,459.49,57.59,"e","r"],[1,136.42,60.81,188.72,56.59,"e","p"],1],
+["Copywriter / Content Writer",0,[3,229.63,109.87,490.12,56.66,"e","r"],[3,173.44,77.32,239.94,56.59,"e","p"],1],
+["Customer Service Representative",1,[4,11027.27,11027.27,11027.27,28.9,"c","m"],[4,657.85,657.85,657.85,67.84,"c","m"],1],
+["Customer Success Manager",0,[4,1701.49,814.13,3631.68,66.8,"e","r"],[4,576.85,257.16,798.0,56.59,"e","p"],1],
+["Data Analyst",0,[4,1554.57,1554.57,1554.57,81.46,"c","m"],[3,687.93,687.93,687.93,83.0,"c","m"],1],
+["Data Engineer",0,[2,2740.84,1311.44,5850.09,64.0,"e","r"],[2,1383.65,616.83,1914.12,56.59,"e","p"],1],
+["Data Entry",0,[4,708.48,708.48,708.48,29.59,"c","m"],[2,21.98,21.98,21.98,45.53,"c","m"],1],
+["DevOps Engineer",0,[2,686.23,328.35,1464.7,56.01,"e","r"],[2,1260.88,562.09,1744.27,56.59,"e","p"],1],
+["Dispatcher",1,[3,1287.62,1287.62,1287.62,53.32,"c","m"],[3,133.91,133.91,133.91,45.72,"c","m"],1],
+["E-commerce Specialist",0,[3,265.95,127.25,567.65,42.12,"e","p"],[3,352.73,157.25,487.96,56.59,"e","p"],1],
+["Email Marketing / CRM Specialist",0,[3,710.33,339.88,1516.13,70.99,"e","r"],[3,547.62,244.12,757.56,56.59,"e","p"],1],
+["Event Coordinator",0,[1,359.15,171.85,766.57,15.25,"e","r"],[1,153.96,68.63,212.98,56.59,"e","p"],1],
+["Executive Assistant",0,[3,2008.75,2008.75,2008.75,31.98,"c","m"],[3,143.08,143.08,143.08,33.26,"c","m"],1],
+["Financial Analyst",0,[2,589.66,282.14,1258.59,61.7,"e","r"],[2,395.61,176.36,547.27,56.59,"e","p"],1],
+["Graphic Designer",0,[3,930.49,930.49,930.49,55.64,"c","m"],[2,212.45,212.45,212.45,64.23,"c","m"],1],
+["Growth Marketing Specialist",0,[3,1383.62,662.03,2953.22,68.69,"e","r"],[4,1833.83,817.51,2536.88,56.59,"e","p"],1],
+["HR Assistant",1,[4,1582.07,756.99,3376.78,46.36,"e","r"],[3,664.54,296.25,919.31,56.59,"e","p"],1],
+["HR Generalist",0,[3,1246.13,596.25,2659.75,51.18,"e","r"],[3,512.54,228.49,709.03,56.59,"e","p"],1],
+["Influencer Marketing Specialist",0,[2,784.57,375.4,1674.59,42.12,"e","p"],[2,175.39,78.19,242.63,56.59,"e","p"],1],
+["Inside Sales Representative",1,[4,3955.43,1892.6,8442.53,54.15,"e","r"],[4,434.58,193.74,601.19,56.59,"e","p"],1],
+["Intake Associate",0,[4,696.3,696.3,696.3,25.18,"c","m"],[2,206.57,92.09,285.77,56.59,"e","p"],1],
+["IT Support / Help Desk",0,[4,1076.21,514.95,2297.07,16.71,"e","r"],[4,2962.19,1320.53,4097.82,56.59,"e","p"],1],
+["Lead Generation Specialist",0,[2,577.44,276.29,1232.49,37.48,"e","r"],[1,210.47,93.83,291.16,56.59,"e","p"],1],
+["Legal Assistant",1,[2,446.75,446.75,446.75,39.15,"c","m"],[2,341.04,152.03,471.79,56.59,"e","p"],1],
+["Marketing Analyst",0,[2,206.24,98.68,440.2,67.11,"e","r"],[2,483.3,215.46,668.59,56.59,"e","p"],1],
+["Marketing Manager",0,[1,662.13,316.82,1413.27,62.28,"e","r"],[1,329.35,146.82,455.61,56.59,"e","p"],1],
+["Marketing Operations Specialist",0,[3,2978.8,1425.3,6357.99,61.41,"e","r"],[2,422.89,188.52,585.02,56.59,"e","p"],1],
+["Marketing Specialist",0,[4,4942.77,4942.77,4942.77,58.57,"c","m"],[4,1019.61,1019.61,1019.61,73.63,"c","m"],1],
+["Medical Coder / Medical Billing",0,[4,1291.49,617.95,2756.57,72.81,"e","r"],[2,138.37,61.68,191.41,56.59,"e","p"],1],
+["Operations Manager",0,[1,3230.76,1545.85,6895.76,29.54,"e","r"],[1,220.22,98.17,304.64,56.59,"e","p"],1],
+["Operations Specialist",1,[3,3305.2,3305.2,3305.2,39.77,"c","m"],[3,939.18,939.18,939.18,56.07,"c","m"],1],
+["Operations Supervisor / Team Lead",1,[4,1398.15,668.99,2984.23,32.21,"e","r"],[3,580.75,258.89,803.39,56.59,"e","p"],1],
+["Paid Media Specialist",0,[3,343.56,164.39,733.29,64.29,"e","r"],[4,516.43,230.22,714.42,56.59,"e","p"],1],
+["Paralegal",1,[1,404.99,404.99,404.99,80.84,"c","m"],[1,15.59,6.95,21.57,56.59,"e","p"],1],
+["Partnerships Manager",0,[2,1149.21,549.87,2452.89,55.48,"e","r"],[2,142.26,63.42,196.8,56.59,"e","p"],1],
+["Payroll Associate",1,[4,262.77,262.77,262.77,70.36,"c","m"],[4,241.34,241.34,241.34,45.38,"c","m"],1],
+["Payroll Manager",0,[2,294.12,140.73,627.78,42.12,"e","p"],[2,290.37,129.45,401.69,56.59,"e","p"],1],
+["Payroll Tax Associate",0,[2,284.55,284.55,284.55,66.33,"c","m"],[2,497.69,497.69,497.69,37.02,"c","m"],1],
+["PR / Communications Specialist",0,[3,704.12,336.91,1502.89,51.1,"e","r"],[3,1054.31,470.0,1458.5,56.59,"e","p"],1],
+["Prior Authorization Specialist",1,[4,940.81,940.81,940.81,32.74,"c","m"],[1,7.48,7.48,7.48,51.57,"c","m"],1],
+["Product Manager",0,[1,486.37,232.72,1038.11,29.07,"e","r"],[1,189.03,84.27,261.51,56.59,"e","p"],1],
+["Product Marketing Manager",0,[2,558.3,267.14,1191.65,59.77,"e","r"],[1,116.93,52.13,161.76,56.59,"e","p"],1],
+["Product Owner",0,[1,175.94,84.19,375.53,54.48,"e","r"],[1,395.61,176.36,547.27,56.59,"e","p"],1],
+["Program Manager",0,[1,999.13,478.07,2132.57,54.83,"e","r"],[1,44.82,19.98,62.01,56.59,"e","p"],1],
+["Project Coordinator",0,[2,1036.34,495.87,2211.98,52.98,"e","r"],[1,319.6,142.48,442.13,56.59,"e","p"],1],
+["Project Manager",1,[1,1888.44,1888.44,1888.44,39.78,"c","m"],[2,894.12,894.12,894.12,58.33,"c","m"],1],
+["QA Engineer",0,[4,960.33,459.5,2049.74,52.13,"e","r"],[4,496.95,221.54,687.46,56.59,"e","p"],1],
+["Quality Assurance Specialist",0,[2,684.28,327.42,1460.54,33.66,"e","r"],[1,159.8,71.24,221.07,56.59,"e","p"],1],
+["Receptionist",0,[2,1989.23,951.81,4245.85,4.5,"e","r"],[1,627.52,279.74,868.09,56.59,"e","p"],1],
+["Recruiter",1,[4,1402.71,1402.71,1402.71,74.96,"c","m"],[4,795.76,795.76,795.76,54.87,"c","m"],1],
+["Referral Coordinator",0,[3,2067.46,2067.46,2067.46,32.74,"c","m"],[1,448.98,448.98,448.98,51.57,"c","m"],1],
+["Research Associate",0,null,null,0],
+["Sales Development Representative (SDR)",1,[4,953.05,953.05,953.05,44.35,"c","m"],[4,664.52,664.52,664.52,44.66,"c","m"],1],
+["Sales Representative",1,[1,1296.8,620.49,2767.91,45.0,"e","x"],[2,1611.66,718.47,2229.54,56.59,"e","p"],1],
+["Sales Support Specialist",0,[3,5428.36,2597.36,11586.35,57.51,"e","r"],[4,1175.13,523.87,1625.65,56.59,"e","p"],1],
+["Salesforce Administrator",0,[2,96.21,46.03,205.35,42.12,"e","p"],[2,140.31,62.55,194.11,56.59,"e","p"],1],
+["Scheduler",1,[4,4420.09,4420.09,4420.09,20.32,"c","m"],[1,18.13,18.13,18.13,49.22,"c","m"],1],
+["SEO Specialist",0,[3,143.52,68.67,306.33,42.12,"e","p"],[2,40.92,18.24,56.62,56.59,"e","p"],1],
+["Social Media Manager",0,[4,598.7,286.47,1277.88,44.78,"e","r"],[3,216.32,96.43,299.25,56.59,"e","p"],1],
+["Software Development",0,null,null,0],
+["Software Engineer / Developer",1,[3,2189.0,2189.0,2189.0,46.32,"c","m"],[4,1322.04,1322.04,1322.04,47.59,"c","m"],1],
+["Software Engineering Manager",0,[2,1221.5,584.46,2607.18,42.12,"e","p"],[1,122.78,54.73,169.84,56.59,"e","p"],1],
+["UX/UI Designer",0,[3,227.68,108.94,485.96,39.45,"e","r"],[3,266.99,119.02,369.34,56.59,"e","p"],1],
+["Video Editor / Motion Designer",0,[2,54.93,26.28,117.24,46.85,"e","r"],[2,83.8,37.36,115.92,56.59,"e","p"],1]]};
+// PESOS:FIN
+const MOD={sUs:6,sEs:1.2,avEs:1.23,avUs:[5.2,5.4,5.6,5.8,5.95]};   // Modular, de lunes a sábado: la búsqueda de medianoche cubre las últimas 24 horas, así que seis ejecuciones recogen lo publicado de domingo a viernes (el sábado, lo del viernes); EE. UU.: 6 veces las búsquedas y de 5,2 a 5,95 veces los avisos de la semana actual; España y contratación: 1,2 veces las búsquedas y 1,23 los avisos (registros del 11 al 18-nov y exports hasta el 11-dic)
+const SEL0=()=>{const o={us:{},es:{},hc:{}};for(const p of PESOS.pos)if(p[1]){if(p[2])o.us[p[0]]=1;if(p[3])o.es[p[0]]=1;if(p[4])o.hc[p[0]]=1}return o};   // por defecto, las activas del catálogo en cada país
+// Glassdoor por el actor de valig en Apify, mismas búsquedas de Indeed (prueba del 7-dic, 120 búsquedas): resultados cobrados por búsqueda y precio de lista por resultado y por ejecución
+const GD={res:431/120,pr:.00036,st:.0009,rep:76/257};   // USD 0,0022 por búsqueda; 76 de 257 avisos (misma empresa y título) también salen en Indeed
 // LinkedIn Clientes nuevos (prueba del 15 y 16-dic, curious_coder): 48,5 resultados por posición y ciudad en un día contra 14,1 de Indeed (prueba del 7-dic); avisos de empresas fuera de la base del motor
 const LI={runs:DH,usd:.28/13,av:66/5},CCI={srch:164/11,det:87/11,lid:71/11,prof:697/2},CLI0=184,CLI=292,  // clientes: muestras de noviembre con 184 clientes en producción, cada uno consultado una vez por semana; se escalan a los clientes del tablero (292 desde el 3-dic)
       AP_REC=105,AP_OD=.15,AP_ST_MAX=119;
@@ -159,20 +275,26 @@ const PERIOD={dia:1/30,sem:1/4.33,mes:1,ano:12};
 const sum=a=>a.reduce((t,x)=>t+x,0);
 
 function compute(st){
-  const mod=st.motor==='mod',TA=mod?TOK.avacMod:TOK.avac,cv=st.cov,L=st.loc,cat={us:st.pos*TPP.us,es:st.pos*TPP.es,hc:st.pos*TPP.hc,pos:st.pos},X=mod?US_X:1,cards={};
+  const mod=st.motor==='mod',TA=mod?TOK.avacMod:TOK.avac,cv=st.cov,L=st.loc,cards={};
+  const W={us:{n:0,t:0,av:0,via:0},es:{n:0,t:0,av:0,via:0},hc:{n:0}};   // suma de las posiciones activas de cada país
+  for(const p of PESOS.pos){[['us',p[2]],['es',p[3]]].forEach(([c,d])=>{if(d&&st.sel[c][p[0]]){const w=W[c];w.n++;w.t+=d[0];w.av+=d[1];w.via+=d[1]*d[4]/100}});if(p[4]&&st.sel.hc[p[0]])W.hc.n++}
+  const cat={us:W.us.t,es:W.es.t,hc:W.hc.n,n:{us:W.us.n,es:W.es.n,hc:W.hc.n}},kS={us:mod?MOD.sUs:1,es:mod?MOD.sEs:1},kA={us:mod?st.mx:1,es:mod?MOD.avEs:1},yU=kA.us/kS.us,yE=kA.es/kS.es;   // Modular: búsquedas y avisos de lunes a sábado; y = avisos por búsqueda frente a la semana actual
   // 1. Vacantes
-  const sUs=cat.us*L.us/5*DH*X,sEs=cat.es*L.es*DH,sHc=cat.hc*L.hc*DH;   // EE. UU.: todos los estados una vez por semana, de lunes a viernes (cada día en el Modular)
-  const srchI=(sUs+sEs)*cv.indeed,iUs=sUs*cv.indeed*IND.av,iEs=sEs*cv.indeed*IND.av;
-  const coUs=iUs*IND.via*IND.co,coEs=iEs*IND.via*IND.co;
-  cards.indeed={sUs:sUs*cv.indeed,sEs:sEs*cv.indeed,srch:srchI,av:iUs+iEs,avUs:iUs,avEs:iEs,via:(iUs+iEs)*IND.via,viaUs:iUs*IND.via,viaEs:iEs*IND.via,co:coUs+coEs,coUs,coEs,oxy:srchI*IND.cr,tok:(iUs+iEs)*TA};
-  // Glassdoor, LinkedIn e Indeed por Apify: las mismas búsquedas de Indeed; empresas = viables × 0,50
-  const por=(k,c,av,via,usd,x={})=>{const a=sUs*c,b=sEs*c,u=a*av,e=b*av;cards[k]={sUs:a,sEs:b,srch:a+b,av:u+e,avUs:u,avEs:e,via:(u+e)*via,viaUs:u*via,viaEs:e*via,co:(u+e)*via*IND.co,coUs:u*via*IND.co,coEs:e*via*IND.co,apify:(a+b)*usd,tok:(u+e)*TA,...x}};
-  {const gp=GDP[st.gdp||'valig'],gS=(sUs+sEs)*cv.gd,gRes=gS*gp.res;por('gd',cv.gd,IND.av,IND.via,gp.pl==='apify'?gp.st+gp.res*gp.pr:0,{res:gRes,bd:gp.pl==='bd'?gRes:0})}
+  const sUs=cat.us*L.us/5*DH*kS.us,sEs=cat.es*L.es*DH*kS.es,sHc=cat.hc*L.hc*DH*kS.es;   // EE. UU.: todos los estados una vez por semana, de lunes a viernes (cada día de lunes a sábado en el Modular); España y contratación, cada día hábil (también el sábado en el Modular)
+  const aUs=W.us.av*L.us/50*kA.us,aEs=W.es.av*L.es/20*kA.es,vUs=W.us.via*L.us/50*kA.us,vEs=W.es.via*L.es/20*kA.es;   // Indeed: avisos y viables de cada posición, en proporción a las ubicaciones
+  const srchI=(sUs+sEs)*cv.indeed,iUs=aUs*cv.indeed,iEs=aEs*cv.indeed,viaUs=vUs*cv.indeed,viaEs=vEs*cv.indeed;
+  const coUs=viaUs*IND.co,coEs=viaEs*IND.co;
+  cards.indeed={sUs:sUs*cv.indeed,sEs:sEs*cv.indeed,srch:srchI,av:iUs+iEs,avUs:iUs,avEs:iEs,via:viaUs+viaEs,viaUs,viaEs,co:coUs+coEs,coUs,coEs,oxy:srchI+iUs+iEs,tok:(iUs+iEs)*TA};   // créditos: 1 por búsqueda y 1 por el detalle de cada aviso nuevo
+  // Glassdoor y LinkedIn: las mismas búsquedas de Indeed, con su promedio por búsqueda (sin medida por posición); empresas = viables × 0,50
+  const por=(k,c,av,via,usd,x={})=>{const a=sUs*c,b=sEs*c,u=a*av*yU,e=b*av*yE;cards[k]={sUs:a,sEs:b,srch:a+b,av:u+e,avUs:u,avEs:e,via:(u+e)*via,viaUs:u*via,viaEs:e*via,co:(u+e)*via*IND.co,coUs:u*via*IND.co,coEs:e*via*IND.co,apify:(a+b)*usd,tok:(u+e)*TA,...x}};
+  {const cI=Math.max(cv.indeed,cv.ind_ap||0),ov=cv.gd>0?Math.min(cv.gd,cI)/cv.gd:0,net=1-GD.rep*ov;   // con Indeed prendido, sin los avisos que Indeed ya trae en las búsquedas que comparten
+   por('gd',cv.gd,IND.av*net,IND.via,GD.st+GD.res*GD.pr,{gross:(sUs*yU+sEs*yE)*cv.gd*IND.av,ov,net})}
   por('li_new',cv.li_new||0,LIN.av,LIN.via,LIN.usd);
-  por('ind_ap',cv.ind_ap||0,INA.av,IND.via,INA.usd);
+  {const c=cv.ind_ap||0,r=INA.av/IND.av,a=sUs*c,b=sEs*c,u=aUs*c*r,e=aEs*c*r,vu=vUs*c*r,ve=vEs*c*r;   // Indeed por Apify: lo de cada posición × 0,84, lo que trae por cada aviso orgánico de Oxylabs
+   cards.ind_ap={sUs:a,sEs:b,srch:a+b,av:u+e,avUs:u,avEs:e,via:vu+ve,viaUs:vu,viaEs:ve,co:(vu+ve)*IND.co,coUs:vu*IND.co,coEs:ve*IND.co,apify:(a+b)*INA.usd,tok:(u+e)*TA}}
   const gAv=cards.gd.av;
-  const hS=sHc*cv.hc,hAv=hS*IND.av;
-  cards.hc={srch:hS,av:hAv,via:hAv*IND.via,co:hAv*IND.via*IND.co,oxy:hS*IND.cr,tok:hAv*TA};
+  const hS=sHc*cv.hc,hAv=hS*IND.av*yE;   // sin pesos por posición: promedios generales
+  cards.hc={srch:hS,av:hAv,via:hAv*IND.via,co:hAv*IND.via*IND.co,oxy:hS+hAv,tok:hAv*TA};
   const lRuns=LI.runs*cv.li;
   const kc=(st.cli??CLI)/CLI0;                                                          // clientes del tablero ÷ clientes de la muestra
   cards.li={runs:lRuns,av:lRuns*LI.av*kc,apify:lRuns*LI.usd*kc,tok:lRuns*LI.av*kc*TA};
@@ -180,31 +302,34 @@ function compute(st){
   const vac={av:cards.indeed.av+gAv+cards.li_new.av+cards.ind_ap.av+hAv,avLi:cards.li.av+cards.cci.av,via:cards.indeed.via+cards.gd.via+cards.li_new.via+cards.ind_ap.via+cards.hc.via};
   // 2. Empresas: entran por origen; la cobertura de cada tarjeta es la parte que pasa por ella; tope del actual sobre las únicas
   const inc={us:coUs+cards.gd.coUs+cards.li_new.coUs+cards.ind_ap.coUs,es:coEs+cards.gd.coEs+cards.li_new.coEs+cards.ind_ap.coEs,hc:cards.hc.co},N=sum(Object.values(inc));
-  const apOn=cv.emp_ap>0,bdOn=cv.emp_bd>0,any=apOn||bdOn,rE=mod||!any||N<=0?1:Math.min(1,CAP.emp/N),I=any?N*rE:0;   // tope del actual: 288 empresas por día, pase por quien pase
-  const bdI=bdOn?I*(apOn?1-EMP.ap:1):0,fAp=apOn?I*EMP.ap:0,fBd=bdI*EMP.bdOk,enr=fAp+fBd;                              // Bright Data en cascada (lo que Apollo no encuentra) o en lugar de Apollo (todas)
+  const apOn=cv.emp_ap>0,clOn=cv.emp_clay>0&&!apOn,p1=apOn||clOn,bdOn=cv.emp_bd>0,any=p1||bdOn,rE=mod||!any||N<=0?1:Math.min(1,CAP.emp/N),I=any?N*rE:0;   // tope del actual: 288 empresas por día, pase por quien pase
+  const bdI=bdOn?I*(p1?1-EMP.ap:1):0,bsI=p1?0:bdI,agI=p1?bdI:bsI*EMP.bsMiss,f1=p1?I*EMP.ap:0,fAp=apOn?f1:0,fCl=clOn?f1:0,fBd=bsI*EMP.bs+agI*EMP.bdOk,enr=f1+fBd;   // Bright Data en cascada (el agente investiga lo que Apollo no encuentra) o en lugar de Apollo (business_search para todas y el agente solo para el ~16% sin resultado; prueba del 22-dic)
   cards.emp_ap={v:apOn?I:0,found:fAp,apollo:apOn?I*EMP.apCr:0,bd:0,tok:fAp*TOK.empAp};
-  cards.emp_bd={v:bdI,found:fBd,apollo:0,bd:bdI*EMP.bdPet,tok:bdI*TOK.agent+fBd*TOK.empBd,casc:apOn};
+  cards.emp_clay={v:clOn?I:0,found:fCl,act:fCl,tok:fCl*TOK.empAp};   // Clay en lugar de Apollo, con su cobertura (sin medir): 1 Action por empresa enriquecida; sin dato la devuelve
+  cards.emp_bd={v:bdI,bs:bsI,ag:agI,found:fBd,apollo:0,bd:bsI+agI*EMP.bdPet,tok:agI*TOK.agent+fBd*TOK.empBd,casc:p1,first:clOn?'Clay':'Apollo'};
   const inv={},en={};for(const o in inc){inv[o]=N?inc[o]/N*I:0;en[o]=N?inc[o]/N*enr:0}
   const q={us:en.us*Q.us,es:en.es*Q.es,hc:en.hc*Q.hc};                                                                 // califican sobre las que tienen datos
   const capD=CAPD*DH,capW=CAPD*(30-DH),lim=!mod&&any,same=!any?0:lim?Math.min(N,capD):N,wkend=lim?Math.min(Math.max(0,N-capD),capW):0;   // lo que pasa de 288 por día hábil se investiga el fin de semana, con atraso; lo que pasa del mes, en una cola que crece
-  const emp={inc:N,inc_o:inc,inv:I,inv_o:inv,enr,sin:I-enr,work:I,queue:any?N*(1-rE):0,same,wkend,dIn:N/DH,posFill:N>0?st.pos*capD/N:0,q:q.us+q.es+q.hc,q_o:q,dup:0,miss:any?0:N};
+  const emp={inc:N,inc_o:inc,inv:I,inv_o:inv,enr,sin:I-enr,work:I,queue:any?N*(1-rE):0,same,wkend,dIn:N/(DH*kS.es),q:q.us+q.es+q.hc,q_o:q,dup:0,miss:any?0:N};
   cards.ia_vac={v:sum(['indeed','ind_ap','gd','li_new','hc'].map(k=>cards[k].av)),out:vac.via,tok:sum(['indeed','ind_ap','gd','li_new','hc'].map(k=>cards[k].tok))};
   cards.ia_cli={v:cards.li.av+cards.cci.av,out:cards.li.av+cards.cci.av,tok:cards.li.tok+cards.cci.tok};
-  cards.ia_emp={v:fAp+bdI,out:emp.q,tok:cards.emp_ap.tok+cards.emp_bd.tok,ap:fAp,bd:bdI,bdOk:fBd};
+  cards.ia_emp={v:f1+bdI,out:emp.q,tok:cards.emp_ap.tok+cards.emp_clay.tok+cards.emp_bd.tok,ap:f1,ag:agI,bdOk:fBd};
   // 3. Decisores, 4. Correo y 5. Teléfono: solo EE. UU. y España; el actual busca hasta 100 empresas por día
-  const eD=q.us+q.es,onD=cv.dec_ap>0,rD=mod||!onD||eD<=0?1:Math.min(1,CAP.dec/eD),Sd=onD?eD*rD:0,ppl=Sd*DEC.ppl,pick=Sd*DEC.pick;
-  cards.dec_ap={S:Sd,ppl,apollo:0};
+  const eD=q.us+q.es,onDa=cv.dec_ap>0,onDc=cv.dec_clay>0&&!onDa,onD=onDa||onDc,rD=mod||!onD||eD<=0?1:Math.min(1,CAP.dec/eD),Sd=onD?eD*rD:0,ppl=Sd*DEC.ppl,pick=Sd*DEC.pick;
+  cards.dec_ap={v:onDa?Sd:0,S:onDa?Sd:0,ppl:onDa?ppl:0,apollo:0};
+  cards.dec_clay={v:onDc?Sd:0,S:onDc?Sd:0,ppl:onDc?ppl:0,res:onDc?ppl:0};   // la búsqueda de personas en la base de Clay no cobra créditos ni Actions; cada persona cuenta en el cupo de resultados
   cards.ia_dec={v:ppl,out:pick,ph:Sd*DEC.ph,tok:Sd*(mod?TOK.decMod:TOK.dec)};
-  const onM=cv.mail_ap>0,mFound=onM?Sd*DEC.found:0,dm=onM?Sd*DEC.dm:0,onH=cv.mail_hun>0&&onM;
-  cards.mail_ap={v:onM?pick:0,found:mFound,dm,apollo:onM?pick*MAIL_CR:0};                       // 1,07 créditos por correo pedido, lo encuentre o no
+  const onMa=cv.mail_ap>0,onMc=cv.mail_clay>0&&!onMa,onM=onMa||onMc,mFound=onM?Sd*DEC.found:0,dm=onM?Sd*DEC.dm:0,onH=cv.mail_hun>0&&onM;
+  cards.mail_ap={v:onMa?pick:0,found:onMa?mFound:0,dm:onMa?dm:0,apollo:onMa?pick*MAIL_CR:0};   // 1,07 créditos por correo pedido, lo encuentre o no
+  cards.mail_clay={v:onMc?pick:0,found:onMc?mFound:0,dm:onMc?dm:0,act:onMc?mFound:0,cr:onMc?mFound*CLAY_MAIL:0};   // con la cobertura de Apollo (sin medir): 1 Action y 0,5 créditos por correo encontrado; sin dato los devuelve
   cards.mail_hun={v:onH?mFound:0,ok:onH?dm*MAIL_OK:0,ver:onH?mFound*HUN_VER:0,dom:onH?Sd*HUN_DOM:0,hunter:onH?mFound*HUN_VER+Sd*HUN_DOM:0};
   const onP=cv.ph_ap>0,Rp=onP?Sd*DEC.ph:0,del=Rp*AP_HIT,kept=mod?del:del*(1-PH_LOST),mob=kept*PH_USE,miss=Rp-del;   // el Modular guarda al decisor con correo o teléfono (F4)
   cards.ph_ap={v:Rp,del,kept,found:mob,apollo:del*PH_CR};                                            // 8 créditos por número entregado
-  const cA=cv.ph_casc>0?miss:0,cC=cv.ph_clay>0&&!(cv.ph_casc>0)?miss:0;                        // una cascada u otra, sobre lo que Apollo no entrega
+  const cA=cv.ph_casc>0?miss:0,clayOn=cv.ph_clay>0&&!(cv.ph_casc>0),solo=clayOn&&!onP,cC=clayOn?(solo?Sd*DEC.ph:miss):0;   // una cascada u otra, sobre lo que Apollo no entrega; con el teléfono de Apollo apagado, Clay recibe todos los pedidos
   cards.ph_casc={v:cA,n:cA*CF,add:cA*CF*COK,apollo:cA*CF*WF_CR};
-  cards.ph_clay={v:cC,n:cC*CF,add:cC*CF*COK,clayN:cC*CF,clayRecs:cC};
+  {const n=cC*(solo?AP_HIT:CF),k=solo&&!mod?n*(1-PH_LOST):n;cards.ph_clay={v:cC,n,kept:k,add:k*COK,clayN:n,clayRecs:cC,solo}}   // sola: la cobertura de Apollo (94%), sin medir
   const phAdd=cards.ph_casc.add+cards.ph_clay.add;
-  const dec={elig:eD,S:Sd,work:Sd,ppl,pick,D:onM?Sd*DEC.co:0,found:mFound,dm,mail:dm*MAIL_OK,phReq:Rp,del,phAp:mob,phAdd,ph:mob+phAdd,queue:onD?eD*(1-rD):0,miss:onD?0:eD};
+  const dec={elig:eD,S:Sd,work:Sd,ppl,pick,D:onM?Sd*DEC.co:0,found:mFound,dm,mail:dm*MAIL_OK,phReq:solo?cC:Rp,del:solo?cards.ph_clay.n:del,phAp:mob,phAdd,ph:mob+phAdd,queue:onD?eD*(1-rD):0,miss:onD?0:eD};
   // 4. Resultados (teóricos desde las reuniones)
   const cont=dec.ph*st.contact,res={cont,meet:[cont*.3,cont*.4],won:[cont*.03,cont*.04]};
   // Plataformas: plan sobre el volumen total, repartido entre tarjetas por volumen
@@ -222,7 +347,7 @@ function compute(st){
    const opt=HUN.map(t=>{const n=Math.ceil(Math.max(0,v-t[0])/100);return {t,n,c:t[1]+n*t[3]}}),b=opt.reduce((a,o)=>o.c<a.c?o:a),cub=Math.min(100,Math.round(HUN[0][0]/v*100));
    const txt=b.t===HUN[0]?`Starter, el plan de hoy: USD 49 al mes con 2.000 créditos${b.n?`; cubre el ${cub}% del mes y el resto son ${b.n} paquetes de 100 créditos por USD 10`:''}.`:`${b.t[2]}: USD ${b.t[1]} al mes con ${th(b.t[0])} créditos${b.n?`, más ${b.n} paquetes de 100 por USD ${String(b.t[3]).replace('.',',')}`:''}. Starter, el plan de hoy (USD 49, 2.000 créditos), cubre el ${cub}% del mes.`;
    add('hunter','Hunter','créditos',{mail_hun:v},b.c,txt,0,{fee:b.t[1],incl:b.t[0]})}
-  {const parts={emp_bd:cards.emp_bd.bd,gd:cards.gd.bd},v=sum(Object.values(parts)),payg=Math.max(0,v-5000)*1.5/1000,scale=499+Math.max(0,v-383000)*1.3/1000;
+  {const parts={emp_bd:cards.emp_bd.bd},v=sum(Object.values(parts)),payg=Math.max(0,v-5000)*1.5/1000,scale=499+Math.max(0,v-383000)*1.3/1000;
    add('bd','Bright Data','peticiones',parts,Math.min(payg,scale),payg<=scale?'Pago por uso: USD 1,50 por 1.000 peticiones o registros, sobre las 5.000 gratis.':'Scale: USD 499 al mes, 383.000 peticiones.',0,payg<=scale?{}:{fee:499,incl:383000})}
   {const parts={ia_vac:cards.ia_vac.tok,ia_emp:cards.ia_emp.tok,ia_dec:cards.ia_dec.tok,ia_cli:cards.ia_cli.tok},pr=k=>!mod?OAI5:k==='ia_dec'?OAI_DM:k==='ia_emp'?OAI5:OAI_VM;   // el Modular paga avisos y decisores con la mezcla de entrada y salida medida en la prueba del 23-dic   // cada análisis paga sus tokens a su precio
    const cost=sum(Object.entries(parts).map(([k,t])=>t*pr(k)/1e6));
@@ -231,7 +356,12 @@ function compute(st){
   {const ap=cards.li.apify+cards.gd.apify+cards.li_new.apify+cards.ind_ap.apify,sales=ap+(ap>0?AP_OD:0),use=sales+AP_REC,one=use<=AP_ST_MAX,two=Math.max(19,AP_REC)+Math.max(19,sales),twoOk=sales<=AP_ST_MAX,scale=Math.max(199,use);
    const c=sales<=0?0:one?Math.max(19,use):twoOk?Math.min(scale,two):scale,useTwo=!one&&twoOk&&two<scale,mine=sales<=0?0:useTwo?Math.max(19,sales):c*sales/use;
    add('apify','Apify','USD de uso',{li:cards.li.apify,gd:cards.gd.apify,li_new:cards.li_new.apify,ind_ap:cards.ind_ap.apify},c,useTwo?`Cuenta Starter de ventas, ${'USD '+Math.round(Math.max(19,sales))}; Recruiter va en otra.`:one?'Starter compartida con Recruiter.':'Scale compartida con Recruiter.',c-mine)}
-  if(cards.ph_clay.v>0){const x=cards.ph_clay,c=clayG(x.clayN,CLAY_CASC,x.clayRecs);add('clay','Clay','créditos de datos',{ph_clay:x.clayN*CLAY_CASC},c,`Growth: recibe solo lo que Apollo no encuentra, ${CLAY_CASC.toFixed(1).replace('.',',')} créditos por número.`)}
+  {const C=cards,act=C.emp_clay.act+C.mail_clay.act+C.ph_clay.clayN,cr=C.mail_clay.cr+C.ph_clay.clayN*CLAY_CASC,res=C.dec_clay.res,pl=clayPlan(act,cr,res);   // una cuenta de Clay para todos los pasos: Actions, créditos y cupo de búsqueda juntos; teléfono: 1 Action por número encontrado
+   if(pl){const th=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.'),ex=Math.max(0,cr-pl.cr),use=`usa ${th(act)} Actions${res>0?`, ${th(cr)} créditos y ${th(res)} resultados de búsqueda`:` y ${th(cr)} créditos`}`;
+    const txt=pl.n==='Growth'?`Growth: desde USD 495 al mes con 40.000 Actions y 6.000 créditos; ${use}${cr>6000?', en el tramo de créditos más barato':''}.`:`${pl.n}: USD ${pl.fee} al mes con ${th(pl.a)} Actions y ${th(pl.cr)} créditos; ${use}${ex>0?`, y recarga ${th(ex)} créditos con 30% de recargo`:''}.`;
+    add('clay','Clay','Actions',{emp_clay:C.emp_clay.act,dec_clay:0,mail_clay:C.mail_clay.act,ph_clay:C.ph_clay.clayN},pl.c,txt,0,{fee:pl.fee,incl:pl.a});
+    const w={emp_clay:C.emp_clay.act*CL.act,dec_clay:0,mail_clay:C.mail_clay.act*CL.act+C.mail_clay.cr*CL.cr,ph_clay:C.ph_clay.clayN*(CL.act+CLAY_CASC*CL.cr)};if(sum(Object.values(w))<=0)w.dec_clay=1;   // se reparte por uso a precio de lista: Actions y créditos
+    const W=sum(Object.values(w));for(const id in w)share[id].clay=pl.c*w[id]/W}}
   for(const id in cards)cards[id].cost=sum(Object.values(share[id]||{})),cards[id].by=share[id]||{};
   const total=sum(P.map(p=>p.c-p.shared));
   return {stages:{vac,emp,dec,res},cards,platforms:P,total,cat};
@@ -246,9 +376,13 @@ const usd=n=>n>0&&n<10?'USD '+d2(n,2):'USD '+g(n);
 const vol=n=>n>0&&n<10?d2(n,1):g(n);
 const PER={dia:['Día','al día'],sem:['Semana','a la semana'],mes:['Mes','al mes'],ano:['Año','al año']};
 const MOT={act:'Motor actual',mod:'Motor Modular'};
-const S={bdm:'casc',per:'mes',motor:'act',pos:POS0,loc:{...LOC0},contact:.04,gdp:'valig',cli:CLI,
-  on:{indeed:true,ind_ap:false,gd:false,li_new:false,hc:false,li:true,cci:true,emp_ap:true,emp_bd:true,dec_ap:true,mail_ap:true,mail_hun:true,ph_ap:true,ph_casc:false,ph_clay:false},
-  cov:{indeed:1,ind_ap:1,gd:.3,li_new:.3,hc:1,li:1,cci:1,emp_ap:1,emp_bd:1,dec_ap:1,mail_ap:1,mail_hun:1,ph_ap:1,ph_casc:1,ph_clay:1}};
+const S={bdm:'casc',per:'mes',motor:'act',view:'tab',sel:SEL0(),mx:MOD.avUs[0],loc:{...LOC0},contact:.04,cli:CLI,
+  on:{indeed:true,ind_ap:false,gd:false,li_new:false,hc:false,li:true,cci:true,emp_ap:true,emp_clay:false,emp_bd:true,dec_ap:true,dec_clay:false,mail_ap:true,mail_clay:false,mail_hun:true,ph_ap:true,ph_casc:false,ph_clay:false},
+  cov:{indeed:1,ind_ap:1,gd:.3,li_new:.3,hc:1,li:1,cci:1,emp_ap:1,emp_clay:1,emp_bd:1,dec_ap:1,dec_clay:1,mail_ap:1,mail_clay:1,mail_hun:1,ph_ap:1,ph_casc:1,ph_clay:1}};
+const ALT={ph_casc:['ph_clay','Clay'],ph_clay:['ph_casc','la cascada de Apollo'],emp_ap:['emp_clay','Clay'],emp_clay:['emp_ap','Apollo'],dec_ap:['dec_clay','Clay'],dec_clay:['dec_ap','Apollo'],mail_ap:['mail_clay','Clay'],mail_clay:['mail_ap','Apollo']};   // excluyentes: las dos cascadas de teléfono, y Apollo o Clay en empresas, decisores y correo; si la otra está prendida, la vista previa la reemplaza
+const prevAlt=k=>ALT[k]&&S.on[ALT[k][0]]?ALT[k]:null;   // la otra cascada, que se apaga en la vista previa
+const altLbl=k=>{const a=prevAlt(k);return a&&R.cards[a[0]].v>0?a[1]:null};   // se nombra solo si estaba trayendo algo
+const prevR=k=>{const a=prevAlt(k);return compute(stx({...cov(),[k]:S.cov[k],...(a?{[a[0]]:0}:{})}))};   // la tarjeta apagada, calculada como si se prendiera
 const hasCov=m=>(m.st==='vac'||m.st==='cli')&&!m.ai;   // la cobertura reparte búsquedas; las demás etapas se prenden o se apagan
 let R,F=1,drKey=null,drLast=null;
 const TAG={m:'Medido',c:'Configuración',s:'Supuesto'};
@@ -264,44 +398,47 @@ const x=a=>Object.assign(a,{x:1});
 const CARDS={
  indeed:{st:'vac',n:'Indeed · Oxylabs',p:'Vacantes EE. UU. y España',
   main:c=>[c.av,'avisos nuevos','Avisos de Indeed que el motor no tenía.'],
-  ms:c=>[['Recibe · búsquedas',c.srch,'Términos activos × ubicaciones. Cada posición suma 1,67 términos en EE. UU. y 1,55 en España (catálogo del 21-dic). EE. UU.: cada término en una ciudad por estado, todos los estados una vez por semana (cada día en el Modular). España: cada término en cada ciudad, cada día hábil.'],['Consumo · créditos de Oxylabs',c.oxy,'2,70 por búsqueda: 1 por el listado y 1 por el detalle de cada aviso nuevo.']],
-  note:'Promedios de producción, los mismos para todos los países.',
-  qe:'Avisos de Indeed en EE. UU. y España, buscados con los términos del catálogo por la API de Oxylabs. Todo sale de las búsquedas (términos activos × ubicaciones) y de los promedios de producción.',
-  calc:c=>tb([[`EE. UU.: ${g(R.cat.us)} términos × ${S.loc.us} estados ${S.motor==='mod'?'cada día':'por semana'}`,vol(c.sUs*F)+' búsquedas'],[`España: ${g(R.cat.es)} términos × ${S.loc.es} ciudades cada día`,vol(c.sEs*F)+' búsquedas'],
-    ['× 1,70 avisos nuevos por búsqueda',vol(c.av*F)],['× 45,2% viables',vol(c.via*F)],['× 0,50 empresas a investigación por viable',vol(c.co*F)],['Créditos de Oxylabs (búsquedas × 2,70)',vol(c.oxy*F)]]),
+  ms:c=>[['Recibe · búsquedas',c.srch,'Términos de las posiciones activas de cada país × ubicaciones. EE. UU.: cada término en una ciudad por estado, todos los estados una vez por semana (cada día de lunes a sábado en el Modular). España: cada término en cada ciudad, cada día hábil (también el sábado en el Modular).'],['Consumo · créditos de Oxylabs',c.oxy,'1 por el listado de cada búsqueda y 1 por el detalle de cada aviso nuevo.']],
+  note:'Lo que trae cada posición activa, medido en producción o estimado.',
+  qe:'Avisos de Indeed en EE. UU. y España, buscados con los términos del catálogo por la API de Oxylabs. Los avisos y los viables salen de lo que trae cada posición activa en cada país, en proporción a las ubicaciones; las posiciones se eligen en la página de posiciones.',
+  calc:c=>tb([...sRows(c),
+    ...pRows(c,1),['× 0,50 empresas a investigación por viable',vol(c.co*F)],['Créditos de Oxylabs: 1 por búsqueda y 1 por aviso nuevo',vol(c.oxy*F)]]),
   src:()=>indSrc()},
  ind_ap:{st:'vac',n:'Indeed · Apify',p:'Vacantes EE. UU. y España',
   note:'Alternativa a Indeed · Oxylabs: se prende una u otra.',
   main:c=>[c.av,'avisos nuevos','Avisos de Indeed por el actor de valig en Apify.'],
   ms:c=>[['Recibe · búsquedas',c.srch,'Las mismas de Indeed en EE. UU. y España, según la cobertura.'],['Consumo · USD de uso en Apify',c.apify,'USD 0,0014 por búsqueda: el arranque y los resultados, a precio de lista.','USD']],
   qe:'Indeed por el actor de valig en Apify, con las mismas búsquedas. Pasa de la primera página, trae solo la ciudad pedida y la descripción en el listado, así que no necesita consulta de detalle.',
-  calc:c=>tb([[`EE. UU.: ${g(R.cat.us)} términos × ${S.loc.us} estados ${S.motor==='mod'?'cada día':'por semana'}`,vol(c.sUs*F)+' búsquedas'],[`España: ${g(R.cat.es)} términos × ${S.loc.es} ciudades cada día`,vol(c.sEs*F)+' búsquedas'],['× 1,42 avisos nuevos por búsqueda',vol(c.av*F)],['× 45,2% viables',vol(c.via*F)],['× 0,50 empresas a investigación por viable',vol(c.co*F)],['Costo de Apify (búsquedas × USD 0,0014)',usd(c.apify*F)]]),
-  src:()=>[['m','<b>Promedios:</b> 1,42 avisos nuevos por búsqueda = 1,70 de Indeed por Oxylabs × 0,84, lo que trajo por cada aviso orgánico de Oxylabs en las mismas 48 búsquedas (prueba del 22-dic), con el peso real de las ciudades del motor. Viables y empresas, como Indeed.'],
-   ['m','<b>Precio:</b> USD 0,09 por 1.000 resultados más USD 0,0009 por ejecución; en la prueba solo cobró el arranque.'],['c','<b>Apify</b> se comparte con Recruiter (USD 105 cada 30 días); esta tarjeta carga solo la parte de ventas.']]},
- gd:{st:'vac',get n(){return 'Glassdoor · '+(S.gdp==='bd'?'Bright Data':'Apify')},p:'Vacantes EE. UU. y España',
-  note:'Promedios de Indeed; costo por búsqueda del proveedor.',
-  main:c=>[c.av,'avisos nuevos','Avisos de Glassdoor que el motor no tenía.'],
-  ms:c=>[['Recibe · búsquedas',c.srch,'Las mismas de Indeed en EE. UU. y España, según la cobertura.'],['Consumo · resultados cobrados',c.res,S.gdp==='bd'?'Bright Data cobra cada registro, nuevo o repetido.':'Apify cobra cada resultado de la búsqueda, nuevo o no.']],
-  qe:'Glassdoor como segundo portal, con las mismas búsquedas que Indeed. Trae la descripción en el listado, así que no necesita consulta de detalle. El proveedor se elige en la tarjeta: valig y memo23 (Apify) o Bright Data.',
-  calc:c=>tb([[`EE. UU.: ${g(R.cat.us)} términos × ${S.loc.us} estados ${S.motor==='mod'?'cada día':'por semana'}`,vol(c.sUs*F)+' búsquedas'],[`España: ${g(R.cat.es)} términos × ${S.loc.es} ciudades cada día`,vol(c.sEs*F)+' búsquedas'],['× 1,70 avisos nuevos por búsqueda',vol(c.av*F)],['× 45,2% viables',vol(c.via*F)],['× 0,50 empresas a investigación por viable',vol(c.co*F)],[`Resultados cobrados (búsquedas × ${d2(GDP[S.gdp].res,1)})`,vol(c.res*F)]]),
+  calc:c=>tb([...sRows(c),...pRows(c,INA.av/IND.av),['× 0,50 empresas a investigación por viable',vol(c.co*F)],['Costo de Apify (búsquedas × USD 0,0014)',usd(c.apify*F)]]),
+  src:()=>[['m','<b>Por posición:</b> lo que trae cada posición en Indeed por Oxylabs × 0,84, lo que el actor trajo por cada aviso orgánico de Oxylabs en las mismas 48 búsquedas (prueba del 22-dic), con el peso real de las ciudades del motor. Viables y empresas, como Indeed.'],
+   ['m','<b>Precio:</b> USD 0,09 por 1.000 resultados más USD 0,0009 por ejecución; en la prueba solo cobró el arranque.'],['c','<b>Apify</b> se comparte con Recruiter (USD 105 cada 30 días); esta tarjeta carga solo la parte de ventas.'],...modSrc()]},
+ gd:{st:'vac',n:'Glassdoor · Apify',p:'Vacantes EE. UU. y España',
+  get note(){return S.on.indeed||S.on.ind_ap?'Actor de valig; sin el 30% de avisos que ya trae Indeed.':'Actor de valig; con Indeed apagado trae todos sus avisos.'},
+  main:c=>[c.av,'avisos nuevos',c.ov>0?'Avisos de Glassdoor que el motor no tenía, sin los que ya trae Indeed.':'Avisos de Glassdoor que el motor no tenía.'],
+  ms:c=>[['Recibe · búsquedas',c.srch,'Las mismas de Indeed en EE. UU. y España, según la cobertura.'],['Consumo · USD de uso en Apify',c.apify,'USD 0,0022 por búsqueda: el arranque y los resultados, nuevos o no, a precio de lista.','USD']],
+  qe:'Glassdoor como segundo portal con el actor de valig en Apify, con las mismas búsquedas que Indeed. Trae la descripción en el listado, así que no necesita consulta de detalle.',
+  calc:c=>tb([...sRows(c),[`× ${d2(c.srch>0?c.gross/c.srch:IND.av)} avisos nuevos por búsqueda`,vol(c.gross*F)],...(c.ov>0?[[`× ${pc(c.net)} que no trae Indeed${c.ov<1?` (comparte el ${pc(c.ov)} de las búsquedas)`:''}`,vol(c.av*F)]]:[]),['× 45,2% viables',vol(c.via*F)],['× 0,50 empresas a investigación por viable',vol(c.co*F)],['Costo de Apify (búsquedas × USD 0,0022)',usd(c.apify*F)]]),
   src:()=>[['m','<b>Promedios:</b> los de Indeed: 1,70 avisos nuevos por búsqueda, 45,2% viables y 0,50 empresas por viable.'],
-   ['m',{valig:'<b>valig:</b> 3,6 resultados cobrados por búsqueda (prueba del 7-dic), a USD 0,36 por 1.000 más USD 0,0009 por ejecución.',memo23:'<b>memo23:</b> 18,9 resultados cobrados por búsqueda (prueba del 10-dic), a USD 4,75 por 1.000 más USD 0,005 por ejecución, precio de lista.',bd:'<b>Bright Data:</b> 7,0 registros cobrados por búsqueda (prueba del 7-dic), a USD 1,50 por 1.000; se suma a las peticiones de Bright Data de Empresas.'}[S.gdp]],
-   ['s','<b>Sin descontar repetidos:</b> se suma a Indeed como si no compartieran avisos. Es un techo hasta medirlo en producción.']]},
+   ['m','<b>Precio:</b> 3,6 resultados cobrados por búsqueda (prueba del 7-dic), a USD 0,36 por 1.000 más USD 0,0009 por ejecución: USD 0,0022 por búsqueda, a precio de lista.'],
+   ['m','<b>Proveedor:</b> valig, el de menor costo por aviso. En las pruebas del 7 y el 10-dic, Bright Data trajo el doble de avisos a casi cinco veces el costo por búsqueda (USD 0,0105) y sin la fecha exacta del aviso; memo23 trajo más avisos y más datos de la empresa, a USD 0,095 por búsqueda.'],
+   ['m','<b>Repetidos con Indeed:</b> en las mismas 120 búsquedas del 7-dic, 76 de los 257 avisos de valig (misma empresa y título) también salieron en Indeed, el 30%; en empresas, 64 de 207 (31%). Con Indeed prendido se descuentan; con Indeed apagado, Glassdoor trae todos sus avisos.'],
+   ['s','<b>Techo:</b> usa los promedios de Indeed, aunque en la prueba valig trajo 266 avisos contra 338 de Indeed en las mismas búsquedas. Se ajusta con la medición en producción.'],
+   ['c','<b>Apify</b> se comparte con Recruiter (USD 105 cada 30 días); esta tarjeta carga solo la parte de ventas.'],...modSrc()]},
  li_new:{st:'vac',n:'LinkedIn · Apify',p:'Vacantes EE. UU. y España',
   note:'Actor de valig; promedios de la prueba del 22-dic.',
   main:c=>[c.av,'avisos nuevos','Avisos de LinkedIn que el motor no tenía.'],
   ms:c=>[['Recibe · búsquedas',c.srch,'Las mismas de Indeed en EE. UU. y España, según la cobertura.'],['Consumo · USD de uso en Apify',c.apify,'USD 0,014 por búsqueda, medido en la prueba del 22-dic.','USD']],
   qe:'LinkedIn para Clientes nuevos con el actor de valig en Apify, con las mismas búsquedas que Indeed. Trae más avisos por búsqueda que Indeed, con más títulos que no corresponden a la búsqueda. No necesita consulta de detalle.',
-  calc:c=>tb([[`EE. UU.: ${g(R.cat.us)} términos × ${S.loc.us} estados ${S.motor==='mod'?'cada día':'por semana'}`,vol(c.sUs*F)+' búsquedas'],[`España: ${g(R.cat.es)} términos × ${S.loc.es} ciudades cada día`,vol(c.sEs*F)+' búsquedas'],['× 15 avisos nuevos por búsqueda (techo)',vol(c.av*F)],['× 34% viables',vol(c.via*F)],['× 0,50 empresas a investigación por viable',vol(c.co*F)],['Costo de Apify (búsquedas × USD 0,014)',usd(c.apify*F)]]),
+  calc:c=>tb([...sRows(c),[`× ${d2(c.srch>0?c.av/c.srch:LIN.av,1)} avisos nuevos por búsqueda (techo)`,vol(c.av*F)],['× 34% viables',vol(c.via*F)],['× 0,50 empresas a investigación por viable',vol(c.co*F)],['Costo de Apify (búsquedas × USD 0,014)',usd(c.apify*F)]]),
   src:()=>[['m','<b>Promedios:</b> 15 avisos nuevos por búsqueda: LinkedIn trajo 43 avisos por búsqueda en las mismas 48 búsquedas de Indeed (prueba del 22-dic), y se toma el 35% de nuevos de Indeed. 34% viables: 45,2% ajustado por los títulos acordes, 39% contra 52% de Indeed.'],['s','<b>Techo:</b> en ciudades chicas de EE. UU. sigue trayendo 40–60 avisos por búsqueda; la ubicación de LinkedIn puede abarcar un radio amplio. Se ajusta con la medición en producción.'],
-   ['m','<b>Precio:</b> USD 0,36 por 1.000 resultados más USD 0,0009 por ejecución: USD 0,014 por búsqueda en la prueba.'],['s','<b>Sin descontar repetidos:</b> se suma a Indeed como si no compartieran avisos. Es un techo hasta medirlo en producción.'],['c','<b>Apify</b> se comparte con Recruiter (USD 105 cada 30 días); esta tarjeta carga solo la parte de ventas.']]},
+   ['m','<b>Precio:</b> USD 0,36 por 1.000 resultados más USD 0,0009 por ejecución: USD 0,014 por búsqueda en la prueba.'],['s','<b>Sin descontar repetidos:</b> se suma a Indeed como si no compartieran avisos. Es un techo hasta medirlo en producción.'],['c','<b>Apify</b> se comparte con Recruiter (USD 105 cada 30 días); esta tarjeta carga solo la parte de ventas.'],...modSrc()]},
  hc:{st:'vac',n:'Indeed · Oxylabs',p:'Vacantes países de contratación',
   note:'Promedios de producción de EE. UU. y España: los países de contratación todavía no tienen semanas propias.',
   main:c=>[c.av,'avisos nuevos','Colombia, México, Argentina, Perú y Filipinas.'],
-  ms:c=>[['Recibe · búsquedas',c.srch,'Un término por posición × ciudades: Colombia 9, México 10, Argentina 5, Perú 8 y Filipinas 5, cada día hábil.'],['Consumo · créditos de Oxylabs',c.oxy,'2,70 por búsqueda, como en EE. UU. y España.']],
-  qe:'Colombia, México, Argentina, Perú y Filipinas en Indeed, con el mismo servicio y los mismos promedios que EE. UU. y España. Llegan hasta la calificación de empresas; no se buscan decisores.',
-  calc:c=>tb([[`${g(R.cat.hc)} términos × ${S.loc.hc} ciudades cada día`,vol(c.srch*F)+' búsquedas'],['× 1,70 avisos nuevos por búsqueda',vol(c.av*F)],['× 45,2% viables',vol(c.via*F)],['× 0,50 empresas a investigación por viable',vol(c.co*F)],['Créditos de Oxylabs (búsquedas × 2,70)',vol(c.oxy*F)]]),
-  src:()=>[...indSrc('los países de contratación'),['s','<b>Sin semanas propias:</b> las POC de cada país (sprint 24) confirmaron que la búsqueda funciona; Perú y Argentina rinden menos fuera de la capital. Con las primeras semanas se revisa si hace falta una tasa por país.'],...(S.motor==='act'?[['c','<b>Tope del actual:</b> sus empresas compiten con las de EE. UU. y España por las 288 investigadas por día.']]:[])]},
+  ms:c=>[['Recibe · búsquedas',c.srch,'Un término por posición activa en contratación × ciudades: Colombia 9, México 10, Argentina 5, Perú 8 y Filipinas 5, cada día hábil (también el sábado en el Modular).'],['Consumo · créditos de Oxylabs',c.oxy,'1 por el listado de cada búsqueda y 1 por el detalle de cada aviso nuevo.']],
+  qe:'Colombia, México, Argentina, Perú y Filipinas en Indeed, con el mismo servicio y los promedios generales de Indeed: no tienen pesos por posición. Llegan hasta la calificación de empresas; no se buscan decisores.',
+  calc:c=>tb([[`${g(R.cat.hc)} términos × ${S.loc.hc} ciudades ${S.motor==='mod'?'de lunes a sábado':'cada día hábil'}`,vol(c.srch*F)+' búsquedas'],[`× ${d2(c.srch>0?c.av/c.srch:IND.av)} avisos nuevos por búsqueda`,vol(c.av*F)],['× 45,2% viables',vol(c.via*F)],['× 0,50 empresas a investigación por viable',vol(c.co*F)],['Créditos de Oxylabs: 1 por búsqueda y 1 por aviso nuevo',vol(c.oxy*F)]]),
+  src:()=>[...indSrc(1),['s','<b>Sin semanas propias:</b> las POC de cada país (sprint 24) confirmaron que la búsqueda funciona; Perú y Argentina rinden menos fuera de la capital. Con las primeras semanas se revisa si hace falta una tasa por país.'],...(S.motor==='act'?[['c','<b>Tope del actual:</b> sus empresas compiten con las de EE. UU. y España por las 288 investigadas por día.']]:[])]},
  li:{st:'cli',n:'LinkedIn · Apify',p:'Vacantes de clientes',
   mu:()=>mt(['Muestra','Ejecuciones','Avisos','USD'],[['Semana del 20-nov','5','66','—'],['Noviembre (mapeo de producción)','13','—','0,28']],'Con 184 clientes: 0,36 avisos por cliente por semana. Se multiplica por los clientes de la tarjeta «Avisos de clientes».'),
   main:c=>[c.av,'avisos de clientes','Vacantes de LinkedIn de los clientes de Solvo.'],
@@ -325,19 +462,28 @@ const CARDS={
   qe:'Busca cada empresa nueva en Apollo y, si la encuentra, trae su información para el puntaje de ICP. Encuentra el 40%; las demás pasan a Bright Data si está en cascada.',
   calc:c=>empCalc(c,'emp_ap'),
   src:()=>[['m','<b>Promedios</b> (reporte diario de Apollo de producción, 4-nov al 1-dic): encuentra el 40% de las empresas.'],['m','<b>Créditos</b> (detalle de cobro de Apollo, 25-nov al 1-dic): cobra el 46% de las búsquedas, las que traen resultados aunque no sean la empresa buscada (prueba del 22-dic), y 0,97 por enriquecimiento. Son 0,85 créditos por empresa investigada.'],['m','<b>Califican</b> el 35% de las empresas con datos, en EE. UU. y España; 23,5% en países de contratación (supuesto).'],...(S.motor==='act'?[['c','<b>Tope del actual:</b> una empresa cada 5 minutos, 288 por día, todos los días.']]:[])]},
- emp_bd:{st:'emp',n:'Bright Data',get p(){return 'Empresas · '+(S.bdm==='full'||!S.on.emp_ap?'en lugar de Apollo':'cascada de Apollo')},
-  main:c=>[c.found,'empresas con datos','Empresas que Bright Data investiga y completa, con un agente de IA.'],
-  ms:c=>[['Recibe · empresas investigadas',c.v,c.casc?'El 60% que Apollo no encuentra.':'Todas las empresas nuevas.'],['Consumo · peticiones a Bright Data',c.bd,'4,06 por empresa que investiga.']],
-  qe:'Investiga las empresas con un agente de IA que consulta Bright Data. En cascada recibe solo las que Apollo no encuentra; en lugar de Apollo, todas.',
+ emp_clay:{st:'emp',n:'Clay',p:'Empresas · en lugar de Apollo',
+  main:c=>[c.found,'empresas con datos','Empresas que Clay encuentra y enriquece, con la cobertura de Apollo (sin medir).'],
+  ms:c=>[['Recibe · empresas investigadas',c.v,'Todas las empresas nuevas, con el tope del actual.'],['Consumo · Actions de Clay',c.act,'1 por empresa enriquecida; sin dato devuelve la Action.']],
+  qe:'Enriquece cada empresa nueva con la función de empresas de Clay y trae su información para el puntaje de ICP. Las que no encuentra pasan a Bright Data si está en cascada.',
+  calc:c=>empCalc(c,'emp_clay'),
+  src:()=>[['s','<b>Cobertura:</b> sin medir; se supone la de Apollo, 40% de las empresas. El motor tiene el nombre y la ubicación de la empresa del aviso, sin su dominio, y la documentación de Clay no dice si la encuentra solo con eso.'],['m','<b>Actions:</b> 1 por registro enriquecido, sea cual sea la fuente; el enriquecimiento de empresas devuelve el crédito y la Action cuando no hay dato (centro de ayuda de Clay, 29-dic).'],['s','<b>Créditos:</b> Clay no publica cuántos cobra por empresa enriquecida; dependen del catálogo de cada workspace y no se cuentan.'],['s','<b>Califican</b> el 35% de las empresas con datos y la IA usa los tokens de una empresa de Apollo, como con Apollo.'],...clayPlanSrc(),...(S.motor==='act'?[['c','<b>Tope del actual:</b> una empresa cada 5 minutos, 288 por día, todos los días.']]:[])]},
+ emp_bd:{st:'emp',n:'Bright Data',get p(){return 'Empresas · '+(S.bdm==='full'||!(S.on.emp_ap||S.on.emp_clay)?'en lugar de Apollo':'cascada de '+(S.on.emp_clay?'Clay':'Apollo'))},
+  main:c=>[c.found,'empresas con datos',c.casc?'Empresas que Bright Data investiga y completa, con un agente de IA.':'Empresas que Bright Data encuentra en su directorio o que completa el agente de IA.'],
+  ms:c=>[['Recibe · empresas investigadas',c.v,c.casc?`El 60% que ${c.first} no encuentra.`:'Todas las empresas nuevas.'],['Consumo · peticiones a Bright Data',c.bd,c.casc?'4,06 por empresa que investiga el agente.':'1 por empresa en el directorio y 4,06 por empresa que investiga el agente: 1,65 por empresa.']],
+  get qe(){return S.bdm==='full'||!(S.on.emp_ap||S.on.emp_clay)?'Busca cada empresa nueva en el directorio de empresas de Bright Data, por nombre y país de la sede, y trae su información para el puntaje de ICP. Un agente de IA investiga solo las que el directorio no encuentra, ~16%.':'Investiga con un agente de IA que consulta Bright Data las empresas que '+(S.on.emp_clay?'Clay':'Apollo')+' no encuentra.'},
   calc:c=>empCalc(c,'emp_bd'),
-  src:c=>[['m','<b>Promedios</b> (24-nov al 1-dic, producción): en cascada investigó el 64% de las empresas, con 4,06 peticiones por empresa, y trajo datos en el 93%.'],
-   ...(c.casc?[]:[['s','<b>En lugar de Apollo:</b> se suponen las mismas 4,06 peticiones y el 93% con datos para todas. Trae el tamaño de la empresa en ~50% de los casos, contra ~97% de Apollo, y el tamaño pesa en el puntaje de ICP: la calificación puede bajar (sin medir).']]),
-   ['m','<b>Precio:</b> pago por uso, USD 1,50 por 1.000 peticiones sobre las 5.000 gratis del mes; se suma a Glassdoor si va por Bright Data.']]},
+  src:c=>[['m','<b>Agente</b> (24-nov al 1-dic, producción): en cascada investigó el 64% de las empresas, con 4,06 peticiones por empresa, y trajo datos en el 93%.'],
+   ...(c.casc?[]:[['m','<b>Directorio</b> (prueba del 22-dic, 110 empresas de producción revisadas a mano): encuentra la empresa correcta con su tamaño en el 66,6% (±9 puntos); el ~16% sin resultado pasa al agente. Con datos queda el 81% y con tamaño el 72%, contra 96% y 62% de la cascada con Apollo.'],
+    ['s','<b>Otra empresa o filial:</b> ~16,5% si se acepta el resultado solo por el nombre (franquicias, homónimos y filiales); no se cuentan como empresas con datos. La regla de validación, nombre y sede en la ciudad o el estado del aviso, define el porcentaje real.'],
+    ['s','<b>Califican</b> el 35% de las empresas con datos, como hoy. Ese 35% se midió con el 64% de las empresas con tamaño; con más empresas con tamaño podrían calificar más (sin medir).'],
+    ['m','<b>Decisores:</b> se siguen buscando en Apollo por el dominio; el directorio trae el mismo dominio que Apollo en 75 de 80 empresas.']]),
+   ['m','<b>Precio:</b> pago por uso, USD 1,50 por 1.000 peticiones sobre las 5.000 gratis del mes.'+(c.casc?'':' El directorio no tiene precio propio publicado: se supone el mismo.')]]},
  ia_emp:{st:'emp',ai:1,n:'Análisis de empresas',p:'Empresas · IA',
   main:c=>[c.out,'califican','Empresas con puntaje de ICP de 50 o más.'],
-  ms:c=>[['Recibe · empresas',c.v,'Las que Apollo encuentra y las que investiga Bright Data.'],['Consumo · tokens de OpenAI',c.tok/1e6,'6.460 por empresa de Apollo; 33.300 por empresa que investiga Bright Data, más 2.020 si trae datos (gpt-6-luna).','M']],
-  qe:'La IA consolida lo que traen Apollo y Bright Data y califica cada empresa contra el ICP de su país.',
-  calc:c=>tb([['Empresas de Apollo × 6.460 tokens',d2(c.ap*TOK.empAp*F/1e6,1)+' M'],['Investigadas por Bright Data × 33.300 (agente)',d2(c.bd*TOK.agent*F/1e6,1)+' M'],['Con datos de Bright Data × 2.020',d2(c.bdOk*TOK.empBd*F/1e6,1)+' M'],['Tokens',d2(c.tok*F/1e6,1)+' M'],['Califican (35% de las que tienen datos)',vol(c.out*F)]]),
+  ms:c=>[['Recibe · empresas',c.v,'Las que encuentra Apollo o Clay y las que investiga Bright Data.'],['Consumo · tokens de OpenAI',c.tok/1e6,'6.460 por empresa de Apollo o Clay; 33.300 por empresa que investiga el agente de Bright Data y 2.020 por empresa con datos de Bright Data (gpt-6-luna).','M']],
+  qe:'La IA consolida lo que traen Apollo o Clay y Bright Data y califica cada empresa contra el ICP de su país.',
+  calc:c=>tb([['Empresas de Apollo o Clay × 6.460 tokens',d2(c.ap*TOK.empAp*F/1e6,1)+' M'],['Investigadas por el agente de Bright Data × 33.300',d2(c.ag*TOK.agent*F/1e6,1)+' M'],['Con datos de Bright Data × 2.020',d2(c.bdOk*TOK.empBd*F/1e6,1)+' M'],['Tokens',d2(c.tok*F/1e6,1)+' M'],['Califican (35% de las que tienen datos)',vol(c.out*F)]]),
   src:()=>[['m','<b>Califican</b> el 35% de las empresas con datos en EE. UU. y España (reporte diario de Apollo de producción, 4-nov al 1-dic); 23,5% en países de contratación (supuesto).'],...aiSrc()]},
  dec_ap:{st:'dec',n:'Apollo',p:'Decisores',
   main:c=>[c.ppl,'personas','Hasta 10 personas con cargo de decisión por empresa, sin su correo ni su teléfono.'],
@@ -345,10 +491,16 @@ const CARDS={
   qe:'En las empresas de EE. UU. y España que califican por ICP, Apollo busca hasta 10 personas con cargo de decisión. Devuelve nombre y cargo, sin correo ni teléfono.',
   calc:c=>{const D=R.stages.dec;return tb([['Empresas que califican por ICP',vol(D.elig*F)],...(D.queue>0?[['Buscadas con el tope de 100 por día',vol(c.S*F)]]:[]),['× 7,0 personas por empresa buscada',vol(c.ppl*F)],['Créditos de Apollo','0']])},
   src:()=>[...(S.motor==='act'?[['c','<b>Tope del actual:</b> 100 empresas por día.']]:[]),['m','<b>Personas:</b> Apollo devuelve personas en el 90% de las empresas buscadas, 7,0 por empresa buscada; la página trae hasta 10 (logs del 4 al 18-nov).'],['m','<b>Créditos:</b> la búsqueda de personas de la API no consume créditos (tabla de costos de Apollo).'],...(S.on.mail_hun?[['c','<b>Respaldo:</b> cuando Apollo no devuelve personas, el motor actual busca por dominio en Hunter (10% de las empresas); va en la tarjeta de Hunter.']]:[])]},
+ dec_clay:{st:'dec',n:'Clay',p:'Decisores · en lugar de Apollo',
+  main:c=>[c.ppl,'personas','Personas con cargo de decisión de la base de Clay, sin su correo ni su teléfono.'],
+  ms:c=>[['Recibe · empresas buscadas',c.S,decIn()],['Consumo · resultados de búsqueda',c.res,'1 por persona devuelta; la búsqueda no cobra créditos ni Actions.']],
+  qe:'En las empresas de EE. UU. y España que califican por ICP, Clay busca personas con cargo de decisión en su base. Devuelve nombre y cargo, sin correo ni teléfono.',
+  calc:c=>{const D=R.stages.dec;return tb([['Empresas que califican por ICP',vol(D.elig*F)],...(D.queue>0?[['Buscadas con el tope de 100 por día',vol(c.S*F)]]:[]),['× 7,0 personas por empresa buscada (supuesto: como Apollo)',vol(c.ppl*F)],['Resultados de búsqueda de Clay',vol(c.res*F)],['Créditos y Actions de Clay','0']])},
+  src:()=>[['s','<b>Personas:</b> sin medir; se suponen las de Apollo, 7,0 por empresa buscada, con decisores en el 81% de las empresas.'],['m','<b>Consumo:</b> buscar listas de personas no usa Actions y buscar en la base de Clay no cobra créditos; cada persona devuelta cuenta en el cupo de resultados de búsqueda (centro de ayuda y documentación de Clay, 29-dic).'],...clayPlanSrc(),...(S.motor==='act'?[['c','<b>Tope del actual:</b> 100 empresas por día.']]:[])]},
  ia_dec:{st:'dec',ai:1,n:'Análisis de decisores',p:'Decisores · IA',
   main:c=>[c.out,'decisores elegidos','Personas que la IA elige para pedir su correo, con rol y nivel.'],
-  ms:c=>[['Recibe · personas',c.v,'Las personas que devuelve Apollo.'],['Consumo · tokens de OpenAI',c.tok/1e6,`${S.motor==='mod'?'1.560':'3.500'} por empresa buscada (gpt-6-luna).`,'M']],
-  qe:'La IA analiza cada persona que devuelve Apollo con el prompt de su país: le asigna rol y nivel, y elige a quién pedirle correo (hasta 5 por empresa) y teléfono (hasta 2 de nivel 1).',
+  ms:c=>[['Recibe · personas',c.v,'Las personas que devuelve Apollo o Clay.'],['Consumo · tokens de OpenAI',c.tok/1e6,`${S.motor==='mod'?'1.560':'3.500'} por empresa buscada (gpt-6-luna).`,'M']],
+  qe:'La IA analiza cada persona que devuelve Apollo o Clay con el prompt de su país: le asigna rol y nivel, y elige a quién pedirle correo (hasta 5 por empresa) y teléfono (hasta 2 de nivel 1).',
   calc:c=>tb([['Personas',vol(c.v*F)],['Elegidas para correo (3,37 por empresa buscada)',vol(c.out*F)],['Elegidas para teléfono (1,47 por empresa buscada)',vol(c.ph*F)],[`Tokens (${S.motor==='mod'?'1.560':'3.500'} por empresa buscada)`,d2(c.tok*F/1e6,1)+' M']]),
   src:()=>[['m','<b>Elegidas:</b> 3,37 correos por empresa buscada (reporte diario de Apollo de producción, 4-nov al 1-dic) y 1,47 teléfonos por empresa buscada (días sanos, contado por persona; ver Teléfono · Apollo).'],...aiSrc()]},
  mail_ap:{st:'mail',n:'Apollo',p:'Correo',
@@ -357,14 +509,21 @@ const CARDS={
   qe:'Apollo revela el correo de cada decisor elegido y lo entrega con su verificación: válido, catch-all o sin verificar.',
   calc:c=>tb([['Correos pedidos',vol(c.v*F)],['× 80% con correo',vol(c.found*F)],['− 2,5% inválidos',vol(c.dm*F)],['Créditos de Apollo (1,07 por correo pedido)',vol(c.apollo*F)]]),
   src:()=>[['m','<b>Por empresa buscada</b> (reporte diario de Apollo de producción, 4-nov al 1-dic): 3,37 correos pedidos, 2,69 encontrados y 2,62 decisores guardados; el 81% de las empresas termina con decisores (logs del 4 al 18-nov).'],['m','<b>Créditos:</b> 1,07 por correo pedido. En el detalle de cobro de Apollo del 25 al 30-nov, el cargo de correo suma 2.299 créditos con 2.145 correos pedidos y 1.664 encontrados: cobra cada consulta, devuelva o no el correo.']]},
+ mail_clay:{st:'mail',n:'Clay',p:'Correo · en lugar de Apollo',
+  main:c=>[c.dm,'decisores con correo','Con la cobertura de Apollo (sin medir); los inválidos se descartan.'],
+  ms:c=>[['Recibe · correos pedidos',c.v,'3,37 por empresa buscada: los decisores elegidos.'],['Consumo · créditos de Clay',c.cr,'0,5 por correo encontrado, solo de la fuente que lo encuentra; más 1 Action por correo.']],
+  qe:'Clay busca el correo de cada decisor elegido con su cascada de correo de trabajo: prueba fuentes en orden, corta en la primera que lo encuentra y cobra solo esa.',
+  calc:c=>tb([['Correos pedidos',vol(c.v*F)],['× 80% con correo (supuesto: como Apollo)',vol(c.found*F)],['− 2,5% inválidos',vol(c.dm*F)],['Créditos de Clay: encontrados × 0,5',vol(c.cr*F)],['Actions de Clay: 1 por correo encontrado',vol(c.act*F)]]),
+  src:()=>[['s','<b>Cobertura:</b> sin medir; se supone la de Apollo: 2,69 correos encontrados y 2,62 decisores guardados por empresa buscada.'],['m','<b>Cobro:</b> 1 Action por registro enriquecido, sea cual sea la fuente, y créditos solo de la fuente que encuentra; sin dato devuelve el crédito y la Action (centro de ayuda de Clay, 29-dic).'],['s','<b>Créditos por correo:</b> 0,5, el ejemplo de la documentación; el precio de cada fuente depende del catálogo del workspace. El primer paso, deducir el correo, es gratis y dio un correo válido en el 31% de los casos en la prueba de Clay con empresas de software; no se descuenta.'],['s','<b>Verificación:</b> la documentación no aclara si cobra aparte (una página dice que cobra créditos, otra que hay validadores gratis); no se cuenta. Con Hunter prendido, el motor actual verifica cada correo de nuevo.'],...clayPlanSrc()]},
  mail_hun:{st:'mail',n:'Hunter',p:'Correo · verificación',
   get note(){return S.motor==='mod'?'El Modular no usa Hunter: la verificación viene de Apollo.':'Solo en el motor actual.'},
   main:c=>[c.ok,'correos verificados','Válidos o catch-all, de los decisores con correo.'],
-  ms:c=>[['Recibe · correos encontrados',c.v,'Cada correo que entrega Apollo.'],['Consumo · créditos de Hunter',c.hunter,'0,5 por correo verificado y 1 por correo que encuentra la búsqueda por dominio.']],
-  qe:'En el motor actual, Hunter verifica cada correo que entrega Apollo y busca decisores por dominio cuando Apollo no devuelve personas.',
-  calc:c=>tb([['Correos que entrega Apollo',vol(c.v*F)],['× 0,5 créditos por verificación',vol(c.ver*F)],['+ búsqueda por dominio: 1 crédito por correo encontrado',vol(c.dom*F)],['=Créditos de Hunter',vol(c.hunter*F)],['Decisores con correo válido o catch-all (99%)',vol(c.ok*F)]]),
+  ms:c=>[['Recibe · correos encontrados',c.v,'Cada correo que entrega Apollo o Clay.'],['Consumo · créditos de Hunter',c.hunter,'0,5 por correo verificado y 1 por correo que encuentra la búsqueda por dominio.']],
+  qe:'En el motor actual, Hunter verifica cada correo que entrega Apollo o Clay y busca decisores por dominio cuando Apollo no devuelve personas.',
+  calc:c=>tb([['Correos que entrega Apollo o Clay',vol(c.v*F)],['× 0,5 créditos por verificación',vol(c.ver*F)],['+ búsqueda por dominio: 1 crédito por correo encontrado',vol(c.dom*F)],['=Créditos de Hunter',vol(c.hunter*F)],['Decisores con correo válido o catch-all (99%)',vol(c.ok*F)]]),
   src:()=>{const h=R.platforms.find(p=>p.k==='hunter');return [['m','<b>Verificación</b> (logs del 4 al 18-nov): Hunter verifica todos los correos que entrega Apollo, 2.911 en esos días; 73% salen válidos, 23% catch-all y 2,4% inválidos, que se descartan.'],['m','<b>Búsqueda por dominio:</b> en las empresas que Apollo deja sin personas, el 10% de las buscadas. Encuentra correos en 17 de 1.117 empresas (1,5%), con 53 correos.'],['c','<b>Créditos:</b> 0,5 por correo verificado y 1 por correo que encuentra la búsqueda por dominio; si no verifica o no encuentra, no cobra (precios de Hunter, 23-dic).'],['c',`<b>Plan:</b> ${h?h.plan:'sin volumen.'}`]]}},
  ph_ap:{st:'ph',n:'Apollo',p:'Teléfono',
+  get drop(){return S.on.ph_clay?'El costo baja: Clay pasa a recibir solo lo que Apollo no entrega.':''},
   main:c=>[c.found,'con móvil','Decisores de nivel 1 con móvil guardado, sin repetidos en la empresa.'],
   ms:c=>[['Recibe · teléfonos pedidos',c.v,'1,47 por empresa buscada: hasta 2 decisores de nivel 1 por empresa.'],['Consumo · créditos de Apollo',c.apollo,'8 por número entregado; entrega en el 94% de los pedidos.']],
   get note(){return S.motor==='act'?'Motor actual: se pierde el 18% de los números entregados, de decisores descartados por no tener correo válido.':''},
@@ -372,25 +531,26 @@ const CARDS={
   calc:c=>tb([['Teléfonos pedidos',vol(c.v*F)],['× 94% entregados',vol(c.del*F)],...(S.motor==='act'?[['× 82% de decisores guardados (el 18% se descarta por correo)',vol(c.kept*F)]]:[]),['× 91% con móvil útil',vol(c.found*F)],['Créditos de Apollo: entregados × 8',vol(c.apollo*F)]]),
   src:()=>[['m','<b>Teléfono</b> (reporte diario de Apollo y logs de producción, días sanos: 11 al 20-nov y 25-nov al 1-dic, contado por persona): 1,47 pedidos por empresa buscada y Apollo entrega número en el 94%. En el motor actual el 18% de los números entregados es de decisores que se descartan por no tener correo válido; del resto, el 91% queda como móvil útil: 1,03 por empresa buscada. El Modular guarda al decisor con correo o teléfono, así que conserva esos números.'],['m','<b>Avisos reenviados:</b> el reporte diario cuenta los avisos de vuelta. Apollo reenvía el mismo aviso hasta 4 veces tras un solo pedido (19% de los avisos del 10 al 18-nov) y se cobra una vez.'],['m','<b>Créditos:</b> 8 por número entregado, una vez por persona. El detalle de cobro de Apollo del 25-nov al 1-dic lo confirma: 974 números cobrados, 1,40 por empresa buscada, contra 1.034 avisos del reporte.'],['c','<b>Móvil útil:</b> se cuenta solo el campo móvil, sin repetidos en la empresa (definición del informe de producción).']]},
  ph_casc:{st:'ph',n:'Cascada de Apollo',p:'Teléfono · cascada',
-  note:'Se prende una cascada u otra.',
+  get note(){return S.on.ph_ap?'Se prende una cascada u otra.':'Va en el mismo pedido de teléfono a Apollo: con el teléfono de Apollo apagado no recibe nada.'},
   main:c=>[c.add,'números que suma','Números que Apollo no tenía, con código de EE. UU.; llegan sin validar.'],
   ms:c=>[['Recibe · pedidos sin número',c.v,'Solo los pedidos en que Apollo no entrega ningún número: si entrega uno, aunque no sea móvil, la cascada corta.'],['Consumo · créditos de Apollo',c.apollo,'15,5 por número que encuentra; sin hallazgo no cobra.']],
   qe:'Lo que Apollo no entrega pasa por su cascada (Prospeo, Wiza, ContactOut, ByteMine, Datagma), que corta en el primer número.',
   calc:c=>tb([['Pedidos sin número de Apollo',vol(c.v*F)],['× 46% encuentra',vol(c.n*F)],['Créditos de Apollo: encontrados × 15,5',vol(c.apollo*F)],['× 9 de cada 13 con número de EE. UU.',vol(c.add*F)]]),
   src:()=>[['m','<b>Cascada</b> (pruebas del 7-dic con la cuenta de desarrollo, cascada configurada por Kris): de 28 personas que Apollo no encontró, la cascada encontró 13 (46%). ContactOut 6, Wiza 4, Prospeo 3; ByteMine ninguno y Datagma siempre falla. Cobra solo la fuente que encuentra: 15,5 créditos por número en promedio.'],['m','<b>Números:</b> 9 de 13 tienen código de EE. UU. Llegan sin validar y 10 de 13 de tipo «other», frente a Apollo, que los entrega validados.'],['s','<b>Sin medir:</b> España, y si los números de la cascada conectan. La muestra es chica y solo de EE. UU.']]},
- ph_clay:{st:'ph',n:'Clay',p:'Teléfono · cascada',
-  note:'Se prende una cascada u otra.',
-  main:c=>[c.add,'números que suma','Números que Apollo no tenía y sirven, por Clay.'],
-  ms:c=>[['Recibe · pedidos sin número',c.v,'Los pedidos en que Apollo no entrega número.'],['Consumo · créditos de Clay',c.clayN*CLAY_CASC,'Créditos por número según el precio de cada fuente (ContactOut, Wiza, Prospeo).']],
-  qe:'Lo que Apollo no entrega pasa por la cascada de Clay.',
-  calc:c=>tb([['Pedidos sin número de Apollo',vol(c.v*F)],['× 46% encuentra',vol(c.n*F)],[`Créditos de Clay: encontrados × ${d2(CLAY_CASC,1)}`,vol(c.clayN*CLAY_CASC*F)],['× 9 de cada 13 con número de EE. UU.',vol(c.add*F)]]),
-  src:()=>[['s','<b>Clay:</b> mismo hallazgo que la cascada de Apollo (pruebas del 7-dic). 8,7 créditos de datos por número con los precios por fuente de octubre de 2025 (ContactOut 13, Wiza 5, Prospeo 5); la calculadora de Clay da 5. Los precios después de la baja de marzo de 2026 se leen en el catálogo de Clay.'],['m','<b>Plan:</b> Growth, USD 495 al mes (446 con pago anual), con 6.000 créditos de datos y 40.000 Actions; es el primer plan con webhooks y API HTTP. Por número: créditos × USD 0,048 más 1 Action (USD 0,005), de USD 0,25 a 0,42. Sin hallazgo devuelve el crédito y la Action (página de precios y centro de ayuda de Clay, 22-dic).']]},
+ ph_clay:{st:'ph',n:'Clay',get p(){return S.on.ph_ap?'Teléfono · cascada':'Teléfono'},
+  get note(){return S.on.ph_ap?'Se prende una cascada u otra.':'Con el teléfono de Apollo apagado, Clay busca todos los teléfonos.'},
+  main:c=>[c.add,c.solo?'números de EE. UU.':'números que suma',c.solo?'Números con código de EE. UU. que trae Clay; llegan sin validar.':'Números que Apollo no tenía y sirven, por Clay.'],
+  ms:c=>[[c.solo?'Recibe · teléfonos pedidos':'Recibe · pedidos sin número',c.v,c.solo?'Todos los pedidos: hasta 2 decisores de nivel 1 por empresa.':'Los pedidos en que Apollo no entrega número.'],['Consumo · créditos de Clay',c.clayN*CLAY_CASC,'Créditos por número según el precio de cada fuente (ContactOut, Wiza, Prospeo), más 1 Action por número.']],
+  get qe(){return S.on.ph_ap?'Lo que Apollo no entrega pasa por la cascada de Clay.':'Con el teléfono de Apollo apagado, Clay busca el teléfono de todos los decisores elegidos con las fuentes de su cascada (ContactOut, Wiza, Prospeo).'},
+  calc:c=>tb(c.solo?[['Teléfonos pedidos',vol(c.v*F)],['× 94% encuentra (supuesto: la cobertura de Apollo)',vol(c.n*F)],...(S.motor==='act'?[['× 82% de decisores guardados (el 18% se descarta por correo)',vol(c.kept*F)]]:[]),['× 9 de cada 13 con número de EE. UU.',vol(c.add*F)],[`Créditos de Clay: encontrados × ${d2(CLAY_CASC,1)}`,vol(c.clayN*CLAY_CASC*F)],['Actions de Clay: 1 por número encontrado',vol(c.clayN*F)]]
+    :[['Pedidos sin número de Apollo',vol(c.v*F)],['× 46% encuentra',vol(c.n*F)],[`Créditos de Clay: encontrados × ${d2(CLAY_CASC,1)}`,vol(c.clayN*CLAY_CASC*F)],['Actions de Clay: 1 por número encontrado',vol(c.clayN*F)],['× 9 de cada 13 con número de EE. UU.',vol(c.add*F)]]),
+  src:c=>[...(c.solo?[['s','<b>Clay sola:</b> recibe todos los teléfonos pedidos. Su cobertura sobre el total no está medida: se supone la de Apollo, 94% de los pedidos. La única medida es sobre lo que Apollo no encuentra, donde las mismas fuentes encuentran el 46%.']]:[]),['s','<b>Clay:</b> mismo hallazgo que la cascada de Apollo (pruebas del 7-dic). 8,7 créditos de datos por número con los precios por fuente de octubre de 2025 (ContactOut 13, Wiza 5, Prospeo 5); la calculadora de Clay da 5. Los precios después de la baja de marzo de 2026 se leen en el catálogo de Clay.'],['m','<b>Cobro por número:</b> los créditos de la fuente que encuentra más 1 Action; sin hallazgo devuelve el crédito y la Action. ContactOut, Wiza y Prospeo están en la lista de devoluciones (centro de ayuda de Clay, 29-dic).'],...clayPlanSrc()]},
  ia_vac:{st:'vac',ai:1,n:'Análisis de vacantes',p:'Vacantes · IA',
   main:c=>[c.out,'vacantes viables','Avisos que la IA marca como viables en remoto.'],
   ms:c=>[['Recibe · avisos nuevos',c.v,'Los avisos nuevos de las fuentes prendidas.'],['Consumo · tokens de OpenAI',c.tok/1e6,`${S.motor==='mod'?'1.750':'2.800'} por aviso (gpt-6-luna).`,'M']],
   qe:'La IA lleva cada aviso nuevo al formato único y decide si talento remoto lo puede cubrir.',
   calc:c=>tb([['Avisos nuevos',vol(c.v*F)],[`× ${S.motor==='mod'?'1.750':'2.800'} tokens`,d2(c.tok*F/1e6,1)+' M'],['Vacantes viables',vol(c.out*F)]]),
-  src:()=>[['m','<b>Viables:</b> 45,2% de los avisos nuevos; 34% en LinkedIn.'],...aiSrc()]},
+  src:()=>[['m','<b>Viables:</b> en Indeed, el porcentaje de cada posición activa; 45,2% en Glassdoor y en los países de contratación; 34% en LinkedIn.'],...aiSrc()]},
  ia_cli:{st:'cli',ai:1,n:'Análisis de avisos de clientes',p:'Clientes · IA',
   main:c=>[c.out,'avisos analizados','Cada aviso de cliente pasa por el mismo análisis que los de clientes nuevos.'],
   ms:c=>[['Recibe · avisos de clientes',c.v,'LinkedIn e Indeed.'],['Consumo · tokens de OpenAI',c.tok/1e6,`${S.motor==='mod'?'1.750':'2.800'} por aviso (gpt-6-luna).`,'M']],
@@ -398,27 +558,39 @@ const CARDS={
   calc:c=>tb([['Avisos de clientes',vol(c.v*F)],[`× ${S.motor==='mod'?'1.750':'2.800'} tokens`,d2(c.tok*F/1e6,1)+' M']]),
   src:()=>aiSrc()}
 };
-function indSrc(x){return [['m','<b>Promedios:</b> 1,70 avisos nuevos por búsqueda, 45,2% viables, 0,50 empresas a investigación por viable y 2,70 créditos por búsqueda.'+(x?' Se usan los mismos en '+x+'.':'')],
-  ['m','<b>Avisos nuevos:</b> en producción el motor deja 0,84 por búsqueda (7 al 11-dic, EE. UU. y España juntos), pero marca como patrocinados casi dos de cada tres avisos de la página. En la prueba del 22-dic, solo el 18% eran anuncios; el 71% eran avisos orgánicos. Sin ese descarte, la tasa sube a 1,70.'],
+function indSrc(hc){const D=c=>c==='us'?2:3,sel=c=>PESOS.pos.filter(p=>p[D(c)]&&S.sel[c][p[0]]),kn=c=>sel(c).filter(p=>p[D(c)][5]==='c').length,vm=c=>PESOS.pos.filter(p=>p[D(c)]&&p[D(c)][6]==='m').length;
+  return [...(hc?[['m','<b>Promedios:</b> 1,70 avisos nuevos por búsqueda, 45,2% viables y 0,50 empresas a investigación por viable, los generales de Indeed en EE. UU. y España: los países de contratación no tienen pesos por posición.']]:
+   [['m',`<b>Por posición:</b> avisos nuevos y viables al mes de cada posición con las ubicaciones base (50 estados una vez por semana y 20 ciudades cada día hábil), del puntaje de volumen del ${fch(PESOS.fecha)}; con menos ubicaciones, en proporción. De las prendidas, ${kn('us')} de ${sel('us').length} en EE. UU. y ${kn('es')} de ${sel('es').length} en España salen de avisos que trajo el motor; las demás se estiman con regla de tres sobre la búsqueda de Indeed (desvío típico de 1,4 veces en EE. UU. y 1,3 en España).`],
+    ['m',`<b>Viables:</b> el porcentaje de cada posición, medido en el motor en ${vm('us')} posiciones de EE. UU. y ${vm('es')} de España; las demás usan el del rol o el promedio del país.`],
+    ['s','<b>Sin descontar repetidos:</b> un aviso que traen dos posiciones se cuenta en las dos; no está medido cuántos son.'],
+    ['c','<b>Empresas:</b> 0,50 a investigación por viable, el promedio general, igual en todas las posiciones.']]),
+  ['m','<b>Avisos nuevos:</b> en producción el motor deja 0,84 por búsqueda (7 al 11-dic, EE. UU. y España juntos), pero marca como patrocinados casi dos de cada tres avisos de la página. En la prueba del 22-dic, solo el 18% eran anuncios; el 71% eran avisos orgánicos. Sin ese descarte, la tasa sube a 1,70'+(hc?'.':'; lo de cada posición ya la incluye.')],
   ['s','<b>Por confirmar con el equipo:</b> la regla con que el motor marca un aviso como patrocinado.'],
   ['c','<b>Créditos:</b> 1 por el listado de cada búsqueda y 1 por el detalle de cada aviso nuevo; lo que falla no se cobra (estadísticas de Oxylabs, 21-nov al 21-dic).'],
-  ['m','<b>Precio:</b> USD 1,30 por 1.000 créditos, la tarifa de Indeed con render en el plan Starter de USD 99 (consola de Oxylabs, 21-dic). Sin render sería USD 1,10; lo decide el equipo de desarrollo.'],
-  ...(S.motor==='mod'?[['s','<b>Modular:</b> buscar cada día todos los estados multiplica las búsquedas de EE. UU. por 5 con los mismos promedios. Es un techo: buscar cada día el mismo estado repite avisos.']]:[])]}
+  ['m','<b>Precio:</b> USD 1,30 por 1.000 créditos, la tarifa de Indeed con render en el plan Starter de USD 99 (consola de Oxylabs, 21-dic). Sin render sería USD 1,10; lo decide el equipo de desarrollo.'],...modSrc()]}
+const fch=s=>{const [,m,d]=s.split('-');return `${+d}-${['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'][m-1]}`};
+const fx=v=>String(v).replace('.',',');
+function modSrc(){return S.motor==='mod'?[['s',`<b>Modular, de lunes a sábado:</b> la búsqueda corre a medianoche sobre las últimas 24 horas, así que seis ejecuciones recogen lo publicado de domingo a viernes: el lunes trae lo del domingo y el sábado, lo del viernes; lo publicado el sábado no se recoge. Con 6 veces las búsquedas, EE. UU. trae ${fx(S.mx)} veces los avisos de la semana actual (de 5,2 a 5,95; se elige en la página de posiciones); España y los países de contratación, 1,23 veces con 1,2 veces las búsquedas (registros del 11 al 18-nov y exports hasta el 11-dic). Los demás portales usan los mismos factores. Las empresas siguen en 0,50 por viable, aunque la misma empresa se repite entre días: en una semana crecen 0,89 veces lo que crecen los avisos; a un mes no está medido.`]]:[]}
+const sRows=c=>{const m=S.motor==='mod';return [[`EE. UU.: ${g(R.cat.us)} términos de ${R.cat.n.us} posiciones × ${S.loc.us} estados ${m?'cada día, de lunes a sábado':'una vez por semana'}`,vol(c.sUs*F)+' búsquedas'],[`España: ${g(R.cat.es)} términos de ${R.cat.n.es} posiciones × ${S.loc.es} ciudades ${m?'de lunes a sábado':'cada día hábil'}`,vol(c.sEs*F)+' búsquedas']]};
+const pRows=(c,r)=>{const m=S.motor==='mod',k=r<1?` × ${d2(r)}`:'';return [[`Avisos nuevos de EE. UU.: lo que trae cada posición${k}${m?`, × ${fx(S.mx)} en el Modular`:''}`,vol(c.avUs*F)],[`Avisos nuevos de España${k}${m?', × 1,23 en el Modular':''}`,vol(c.avEs*F)],[`=Avisos nuevos: ${d2(c.srch>0?c.av/c.srch:0)} por búsqueda`,vol(c.av*F)],[`Viables: ${pc(c.avUs>0?c.viaUs/c.avUs:0)} en EE. UU. y ${pc(c.avEs>0?c.viaEs/c.avEs:0)} en España, según cada posición`,vol(c.via*F)]]};
 function empCalc(c,k){const E=R.stages.emp,cap=S.motor==='act'&&E.wkend>0,rows=[['Empresas nuevas que llegan',vol(E.inc*F)],...(cap?[['Investigadas el mismo día: hasta 288 por día hábil',vol(E.same*F)],['Investigadas el fin de semana, con atraso',vol(E.wkend*F)],...(E.queue>0?[['Quedan en una cola que crece',vol(E.queue*F)]]:[])]:[])];
   if(k==='emp_ap')rows.push(['Empresas investigadas por Apollo',vol(c.v*F)],['× 40% con datos',vol(c.found*F)],['Créditos de Apollo: 0,46 por búsqueda + 0,97 por enriquecimiento',vol(c.apollo*F)]);
-  else rows.push([c.casc?'Investigadas por Bright Data: el 60% que Apollo no encuentra':'Investigadas por Bright Data: todas',vol(c.v*F)],['× 4,06 peticiones a Bright Data',vol(c.bd*F)],['× 93% con datos',vol(c.found*F)]);
+  else if(k==='emp_clay')rows.push(['Empresas investigadas por Clay',vol(c.v*F)],['× 40% con datos (supuesto: la cobertura de Apollo)',vol(c.found*F)],['Actions de Clay: 1 por empresa encontrada',vol(c.act*F)]);
+  else if(c.casc)rows.push([`Investigadas por el agente de Bright Data: el 60% que ${c.first} no encuentra`,vol(c.v*F)],['× 4,06 peticiones a Bright Data',vol(c.bd*F)],['× 93% con datos',vol(c.found*F)]);
+  else rows.push(['Buscadas en el directorio de Bright Data: todas',vol(c.v*F)],['× 66,6% con la empresa correcta y su tamaño',vol(c.bs*EMP.bs*F)],['Sin resultado, al agente de IA: 16%',vol(c.ag*F)],['× 93% con datos',vol(c.ag*EMP.bdOk*F)],['=Empresas con datos',vol(c.found*F)],['Peticiones: 1 por empresa + 4,06 por empresa del agente',vol(c.bd*F)]);
   return tb(rows)}
-function decIn(){const E=R.stages.emp,D=R.stages.dec,C=R.cards;return `Se buscan decisores solo en las empresas que califican por ICP, de EE. UU. y España: ${pc(E.enr>0?E.q/E.enr:0)} de las ${vol(E.enr*F)} con datos (Apollo ${vol(C.emp_ap.found*F)} y Bright Data ${vol(C.emp_bd.found*F)}).${D.queue>0?` Con el tope del actual se buscan ${vol(D.S*F)} de ${vol(D.elig*F)}; el resto queda en cola.`:''}`}
+function decIn(){const E=R.stages.emp,D=R.stages.dec,C=R.cards;return `Se buscan decisores solo en las empresas que califican por ICP, de EE. UU. y España: ${pc(E.enr>0?E.q/E.enr:0)} de las ${vol(E.enr*F)} con datos (${C.emp_clay.found>0?'Clay '+vol(C.emp_clay.found*F):'Apollo '+vol(C.emp_ap.found*F)} y Bright Data ${vol(C.emp_bd.found*F)}).${D.queue>0?` Con el tope del actual se buscan ${vol(D.S*F)} de ${vol(D.elig*F)}; el resto queda en cola.`:''}`}
+function clayPlanSrc(){const p=R.platforms.find(x=>x.k==='clay');return [['m','<b>Planes de Clay</b> (centro de ayuda de Clay, 29-dic): Flex USD 50 al mes con 3.000 Actions, 500 créditos y 50.000 resultados de búsqueda cada 30 días; Launch desde USD 185 con 15.000 Actions y 2.500 créditos; Growth desde USD 495 con 40.000 Actions y 6.000 créditos. La API está desde Flex. Las Actions no se compran sueltas: si no alcanzan, se sube de plan. Los créditos se recargan con 30% de recargo, hasta 4 veces los del mes (10 en Flex).'],['s','<b>Precio por crédito:</b> Clay no lo publica; se usa el de Growth, USD 0,048 (290 de sus 495 por 6.000 créditos), con sus tramos de créditos del 22-dic.'],['c',`<b>Plan:</b> ${p?p.plan:'sin volumen.'} Una sola cuenta para todas las tarjetas de Clay; se elige el plan más barato que cubre sus Actions.`]]}
 function aiSrc(){return [['s','<b>Tokens por unidad:</b> en el motor actual, logs de producción del 4 al 18-nov, que el flujo estima con caracteres ÷ 4, sin el razonamiento. En el Modular, avisos y decisores salen de la prueba del 23-dic con sus prompts y gpt-6-luna, razonamiento incluido: 1.750 por aviso y 1.560 por empresa buscada; empresas usa los logs.'],['m','<b>Precio:</b> gpt-6-luna USD 0,10 y 0,50 por millón (entrada y salida), el modelo de todos los análisis, en el motor actual y en el Modular. Se supone 85% entrada y 15% salida, lo que la prueba confirma para un aviso del motor actual (16% de salida con unos 230 tokens de razonamiento por llamada). En el Modular, avisos y decisores usan la mezcla medida: 23% y 42% de salida. Página de precios de OpenAI, 23-dic.']]}
 // ---------- Render ----------
 function cov(){const o={};for(const k in S.on)o[k]=S.on[k]?S.cov[k]:0;return o}
-const stx=(c=cov())=>({motor:S.motor,pos:S.pos,loc:S.loc,gdp:S.gdp,cli:S.cli,cov:c,contact:S.contact});
+const stx=(c=cov())=>({motor:S.motor,sel:S.sel,mx:S.mx,loc:S.loc,cli:S.cli,cov:c,contact:S.contact});
 function card(k){const m=CARDS[k],c=R.cards[k];c.id=k;const on=m.ai||S.on[k],[mv,mu,mt]=m.main(c);
   const ctl=m.ai?'':`<input type="checkbox" class="sw" role="switch" data-on="${k}" ${on?'checked':''} aria-label="${on?'Apagar':'Prender'} ${m.n}">`;
   const head=`<div class="ct"><h3><small>${m.p}</small>${m.n}</h3>${ctl}</div>
-   ${hasCov(m)?`<div class="cov"><label for="cv-${k}">Cobertura</label><select id="cv-${k}" data-cov="${k}">${[...Array(11)].map((_,i)=>`<option value="${i/10}" ${Math.round(S.cov[k]*10)===i?'selected':''}>${i*10}%</option>`).join('')}</select></div>`:''}${k==='emp_bd'?`<div class="cov"><label for="bdm">Uso</label><select id="bdm" data-bdm="1"><option value="casc" ${S.bdm==='casc'?'selected':''}>Cascada de Apollo</option><option value="full" ${S.bdm==='full'?'selected':''}>En lugar de Apollo</option></select></div>`:''}${k==='gd'?`<div class="cov"><label for="gp">Proveedor</label><select id="gp" data-gdp="1">${Object.entries(GDP).map(([v,o])=>`<option value="${v}" ${S.gdp===v?'selected':''}>${o.n}</option>`).join('')}</select></div>`:''}`;
-  if(!on){const A=compute(stx({...cov(),[k]:S.cov[k]})),ac=A.cards[k];ac.id=k;const [av,au]=m.main(ac),dt=A.total-R.total;
-    return `<article class="card off" data-k="${k}">${head}<div class="prev"><span>Apagada. Prendida${hasCov(m)?` al ${pc(S.cov[k])}`:''} sumaría</span><span><b>${vol(av*F)}</b> ${au} y <b>${dt>=0?'+'+usd(dt*F):'−'+usd(-dt*F)}</b> ${per()}</span>${dt<-.5?'<span class="dash">El costo baja: con el tope, desplaza empresas que seguirían a decisores.</span>':''}</div>${m.note?`<p class="dash">${m.note}</p>`:''}<button type="button" class="more" data-open="${k}">Ver cálculo</button></article>`}
+   ${hasCov(m)?`<div class="cov"><label for="cv-${k}">Cobertura</label><select id="cv-${k}" data-cov="${k}">${[...Array(11)].map((_,i)=>`<option value="${i/10}" ${Math.round(S.cov[k]*10)===i?'selected':''}>${i*10}%</option>`).join('')}</select></div>`:''}${k==='emp_bd'?`<div class="cov"><label for="bdm">Uso</label><select id="bdm" data-bdm="1"><option value="casc" ${S.bdm==='casc'?'selected':''}>Cascada de ${S.on.emp_clay?'Clay':'Apollo'}</option><option value="full" ${S.bdm==='full'?'selected':''}>En lugar de Apollo</option></select></div>`:''}`;
+  if(!on){const alt=altLbl(k),A=prevR(k),ac=A.cards[k];ac.id=k;const [av,au]=m.main(ac),dt=A.total-R.total;
+    return `<article class="card off" data-k="${k}">${head}<div class="prev"><span>Apagada. ${alt?`En lugar de ${alt}`:`Prendida${hasCov(m)?` al ${pc(S.cov[k])}`:''}`} sumaría</span><span><b>${vol(av*F)}</b> ${au} y <b>${dt>=0?'+'+usd(dt*F):'−'+usd(-dt*F)}</b> ${per()}</span>${dt<-.5&&!alt?`<span class="dash">${m.drop||'El costo baja: con el tope, desplaza empresas que seguirían a decisores.'}</span>`:''}</div>${m.note?`<p class="dash">${m.note}</p>`:''}<button type="button" class="more" data-open="${k}">Ver cálculo</button></article>`}
   const fv=(v,u)=>u==='M'?d2(v*F,1)+' M':u==='USD'?usd(v*F):vol(v*F);
   return `<article class="card" data-k="${k}">${head}
    <div class="big"><div><span class="num" data-tip="${mt}" tabindex="0">${vol(mv*F)}</span><small>${mu} ${per()}</small></div><div class="cost"><span class="num" data-tip="${m.ai?'Tokens de OpenAI, pago por uso.':'Su parte del plan de cada plataforma.'}" tabindex="0">${usd(c.cost*F)}</span><small>${per()}</small></div></div>
@@ -430,6 +602,9 @@ function render(){F=PERIOD[S.per];R=compute(stx());
    [['Avisos nuevos',V.av,'Fuentes de vacantes prendidas, sin las vacantes de clientes.'],['Vacantes viables',V.via,'Avisos nuevos que la IA marca como viables en remoto.'],['Empresas investigadas',E.inv,'Las que pasan por Empresas, con el tope del actual.'],['Califican por ICP',E.q,'Empresas con puntaje de ICP de 50 o más.'],['Decisores con número',D.ph,'Decisores de nivel 1 con móvil o directo.'],
     ['Reuniones','meet','30–40% de los contactados (tasa del equipo de Lead Generation). Teórica.',1],['Primeros Contratos','won','1 de cada 10 reuniones (meta por SDR). Teórico.',1],['Costo por reunión','cpm','Costo total ÷ reuniones (punto medio).']].map(([l,v,t,q])=>
     `<div class="kp"><span class="kpl"><span data-tip="${t}" tabindex="0">${l}</span>${q?`<button type="button" class="q" data-open="res" aria-label="De dónde salen: ${l.toLowerCase()}">?</button>`:''}</span><span class="num">${v==='meet'?`${vol(Rs.meet[0]*F)}–${vol(Rs.meet[1]*F)}`:v==='won'?`${d2(Rs.won[0]*F,1)}–${d2(Rs.won[1]*F,1)}`:v==='cpm'?(meet>0?usd(R.total/meet):'—'):vol(v*F)}</span><small>${v==='cpm'?'con '+pc(S.contact)+' de contactabilidad':per()}</small></div>`).join('');
+  const n=R.cat.n,pb=$('pos');pb.innerHTML=`<b>${n.us}</b> EE. UU. · <b>${n.es}</b> España${S.on.hc?` · <b>${n.hc}</b> contratación`:''}`;pb.setAttribute('aria-pressed',S.view==='cfg');
+  pb.setAttribute('aria-label',`Posiciones: ${n.us} en EE. UU. y ${n.es} en España. ${S.view==='cfg'?'Volver al tablero':'Elegir posiciones por país'}`);
+  $('stages').hidden=S.view==='cfg';$('cfg').hidden=S.view!=='cfg';if(S.view==='cfg'){$('cfg').innerHTML=cfgHtml();if(drKey)drFill(drKey);return}
   const chip=(t)=>`<span class="chip">${t}</span>`,ew=[],dw=[];
   if(E.wkend>0)ew.push(chip(`Tope: ${vol(E.wkend*F)} pasan al fin de semana`));if(E.queue>0)ew.push(chip(`${vol(E.queue*F)} en una cola que crece`));if(E.inv>0&&E.sin/E.inv>.1)ew.push(chip(`${vol(E.sin*F)} quedan sin datos`));if(E.miss>0&&E.inc>0)ew.push(chip(`${vol(E.miss*F)} sin investigar`));
   if(D.queue>0)dw.push(chip(`Tope: ${vol(D.queue*F)} en cola`));if(D.miss>0&&D.elig>0)dw.push(chip(`${vol(D.miss*F)} sin buscar`));
@@ -440,7 +615,7 @@ function render(){F=PERIOD[S.per];R=compute(stx());
   const C=R.cards,VK=['indeed','ind_ap','gd','li_new'],vu=sum(VK.map(k=>C[k].viaUs)),ve=sum(VK.map(k=>C[k].viaEs));
   const vs=`<article class="card sum" data-k="vac_sum"><div class="ct"><h3><small>Lo que deja la etapa</small>Vacantes viables</h3></div>
     <div class="big"><div><span class="num" data-tip="Avisos nuevos que la IA marca como viables en remoto." tabindex="0">${vol(V.via*F)}</span><small>viables ${per()}</small></div><div class="cost"><span class="num">${V.av>0?pc(V.via/V.av):'—'}</span><small>de los avisos</small></div></div>
-    <ul class="ms"><li><span data-tip="45,2% de los avisos nuevos; 34% en LinkedIn." tabindex="0">EE. UU.</span><b>${vol(vu*F)}</b></li><li><span data-tip="45,2% de los avisos nuevos; 34% en LinkedIn." tabindex="0">España</span><b>${vol(ve*F)}</b></li><li><span data-tip="45,2% de los avisos nuevos, como EE. UU. y España." tabindex="0">Países de contratación</span><b>${vol(C.hc.via*F)}</b></li></ul>
+    <ul class="ms"><li><span data-tip="Según cada posición activa en Indeed; 45,2% en Glassdoor y 34% en LinkedIn." tabindex="0">EE. UU.</span><b>${vol(vu*F)}</b></li><li><span data-tip="Según cada posición activa en Indeed; 45,2% en Glassdoor y 34% en LinkedIn." tabindex="0">España</span><b>${vol(ve*F)}</b></li><li><span data-tip="45,2% de los avisos nuevos, el promedio general de Indeed." tabindex="0">Países de contratación</span><b>${vol(C.hc.via*F)}</b></li></ul>
     <p class="dash">Empresas nuevas que pasan a investigación: ${vol(E.inc*F)}</p></article>`;
   const cs=`<article class="card sum" data-k="cli_sum"><div class="ct"><h3><small>Lo que deja la etapa</small>Avisos de clientes</h3></div>
     <div class="cov"><label for="ncli">Clientes</label><input type="number" id="ncli" data-cli="1" min="0" step="1" inputmode="numeric" value="${S.cli}"></div>
@@ -451,7 +626,7 @@ function render(){F=PERIOD[S.per];R=compute(stx());
   const qo=E.q_o,es=`<article class="card sum" data-k="emp_sum"><div class="ct"><h3><small>Lo que deja la etapa</small>Empresas que califican</h3></div>
     <div class="big"><div><span class="num" data-tip="Puntaje de ICP de 50 o más." tabindex="0">${vol(E.q*F)}</span><small>califican ${per()}</small></div><div class="cost"><span class="num">${E.enr>0?pc(E.q/E.enr):'—'}</span><small>de las que tienen datos</small></div></div>
     <ul class="ms"><li><span data-tip="35% de las empresas con datos (4-nov al 1-dic)." tabindex="0">EE. UU.</span><b>${vol(qo.us*F)}</b></li><li><span data-tip="35% de las empresas con datos (4-nov al 1-dic)." tabindex="0">España</span><b>${vol(qo.es*F)}</b></li><li><span data-tip="23,5%, sin medir. No pasan a decisores." tabindex="0">Países de contratación</span><b>${vol(qo.hc*F)}</b></li></ul>
-    ${S.motor==='act'?`<p class="dash">Entran ${vol(E.dIn)} por día hábil, de un tope de 288${E.posFill>0?`. El tope se llena con ${Math.floor(E.posFill+1e-9)} posiciones`:''}.</p>${bar(E.dIn,CAPD)}`:`<p class="dash">Modular: sin tope de investigación. Entran ${vol(E.dIn)} por día hábil.</p>`}</article>`;
+    ${S.motor==='act'?`<p class="dash">Entran ${vol(E.dIn)} por día hábil, de un tope de 288${E.dIn>CAPD?`: ${d2(E.dIn/CAPD,1)} veces el tope`:''}.</p>${bar(E.dIn,CAPD)}`:`<p class="dash">Modular: sin tope de investigación. Entran ${vol(E.dIn)} por día de búsqueda, de lunes a sábado.</p>`}</article>`;
   const ds=`<article class="card sum" data-k="dec_sum"><div class="ct"><h3><small>Lo que deja la etapa</small>Decisores elegidos</h3></div>
     <div class="big"><div><span class="num" data-tip="Personas que la IA elige para pedir su correo." tabindex="0">${vol(D.pick*F)}</span><small>elegidos ${per()}</small></div><div class="cost"><span class="num">${D.S>0?d2(D.pick/D.S,2):'—'}</span><small>por empresa buscada</small></div></div>
     <ul class="ms"><li><span data-tip="Empresas que califican, con el tope del actual." tabindex="0">Empresas buscadas</span><b>${vol(D.S*F)}</b></li><li><span data-tip="Hasta 2 de nivel 1 por empresa." tabindex="0">Elegidos para teléfono</span><b>${vol(R.cards.ia_dec.ph*F)}</b></li></ul>
@@ -461,19 +636,20 @@ function render(){F=PERIOD[S.per];R=compute(stx());
     <ul class="ms"><li><span data-tip="81% de las empresas buscadas termina con decisores." tabindex="0">Empresas con decisores</span><b>${vol(D.D*F)}</b></li><li><span data-tip="Válido o catch-all: 99% de los decisores con correo." tabindex="0">Correo verificado</span><b>${vol(D.mail*F)}</b></li></ul></article>`;
   const psum=`<article class="card sum" data-k="ph_sum"><div class="ct"><h3><small>Lo que deja la etapa</small>Decisores con número</h3></div>
     <div class="big"><div><span class="num" data-tip="Decisores de nivel 1 con móvil o directo." tabindex="0">${vol(D.ph*F)}</span><small>con número ${per()}</small></div><div class="cost"><span class="num">${D.ph>0?usd(R.total/D.ph):'—'}</span><small>costo total por número</small></div></div>
-    <ul class="ms"><li><span data-tip="Móviles guardados de Apollo." tabindex="0">De Apollo</span><b>${vol(D.phAp*F)}</b></li><li><span data-tip="Números que suma la cascada prendida." tabindex="0">De la cascada</span><b>${D.phAdd>0?vol(D.phAdd*F):'—'}</b></li></ul></article>`;
+    <ul class="ms"><li><span data-tip="Móviles guardados de Apollo." tabindex="0">De Apollo</span><b>${vol(D.phAp*F)}</b></li><li><span data-tip="Números que suma la cascada prendida." tabindex="0">${R.cards.ph_clay.solo?'De Clay':'De la cascada'}</span><b>${D.phAdd>0?vol(D.phAdd*F):'—'}</b></li></ul></article>`;
   $('stages').innerHTML=
    sec(1,'Vacantes',`<b>${vol(V.av*F)}</b> avisos nuevos · <b>${vol(V.via*F)}</b> viables`,[],['indeed','ind_ap','gd','li_new','hc','ia_vac'],vs)+
-   sec(2,'Empresas',`entran <b>${vol(E.inc*F)}</b> → investigadas <b>${vol(E.inv*F)}</b> → con datos <b>${vol(E.enr*F)}</b> → califican <b>${vol(E.q*F)}</b>`,ew,['emp_ap','emp_bd','ia_emp'],es)+
-   sec(3,'Decisores',`califican por ICP <b>${vol(D.elig*F)}</b>${D.queue>0?` → buscadas <b>${vol(D.S*F)}</b>`:''} → personas <b>${vol(D.ppl*F)}</b> → elegidos <b>${vol(D.pick*F)}</b>`,dw,['dec_ap','ia_dec'],ds)+
-   sec(4,'Correo',`pedidos <b>${vol(D.pick*F)}</b> → encontrados <b>${vol(D.found*F)}</b> → decisores con correo <b>${vol(D.dm*F)}</b>`,[],['mail_ap','mail_hun'],msum)+
+   sec(2,'Empresas',`entran <b>${vol(E.inc*F)}</b> → investigadas <b>${vol(E.inv*F)}</b> → con datos <b>${vol(E.enr*F)}</b> → califican <b>${vol(E.q*F)}</b>`,ew,['emp_ap','emp_clay','emp_bd','ia_emp'],es)+
+   sec(3,'Decisores',`califican por ICP <b>${vol(D.elig*F)}</b>${D.queue>0?` → buscadas <b>${vol(D.S*F)}</b>`:''} → personas <b>${vol(D.ppl*F)}</b> → elegidos <b>${vol(D.pick*F)}</b>`,dw,['dec_ap','dec_clay','ia_dec'],ds)+
+   sec(4,'Correo',`pedidos <b>${vol(D.pick*F)}</b> → encontrados <b>${vol(D.found*F)}</b> → decisores con correo <b>${vol(D.dm*F)}</b>`,[],['mail_ap','mail_clay','mail_hun'],msum)+
    sec(5,'Teléfono',`pedidos <b>${vol(D.phReq*F)}</b> → entregados <b>${vol(D.del*F)}</b> → con número <b>${vol(D.ph*F)}</b>`,[],['ph_ap','ph_casc','ph_clay'],psum)+
    sec(6,'Resultados',`con ${pc(S.contact)} de contactabilidad`,[],[],rc)+
    sec(0,'Clientes actuales',`<b>${vol(V.avLi*F)}</b> avisos de clientes · no entran al embudo`,[],['li','cci','ia_cli'],cs);
   if(drKey)drFill(drKey)}
 // ---------- Panel ----------
 function drFill(k){const P=R.stages,c=R.cards[k];let t,sub,h;
-  if(CARDS[k]){const m=CARDS[k];c.id=k;t=m.n;sub=`${m.p} · ${MOT[S.motor]}${m.ai||S.on[k]?(hasCov(m)?` · cobertura ${pc(S.cov[k])}`:''):' · apagada'}`;h=`<p class="qe">${m.qe}</p><h3>Cálculo ${per()}</h3>`+m.calc(c)+byPl(k)+(m.mu?m.mu(c):'')+sp(m.src(c))}
+  if(CARDS[k]){const m=CARDS[k],on=m.ai||S.on[k],alt=on?null:altLbl(k),R0=R;if(!on)R=prevR(k);   // apagada: el panel muestra el cálculo como si se prendiera
+    try{const c=R.cards[k];c.id=k;t=m.n;sub=`${m.p} · ${MOT[S.motor]}${on?(hasCov(m)?` · cobertura ${pc(S.cov[k])}`:''):` · apagada; así quedaría ${alt?`en lugar de ${alt}`:`prendida${hasCov(m)?` al ${pc(S.cov[k])}`:''}`}`}`;h=`<p class="qe">${m.qe}</p><h3>Cálculo ${per()}</h3>`+m.calc(c)+byPl(k)+(m.mu?m.mu(c):'')+sp(m.src(c))}finally{R=R0}}
   else if(k==='res'){const D=P.dec,Rs=P.res;t='Resultados y proceso de ventas';sub=`${MOT[S.motor]} · ${pc(S.contact)} de contactabilidad`;
     h=`<p class="qe">De los decisores con número a los Primeros Contratos. Desde la conexión, las tasas son teóricas: las de las listas de Lead Generation y la meta de los SDR, hasta que el reporte traiga conversiones del motor.</p><h3>Cálculo ${per()}</h3>`+tb([['Decisores con número',vol(D.ph*F)],[`× ${pc(S.contact)} contactabilidad`,vol(Rs.cont*F)],['× 30–40% reuniones',`${vol(Rs.meet[0]*F)}–${vol(Rs.meet[1]*F)}`],['× 10% Primeros Contratos',`${d2(Rs.won[0]*F,1)}–${d2(Rs.won[1]*F,1)}`],['=Costo por reunión',(Rs.meet[0]+Rs.meet[1])>0?usd(R.total*2/(Rs.meet[0]+Rs.meet[1])):'—']])+
     `<h3>Proceso de ventas</h3><ol class="pv">
@@ -490,6 +666,34 @@ function drFill(k){const P=R.stages,c=R.cards[k];let t,sub,h;
   $('dr-t').innerHTML=`${t}<small>${sub}</small>`;$('dr-b').innerHTML=h}
 function drOpen(k,btn){drKey=k;drLast=btn||null;drFill(k);$('dr').hidden=false;$('dr-bg').hidden=false;$('dr-x').focus()}
 function drClose(){drKey=null;$('dr').hidden=true;$('dr-bg').hidden=true;if(drLast&&document.body.contains(drLast))drLast.focus()}
+// ---------- Página de posiciones ----------
+const CN={us:'EE. UU.',es:'España',hc:'Países de contratación'},VF={m:'medida en el motor',r:'la del rol, ajustada',p:'el promedio del país',x:'mezcla de títulos'};
+const esc=t=>String(t).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+function cfgHtml(){const L=S.loc,m=S.motor==='mod',E=R.stages.emp,n=R.cat.n,C=R.cards,D=c=>c==='us'?2:3;
+  const k={us:(m?S.mx:1)*L.us/50,es:(m?MOD.avEs:1)*L.es/20},ks={us:L.us/5*DH*(m?MOD.sUs:1),es:L.es*DH*(m?MOD.sEs:1)},T={us:{t:0,s:0,av:0,via:0},es:{t:0,s:0,av:0,via:0}};
+  for(const p of PESOS.pos)for(const c of ['us','es']){const d=p[D(c)];if(d&&S.sel[c][p[0]]){const o=T[c];o.t+=d[0];o.s+=d[0]*ks[c];o.av+=d[1]*k[c];o.via+=d[1]*d[4]/100*k[c]}}
+  const tot=c=>PESOS.pos.filter(p=>c==='hc'?p[4]:p[D(c)]).length,hS=n.hc*L.hc*DH*(m?MOD.sEs:1),hAv=hS*IND.av*(m?MOD.avEs/MOD.sEs:1);
+  const btns=c=>`<div class="acts"><button type="button" class="bt" data-act="all" data-c="${c}">Prender todas</button><button type="button" class="bt" data-act="none" data-c="${c}">Apagar todas</button></div>`;
+  const box=c=>{const o=T[c];return `<div class="cb"><h3><small>${n[c]} de ${tot(c)} posiciones</small>${CN[c]}</h3><ul class="ms"><li><span>Términos</span><b>${g(o.t)}</b></li><li><span>Búsquedas</span><b>${vol(o.s*F)}</b></li><li><span>Avisos nuevos</span><b>${vol(o.av*F)}</b></li><li><span>Viables</span><b>${vol(o.via*F)}</b></li></ul>${btns(c)}</div>`};
+  const hbox=`<div class="cb"><h3><small>${n.hc} de ${tot('hc')} posiciones</small>${CN.hc}</h3><ul class="ms"><li><span>Búsquedas</span><b>${vol(hS*F)}</b></li><li><span>Avisos nuevos</span><b>${vol(hAv*F)}</b></li></ul><p class="dash">Un término por posición en cada país, con los promedios generales de Indeed: no hay pesos por posición.${S.on.hc?'':' Se suman al tablero con la tarjeta de países de contratación prendida.'}</p>${btns('hc')}</div>`;
+  const sw=(c,nm)=>`<input type="checkbox" class="sw" role="switch" data-sel="${c}|${esc(nm)}" ${S.sel[c][nm]?'checked':''} aria-label="${esc(nm)} en ${CN[c]}">`;
+  const cell=(c,p)=>{const d=p[D(c)];if(!d)return `<td class="k">—</td><td class="na" colspan="3">Sin términos</td>`;const on=S.sel[c][p[0]],x=on?'':' class="x"',av=d[1]*k[c],e=d[5]==='e';
+    return `<td class="k">${sw(c,p[0])}</td><td${x}>${d[0]}</td><td${x}><span${e?` data-tip="Estimado con regla de tres: de ${vol(d[2]*k[c]*F)} a ${vol(d[3]*k[c]*F)}."`:''}>${e?'≈ ':''}${vol(av*F)}</span>${e?`<span class="sr">, estimado de ${vol(d[2]*k[c]*F)} a ${vol(d[3]*k[c]*F)}</span>`:''}</td><td${x}><span data-tip="${d2(d[4],0)}% viable: ${VF[d[6]]}.">${vol(av*d[4]/100*F)}</span></td>`};
+  const row=p=>{const any=S.sel.us[p[0]]||S.sel.es[p[0]]||S.sel.hc[p[0]];return `<tr${any?'':' class="off"'}><th scope="row">${esc(p[0])}</th>${cell('us',p)}${cell('es',p)}<td class="k">${p[4]?sw('hc',p[0]):'—'}</td></tr>`};
+  const grp=(t,l)=>`<tr class="g"><th colspan="10" scope="colgroup">${t} · ${l.length}</th></tr>`+l.map(row).join('');
+  const pa=PESOS.pos.filter(p=>p[1]),ina=PESOS.pos.filter(p=>!p[1]);
+  return `<section class="stage" aria-labelledby="cfg-h"><div class="sh"><h2 id="cfg-h" tabindex="-1">Posiciones por país</h2><span class="flow">Prende o apaga cada posición en EE. UU., España y los países de contratación; el tablero se recalcula con lo que trae cada una.</span></div>
+   <div class="acts"><button type="button" class="bt" data-act="reset">Volver al catálogo</button><button type="button" class="bt pri" data-act="view">Volver al tablero</button></div></section>
+   <div class="csum">${box('us')}${box('es')}${hbox}</div>
+   ${S.motor==='act'?`<p class="dash">Con las fuentes prendidas entran ${vol(E.dIn)} empresas por día hábil a investigación, de un tope de 288${E.dIn>CAPD?`: ${d2(E.dIn/CAPD,1)} veces el tope`:''}.</p>${`<div class="meter" role="img" aria-label="${pc(Math.min(1,E.dIn/CAPD))} del tope"><i style="width:${Math.min(100,E.dIn/CAPD*100)}%"></i></div>`}`:`<p class="dash">Modular: sin tope de investigación. Con las fuentes prendidas entran ${vol(E.dIn)} empresas por día de búsqueda.</p>`}
+   <div class="cmx"><label for="mx">Modular · avisos de EE. UU. frente a la semana actual</label><select id="mx" data-mx="1">${MOD.avUs.map(v=>`<option value="${v}" ${v===S.mx?'selected':''}>× ${fx(v)}${v===5.2?' (mínimo)':v===5.6?' (central)':v===5.95?' (máximo)':''}</option>`).join('')}</select>
+    <p class="dash">Seis ejecuciones a medianoche, de lunes a sábado, recogen lo publicado de domingo a viernes: el lunes trae lo del domingo y el sábado, lo del viernes. Con 6 veces las búsquedas, EE. UU. trae de 5,2 a 5,95 veces los avisos de hoy; España y los países de contratación, 1,23 veces con 1,2 veces las búsquedas. Solo cambia el Motor Modular.</p></div>
+   <div class="tw"><table class="pt"><caption class="sr">Posiciones por país: activa, términos, avisos nuevos y viables ${per()}</caption><thead><tr><th scope="col">Posición</th><th scope="col" class="k">EE. UU.</th><th scope="col">Términos</th><th scope="col">Avisos</th><th scope="col">Viables</th><th scope="col" class="k">España</th><th scope="col">Términos</th><th scope="col">Avisos</th><th scope="col">Viables</th><th scope="col" class="k">Contratación</th></tr></thead>
+    <tbody>${grp('Activas en el catálogo',pa)}${grp('Inactivas en el catálogo',ina)}</tbody></table></div>
+   <p class="dash">Avisos nuevos y viables de Indeed por Oxylabs ${per()} con las ubicaciones de arriba${m?', en el Motor Modular':''}. Con ≈, estimado con regla de tres sobre la búsqueda de Indeed (el rango aparece al pasar el cursor); sin marca, sale de los avisos que trajo el motor. Puntaje de volumen por posición del ${fch(PESOS.fecha)}; un aviso que traen dos posiciones puede contarse en las dos.</p>`}
+function act(a,c){if(a==='view'){S.view=S.view==='cfg'?'tab':'cfg';render();scrollTo({top:0});(S.view==='cfg'?$('cfg-h'):$('pos')).focus();return}
+  if(a==='reset'){S.sel=SEL0();S.mx=MOD.avUs[0]}else{S.sel[c]={};if(a==='all')for(const p of PESOS.pos)if(c==='hc'?p[4]:p[c==='us'?2:3])S.sel[c][p[0]]=1}
+  render();const f=document.querySelector(`[data-act="${a}"]${c?`[data-c="${c}"]`:''}`);if(f)f.focus()}
 // ---------- Controles ----------
 const segs=(id,opts,key)=>{$(id).innerHTML=Object.entries(opts).map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${S[key]===v}">${Array.isArray(l)?l[0]:l}</button>`).join('');
   $(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;S[key]=b.dataset.v;[...$(id).children].forEach(x=>x.setAttribute('aria-pressed',x===b));render()}};
@@ -497,11 +701,14 @@ segs('per',PER,'per');segs('mot',{act:'Actual',mod:'Modular'},'motor');
 $('mot').addEventListener('click',()=>{const m=S.motor==='mod';S.on.mail_hun=!m;S.on.ph_casc=m;if(m)S.on.ph_clay=false;render()});   // el Modular: decisores, correo y teléfono con Apollo y su cascada, sin Hunter
 $('con').innerHTML=[...Array(10)].map((_,i)=>`<option value="${(i+1)/100}" ${i===3?'selected':''}>${i+1}%${i===3?' (medida)':i===9?' (meta)':''}</option>`).join('');
 $('con').onchange=e=>{S.contact=+e.target.value;render()};
-function setLoc(t){const k=t.dataset.loc,v=Math.round(+t.value),cur=k==='pos'?S.pos:S.loc[k];if(t.value===''||!(v>=0))return;const w=Math.min(v,+t.max);if(w===cur)return;if(k==='pos')S.pos=w;else S.loc[k]=w;render()}   // posiciones y ubicaciones: recalcula al escribir
+function setLoc(t){const k=t.dataset.loc,v=Math.round(+t.value),cur=S.loc[k];if(t.value===''||!(v>=0))return;const w=Math.min(v,+t.max);if(w===cur)return;S.loc[k]=w;render()}   // ubicaciones: recalcula al escribir
 document.addEventListener('input',e=>{if(e.target.dataset&&e.target.dataset.loc)setLoc(e.target)});
-document.addEventListener('change',e=>{const t=e.target;if(t.dataset.gdp){S.gdp=t.value;render()}else if(t.dataset.bdm){S.bdm=t.value;S.on.emp_ap=t.value==='casc';if(t.value==='full')S.on.emp_bd=true;render()}else if(t.dataset.loc){setLoc(t);t.value=t.dataset.loc==='pos'?S.pos:S.loc[t.dataset.loc]}else if(t.dataset.cli){const v=Math.round(+t.value);if(t.value!==''&&v>=0)S.cli=v;render()}else if(t.dataset.on){const k=t.dataset.on;S.on[k]=t.checked;if(k==='emp_ap')S.bdm=t.checked?'casc':'full';if(t.checked&&k==='ph_casc')S.on.ph_clay=false;if(t.checked&&k==='ph_clay')S.on.ph_casc=false;render()}else if(t.dataset.cov){S.cov[t.dataset.cov]=+t.value;render()}});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.sel){const [c,nm]=t.dataset.sel.split('|');if(t.checked)S.sel[c][nm]=1;else delete S.sel[c][nm];render();const f=document.querySelector(`[data-sel="${CSS.escape(t.dataset.sel)}"]`);if(f)f.focus();return}
+  if(t.dataset.mx){S.mx=+t.value;render();$('mx').focus();return}
+  if(t.dataset.bdm){S.bdm=t.value;if(t.value==='full'){S.on.emp_ap=false;S.on.emp_clay=false;S.on.emp_bd=true}else if(!S.on.emp_clay)S.on.emp_ap=true;render()}else if(t.dataset.loc){setLoc(t);t.value=S.loc[t.dataset.loc]}else if(t.dataset.cli){const v=Math.round(+t.value);if(t.value!==''&&v>=0)S.cli=v;render()}else if(t.dataset.on){const k=t.dataset.on;S.on[k]=t.checked;if(t.checked&&ALT[k])S.on[ALT[k][0]]=false;if(k==='emp_ap'||k==='emp_clay')S.bdm=S.on.emp_ap||S.on.emp_clay?'casc':'full';render()}else if(t.dataset.cov){S.cov[t.dataset.cov]=+t.value;render()}});
 document.addEventListener('click',e=>{if(e.target.closest('#dr-x')||e.target.id==='dr-bg')return drClose();
   const o=e.target.closest('[data-open]');if(o)return drOpen(o.dataset.open,o);
+  const a=e.target.closest('[data-act]');if(a)return act(a.dataset.act,a.dataset.c);
   if(e.target.closest('input,select,label,[data-tip]'))return;const c=e.target.closest('.card:not(.sum)');if(c)drOpen(c.dataset.k,c.querySelector('.more'))});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dr').hidden)drClose()});
 const barH=()=>document.documentElement.style.setProperty('--barH',($('top').querySelector('.bar').offsetHeight+16)+'px');addEventListener('resize',barH);
