@@ -315,7 +315,10 @@ const SEL0=()=>{const o={us:{},es:{},hc:{}};for(const p of PESOS.pos)if(p[1]){if
 // Glassdoor por el actor de valig en Apify, mismas búsquedas de Indeed (prueba del 7-dic, 120 búsquedas): resultados cobrados por búsqueda y precio de lista por resultado y por ejecución
 const GD={res:431/120,pr:.00036,st:.0009,rep:76/257,r:266/338,t:(90/266)/(151/338)};   // USD 0,0022 por búsqueda; 76 de 257 avisos (misma empresa y título) también salen en Indeed; 266 avisos contra 338 de Indeed; 34% de títulos acordes contra 45%
 // LinkedIn Clientes nuevos (prueba del 15 y 16-dic, curious_coder): 48,5 resultados por posición y ciudad en un día contra 14,1 de Indeed (prueba del 7-dic); avisos de empresas fuera de la base del motor
-const LI={runs:DH,usd:.28/13,av:66/5},CCI={srch:164/11,det:87/11,lid:71/11,prof:697/2},CLI0=184,CLI=292,  // clientes: muestras de noviembre con 184 clientes en producción, cada uno consultado una vez por semana; se escalan a los clientes del tablero (292 desde el 3-dic)
+// Clientes actuales, por semana con 292 clientes: informe diario de producción, 7 al 16-dic, promedio por día de la semana (cada cliente se consulta una vez por semana)
+// LinkedIn 123,5 avisos a USD 0,001; Indeed 118 búsquedas, 68,5 avisos y 30,5 consultas del ID de LinkedIn; perfiles de portal, 688 los lunes
+// Viables que llegan al vendedor: 265 en 64 correos, del 9-nov al 11-dic (184 clientes cuatro semanas y 292 la última): 0,26 y 0,062 por cliente y por semana
+const LI={runs:DH,usd:.001,av:123.5/5},CCI={srch:118/5,det:68.5/5,lid:30.5/5,prof:688},VCL={via:265/1028,mail:64/1028},CLI0=292,CLI=292,  // clientes: muestras de noviembre con 184 clientes en producción, cada uno consultado una vez por semana; se escalan a los clientes del tablero (292 desde el 3-dic)
       AP_REC=105,AP_OD=.15,AP_ST_MAX=119;
 const CAPD=288,CAP={emp:CAPD*30,dec:100*30};   // el actual investiga hasta 288 empresas por día, también el fin de semana
 const PERIOD={dia:1/30,sem:1/4.33,mes:1,ano:12};
@@ -346,8 +349,8 @@ function compute(st){
            oxy:hS+hAv,tok:hAv*TA};
   const lRuns=LI.runs*cv.li;
   const kc=(st.cli??CLI)/CLI0;                                                          // clientes del tablero ÷ clientes de la muestra
-  cards.li={runs:lRuns,av:lRuns*LI.av*kc,apify:lRuns*LI.usd*kc,tok:lRuns*LI.av*kc*TA};
-  {const k=kc*(cv.cci||0),s=CCI.srch*DH*k,a=CCI.det*DH*k,pr=(CCI.prof*4.33+CCI.lid*DH)*k;cards.cci={srch:s,av:a,prof:pr,oxy:s+a+pr,tok:a*TA}}
+  cards.li={runs:lRuns,av:lRuns*LI.av*kc,apify:lRuns*LI.av*kc*LI.usd,tok:lRuns*LI.av*kc*TA};
+  {const k=kc*(cv.cci||0),s=CCI.srch*DH*k,a=CCI.det*DH*k,pr=(CCI.prof*DH/5+CCI.lid*DH)*k;cards.cci={srch:s,av:a,prof:pr,oxy:s+a+pr,tok:a*TA}}
   const vac={av:cards.indeed.av+gAv+cards.li_new.av+cards.ind_ap.av+hAv,avLi:cards.li.av+cards.cci.av,via:cards.indeed.via+cards.gd.via+cards.li_new.via+cards.ind_ap.via+cards.hc.via};
   // 2. Empresas: entran por origen; la cobertura de cada tarjeta es la parte que pasa por ella; tope del actual sobre las únicas
   const inc={us:coUs+cards.gd.coUs+cards.li_new.coUs+cards.ind_ap.coUs,es:coEs+cards.gd.coEs+cards.li_new.coEs+cards.ind_ap.coEs,hc:cards.hc.co},N=sum(Object.values(inc));
@@ -361,7 +364,7 @@ function compute(st){
   const capD=CAPD*DH,capW=CAPD*(30-DH),lim=!mod&&any,same=!any?0:lim?Math.min(N,capD):N,wkend=lim?Math.min(Math.max(0,N-capD),capW):0;   // lo que pasa de 288 por día hábil se investiga el fin de semana, con atraso; lo que pasa del mes, en una cola que crece
   const emp={inc:N,inc_o:inc,inv:I,inv_o:inv,enr,sin:I-enr,work:I,queue:any?N*(1-rE):0,same,wkend,dIn:N/(DH*kS.es),q:q.us+q.es+q.hc,q_o:q,trab:(en.us*Q0.us+en.es*Q0.es)*(1-wT),qs:(en.us*QS0.us+en.es*QS0.es)*wT+en.hc*QS0.hc,dup:0,miss:any?0:N};
   cards.ia_vac={v:sum(['indeed','ind_ap','gd','li_new','hc'].map(k=>cards[k].av)),out:vac.via,tok:sum(['indeed','ind_ap','gd','li_new','hc'].map(k=>cards[k].tok))};
-  cards.ia_cli={v:cards.li.av+cards.cci.av,out:cards.li.av+cards.cci.av,tok:cards.li.tok+cards.cci.tok};
+  cards.ia_cli={v:cards.li.av+cards.cci.av,...(()=>{const n=(LI.av+CCI.det)*DH*kc,p=n>0?(cards.li.av+cards.cci.av)/n:0,w=(st.cli??CLI)*DH/5*p;return {out:w*VCL.via,mail:w*VCL.mail}})(),tok:cards.li.tok+cards.cci.tok};
   cards.ia_emp={v:f1+bdI,out:emp.q,tok:cards.emp_ap.tok+cards.emp_clay.tok+cards.emp_bd.tok,ap:f1,ag:agI,bdOk:fBd};
   // 3. Decisores, 4. Correo y 5. Teléfono: solo EE. UU. y España; el actual busca hasta 100 empresas por día
   const eD=q.us+q.es,onDa=cv.dec_ap>0,onDc=cv.dec_clay>0&&!onDa,onD=onDa||onDc,rD=mod||!onD||eD<=0?1:Math.min(1,CAP.dec/eD),Sd=onD?eD*rD:0,ppl=Sd*DEC.ppl,cw={us:eD>0?q.us/eD*Sd*(mod?APTA.us:1):0,es:eD>0?q.es/eD*Sd*(mod?APTA.es:1):0},Sc=cw.us+cw.es,pick=Sc*DEC.pick;   // cw: empresas en las que se pide contacto
@@ -481,21 +484,17 @@ const CARDS={
     ['Vacantes nuevas',`${d2(c.srch>0?c.av/c.srch:IND.av)} por búsqueda, el promedio de EE. UU. y España: estos países todavía no tienen medición propia.`],
     ['Viables','el 45,2% de las nuevas, el mismo promedio.'],['Empresas','0,50 por cada vacante viable (supuesto).'],...vOxy()])},
  li:{st:'cli',n:'LinkedIn · Apify',p:'Vacantes de clientes',
-  mu:()=>mt(['Muestra','Ejecuciones','Avisos','USD'],[['Semana del 20-nov','5','66','—'],['Noviembre (mapeo de producción)','13','—','0,28']],'Con 184 clientes: 0,36 avisos por cliente por semana. Se multiplica por los clientes de la tarjeta «Avisos de clientes».'),
   main:c=>[c.av,'avisos de clientes','Vacantes de LinkedIn de los clientes de Solvo.'],
   ms:c=>[['Recibe · ejecuciones',c.runs,'Una por día hábil, con el grupo de clientes de ese día.'],['Consumo · USD de uso en Apify',c.apify,'Apify cobra por resultado: crece con los clientes.','USD']],
   note:'No alimenta empresas ni decisores: son clientes actuales.',
   qe:'Vacantes de LinkedIn de los clientes actuales de Solvo, para avisar al vendedor. No entran al embudo de empresas nuevas.',
-  calc:c=>tb([['Ejecuciones',vol(c.runs*F)],[`${vol(S.cli)} clientes × 0,36 avisos por cliente por semana`,vol(c.av*F)]]),
-  src:()=>[['m','<b>USD 0,02 por ejecución con 184 clientes:</b> mapeo de consumo de producción, noviembre: 13 ejecuciones por USD 0,28. Apify cobra por resultado, así que crece con los clientes. Coincide con la prueba del 15-dic con el mismo actor (curious_coder): USD 0,001 por aviso.'],['m','<b>0,36 avisos por cliente por semana:</b> semana del 20-nov, 66 avisos en 5 ejecuciones con 184 clientes.'],['c','<b>Reparto:</b> cada cliente se consulta una vez por semana; cada día hábil va un grupo de la cartera (logs del 4 al 18-nov: cada cliente aparece siempre el mismo día de la semana).'],['c','<b>Análisis con IA:</b> cada aviso pasa por el mismo análisis que los de clientes nuevos (HUPEA-5.7, #99237), 2.800 tokens con gpt-6-luna (1.750 en el Modular).'],['c','<b>Apify</b> se comparte con Recruiter (USD 105 cada 30 días); esta tarjeta carga solo la parte de ventas.']]},
+  fic:c=>vFic(c,[['EE. UU.',S.cli/F,c.runs,c.av,c.cost]],[['Ejecuciones','una por día hábil, con un grupo de clientes distinto. Cada cliente se consulta una vez por semana.'],['Avisos nuevos','0,42 por cliente por semana, los que devuelve la búsqueda. Puede incluir alguno ya visto.'],['Dólares','Apify cobra USD 0,001 por aviso. Se suma la parte que le toca de la cuenta, que se comparte con Recruiter.']],['Clientes','Ejecuciones','Avisos nuevos','Costo en dólares'])},
  cci:{st:'cli',n:'Indeed · Oxylabs',p:'Vacantes de clientes',
-  mu:()=>mt(['Muestra','Días hábiles','Búsquedas','Detalles'],[['Logs del 4 al 18-nov','11','164','87']],'Con 184 clientes, cada uno consultado una vez por semana. Se multiplica por los clientes de la tarjeta «Avisos de clientes».'),
   main:c=>[c.av,'avisos de clientes','Vacantes nuevas de Indeed de los clientes de Solvo.'],
   ms:c=>[['Recibe · búsquedas',c.srch,'Una por semana por cliente con perfil de Indeed; cada día hábil va un grupo de la cartera.'],['Consumo · créditos de Oxylabs',c.oxy,'Búsquedas, detalle de cada aviso nuevo y perfiles de portal. Entran en el plan de la detección de vacantes.']],
   note:'No alimenta empresas ni decisores: son clientes actuales.',
   qe:'Vacantes de Indeed de los clientes actuales de Solvo, por la API de Oxylabs, para avisar al vendedor. Usa el mismo plan de Oxylabs que la detección de vacantes.',
-  calc:c=>tb([['Clientes',vol(S.cli)],['Búsquedas de vacantes',vol(c.srch*F)],['+ Detalle de cada aviso nuevo',vol(c.av*F)],['+ Perfiles de portal',vol(c.prof*F)],['=Créditos de Oxylabs (1 por consulta)',vol(c.oxy*F)],]),
-  src:()=>[['m','<b>Logs de producción del 4 al 18-nov</b>, con 184 clientes: 164 búsquedas de vacantes y 87 detalles en 11 días hábiles; 697 consultas de perfil en dos lunes (327 y 370) y 71 para el ID de LinkedIn.'],['c','<b>Por cliente y por semana:</b> 0,41 búsquedas (menos de la mitad de los clientes tiene perfil de Indeed), 0,21 avisos nuevos, 0,18 consultas para el ID de LinkedIn y 1,9 consultas de perfil los lunes. Cada cliente se consulta una vez por semana: cada día hábil va un grupo de unos 30.'],['c','<b>Clientes:</b> se toma el número de la tarjeta «Avisos de clientes»; 292 desde el 3-dic, antes 184 (informe de carga de producción).'],['s','<b>Perfiles:</b> deberían bajar a medida que se resuelvan; se usa el ritmo de noviembre.'],['c','<b>Análisis con IA:</b> cada aviso pasa por el mismo análisis que los de clientes nuevos (HUPEA-5.7, #99237), 2.800 tokens con gpt-6-luna (1.750 en el Modular). Los logs de noviembre no registran esos tokens: el flujo no los guarda.'],['c','<b>Costo:</b> lo que agrega a Oxylabs, más los tokens del análisis: nada mientras el consumo quepa en el plan y USD 1,30 por 1.000 créditos cuando lo pasa.']]},
+  fic:c=>vFic(c,[['EE. UU.',S.cli/F,c.srch,c.av,c.oxy,c.cost]],[['Búsquedas','0,40 por cliente por semana: solo se buscan los que tienen perfil en Indeed.'],['Avisos nuevos','0,23 por cliente por semana.'],['Créditos',`1 por búsqueda y 1 por aviso nuevo. Los otros ${vol(c.prof*F)} buscan el perfil de LinkedIn e Indeed de los clientes que no lo tienen; se repite cada lunes.`],['Dólares','entra en el plan de Oxylabs de la detección de vacantes: suma USD 1,30 por 1.000 créditos solo si el consumo pasa el plan.']],['Clientes','Búsquedas','Avisos nuevos','Créditos de Oxylabs','Costo en dólares'])},
  emp_ap:{st:'emp',n:'Apollo',p:'Empresas',
   get note(){return S.on.emp_bd&&S.bdm==='full'?'Apagada: Bright Data investiga en lugar de Apollo.':''},
   main:c=>[c.found,'empresas con datos','Empresas que Apollo encuentra y enriquece: tamaño, industria y sitio web.'],
@@ -573,18 +572,17 @@ const CARDS={
   qe:'La IA lleva cada aviso nuevo al formato único y decide si talento remoto lo puede cubrir.',
   fic:c=>{const C=R.cards,K=['indeed','ind_ap','gd','li_new'],x=(a)=>sum(K.map(k=>C[k][a]||0)),D=[[CN.us,x('avUs'),x('viaUs')],[CN.es,x('avEs'),x('viaEs')],...(C.hc.av>0?[['Contratación',C.hc.av,C.hc.via]]:[])];return vFic(c,D.map(([n,a,v])=>{const k=c.v>0?a/c.v:0;return [n,a,v,c.tok*k,c.cost*k]}),[['Vacantes nuevas','las que traen las fuentes prendidas.'],['Viables','las que se pueden cubrir en remoto.'],aTok(`${S.motor==='mod'?'1.750':'2.800'} por vacante`),aUsd],['Vacantes nuevas','Viables','Tokens (millones)','Costo en dólares'])}},
  ia_cli:{st:'cli',ai:1,n:'Análisis de avisos de clientes',p:'Clientes · IA',
-  main:c=>[c.out,'avisos analizados','Cada aviso de cliente pasa por el mismo análisis que los de clientes nuevos.'],
+  main:c=>[c.out,'vacantes viables','Las que se pueden cubrir en remoto. Cada aviso pasa por el mismo análisis que los de clientes nuevos.'],
   ms:c=>[['Recibe · avisos de clientes',c.v,'LinkedIn e Indeed.'],['Consumo · tokens de OpenAI',c.tok/1e6,`${S.motor==='mod'?'1.750':'2.800'} por aviso (gpt-6-luna).`,'M']],
-  qe:'La IA lleva cada aviso de cliente al formato único, igual que los de clientes nuevos (HUPEA-5.7).',
-  calc:c=>tb([['Avisos de clientes',vol(c.v*F)],[`× ${S.motor==='mod'?'1.750':'2.800'} tokens`,d2(c.tok*F/1e6,1)+' M']]),
-  src:()=>aiSrc()}
+  qe:'La IA revisa si cada aviso de cliente se puede cubrir en remoto, igual que en los de clientes nuevos. Solo los viables llegan al vendedor.',
+  fic:c=>vFic(c,[['EE. UU.',c.v,c.out,c.tok,c.cost]],[['Avisos nuevos','los de LinkedIn e Indeed.'],['Viables','0,26 por cliente por semana, las que llegaron en los correos al vendedor del 9-nov al 11-dic.'],aTok(`${S.motor==='mod'?'1.750':'2.800'} por aviso`),aUsd],['Avisos nuevos','Viables','Tokens (millones)','Costo en dólares'])}
 };
 const fch=s=>{const [,m,d]=s.split('-');return `${+d}-${['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'][m-1]}`};
 // Ficha de los servicios de vacantes: una fila por país y, debajo, cómo se calcula cada columna; las muestras están en analysis/prospect-engine/servicios
 const HCP=[['Colombia',9],['México',10],['Argentina',5],['Perú',8],['Filipinas',5]];
 const vFic=(c,rows,ex,H0)=>{const cr=c.oxy!==undefined,H=H0||['Búsquedas','Vacantes nuevas','Vacantes viables','Empresas nuevas',...(cr?['Costo en créditos']:[]),'Costo en dólares'],t=rows[0].map((x,i)=>i?sum(rows.map(r=>r[i])):'Total'),
   tr=(r,k)=>`<tr${k?' class="tot"':''}><th scope="row">${r[0]}</th>${r.slice(1).map((v,i)=>`<td>${i===r.length-2?(t[t.length-1]*F<10?usd(v*F):'USD '+g(v*F)):/millones/.test(H[i])?d2(v*F/1e6,1):vol(v*F)}</td>`).join('')}</tr>`;
-  return `<div class="vfw"><table class="vf"><thead><tr><th scope="col">País</th>${H.map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>tr(r)).join('')}${tr(t,1)}</tbody></table></div><h3>Cómo se calcula</h3><ul class="vx">${ex.map(([k,x])=>`<li><b>${k}:</b> ${x}</li>`).join('')}</ul>`};
+  return `<div class="vfw"><table class="vf"><thead><tr><th scope="col">País</th>${H.map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>tr(r)).join('')}${rows.length>1?tr(t,1):''}</tbody></table></div><h3>Cómo se calcula</h3><ul class="vx">${ex.map(([k,x])=>`<li><b>${k}:</b> ${x}</li>`).join('')}</ul>`};
 const ueRows=(c,k)=>['us','es'].map(p=>{const q=p==='us'?'Us':'Es',s=c['s'+q],a=c['av'+q],w=k?s+a:s,t=k?c.oxy:c.srch;return [CN[p],s,a,c['via'+q],c['co'+q],...(k?[w]:[]),t>0?c.cost*w/t:0]});   // el costo de la tarjeta, repartido por créditos o, en Apify, por búsquedas
 const vBus=o=>{const m=S.motor==='mod';return ['Búsquedas',`${o?'las mismas de Indeed. ':''}EE. UU., ${g(R.cat.us)} términos × ${S.loc.us} estados, ${m?'todos los días de lunes a sábado':'cada estado una vez por semana'}. España, ${g(R.cat.es)} términos × ${S.loc.es} ciudades, ${m?'de lunes a sábado':'todas cada día hábil'}.`]};
 const vNew=()=>['Vacantes nuevas',`las que trae cada posición activa en cada país, ${S.esc==='alto'?'con la corrección por los avisos que hoy se descartan como pagados (supuesto)':'al ritmo medido en producción'}. Si una vacante sale en varias posiciones, se cuenta una vez.${S.motor==='mod'?` El Modular trae ${fx(S.mx)} veces las del motor actual en EE. UU. y 1,23 en España.`:''}`];
@@ -649,11 +647,11 @@ function render(){F=PERIOD[S.per];R=compute(stx());triSel();
     <div class="big"><div><span class="num" data-tip="Avisos nuevos que la IA marca como viables en remoto." tabindex="0">${vol(V.via*F)}</span><small>viables ${per()}</small></div><div class="cost"><span class="num">${V.av>0?pc(V.via/V.av):'—'}</span><small>de los avisos</small></div></div>
     <ul class="ms"><li><span data-tip="Según cada posición activa en Indeed; en Glassdoor y LinkedIn, ajustados por sus títulos acordes." tabindex="0">EE. UU.</span><b>${vol(vu*F)}</b></li><li><span data-tip="Según cada posición activa en Indeed; en Glassdoor y LinkedIn, ajustados por sus títulos acordes." tabindex="0">España</span><b>${vol(ve*F)}</b></li><li><span data-tip="45,2% de los avisos nuevos, el promedio general de Indeed." tabindex="0">Países de contratación</span><b>${vol(C.hc.via*F)}</b></li></ul>
     <p class="dash">Empresas nuevas que pasan a investigación: ${vol(E.inc*F)}, con la tasa ${TQN[S.tq]} del ${R.rt.q} de 2027</p></article>`;
-  const cs=`<article class="card sum" data-k="cli_sum"><div class="ct"><h3><small>Lo que deja la etapa</small>Avisos de clientes</h3></div>
+  const cs=`<article class="card sum" data-k="cli_sum"><div class="ct"><h3><small>Lo que deja la etapa</small>Vacantes para el vendedor</h3></div>
     <div class="cov"><label for="ncli">Clientes</label><input type="number" id="ncli" data-cli="1" min="0" step="1" inputmode="numeric" value="${S.cli}"></div>
-    <div class="big"><div><span class="num" data-tip="Vacantes nuevas de los clientes de Solvo en LinkedIn e Indeed." tabindex="0">${vol(V.avLi*F)}</span><small>avisos ${per()}</small></div><div class="cost"><span class="num" data-tip="Su parte de Apify, Oxylabs y OpenAI." tabindex="0">${usd((C.li.cost+C.cci.cost+C.ia_cli.cost)*F)}</span><small>${per()}</small></div></div>
-    <ul class="ms"><li><span data-tip="Apify, una ejecución por día hábil con el grupo de clientes de ese día." tabindex="0">LinkedIn</span><b>${vol(C.li.av*F)}</b></li><li><span data-tip="Oxylabs, una búsqueda por semana por cliente con perfil de Indeed." tabindex="0">Indeed</span><b>${vol(C.cci.av*F)}</b></li></ul>
-    <p class="dash">Llegan al vendedor asignado en un correo por cliente. No pasan a Empresas ni a Decisores.</p></article>`;
+    <div class="big"><div><span class="num" data-tip="Vacantes de clientes que la IA marca como viables en remoto." tabindex="0">${vol(C.ia_cli.out*F)}</span><small>viables ${per()}</small></div><div class="cost"><span class="num" data-tip="Su parte de Apify, Oxylabs y OpenAI." tabindex="0">${usd((C.li.cost+C.cci.cost+C.ia_cli.cost)*F)}</span><small>${per()}</small></div></div>
+    <ul class="ms"><li><span data-tip="Apify, una ejecución por día hábil con el grupo de clientes de ese día." tabindex="0">Avisos de LinkedIn</span><b>${vol(C.li.av*F)}</b></li><li><span data-tip="Oxylabs, una búsqueda por semana por cliente con perfil de Indeed." tabindex="0">Avisos de Indeed</span><b>${vol(C.cci.av*F)}</b></li><li><span data-tip="Uno por cliente, con sus vacantes viables. Un cliente sin viables no genera correo." tabindex="0">Correos al vendedor</span><b>${vol(C.ia_cli.mail*F)}</b></li></ul>
+    <p class="dash">Solo las viables llegan al vendedor asignado. No pasan a Empresas ni a Decisores.</p></article>`;
   const bar=(v,cap)=>`<div class="meter" role="img" aria-label="${pc(cap?Math.min(1,v/cap):0)} del tope"><i style="width:${Math.min(100,cap?v/cap*100:0)}%"></i></div>`;
   const qo=E.q_o,es=`<article class="card sum" data-k="emp_sum"><div class="ct"><h3><small>Lo que deja la etapa</small>Empresas que califican</h3></div>
     <div class="cov"><label for="szq">Tamaño</label><select id="szq" data-szq="1"><option value="500" ${S.sz===500?'selected':''}>30 a 500 (ideal)</option><option value="1000" ${S.sz===1000?'selected':''}>Sumar 500 a 1.000</option></select></div>
@@ -682,7 +680,7 @@ function render(){F=PERIOD[S.per];R=compute(stx());triSel();
    sec(4,'Correo',`pedidos <b>${vol(D.pick*F)}</b> → encontrados <b>${vol(D.found*F)}</b> → decisores con correo <b>${vol(D.dm*F)}</b>`,[],['mail_ap','mail_clay','mail_hun'],msum)+
    sec(5,'Teléfono',`pedidos <b>${vol(D.phReq*F)}</b> → entregados <b>${vol(D.del*F)}</b> → con número <b>${vol(D.ph*F)}</b> → empresas listas <b>${vol(D.li*F)}</b>`,[],['ph_ap','ph_casc','ph_clay'],psum+lsum)+
    sec(6,'Resultados',`con ${pc(S.contact)} de contactabilidad`,[],[],rc)+
-   sec(0,'Clientes actuales',`<b>${vol(V.avLi*F)}</b> avisos de clientes · no entran al embudo`,[],['li','cci','ia_cli'],cs);
+   sec(0,'Clientes actuales',`<b>${vol(V.avLi*F)}</b> avisos nuevos → viables <b>${vol(R.cards.ia_cli.out*F)}</b> → correos <b>${vol(R.cards.ia_cli.mail*F)}</b> · no entran al embudo`,[],['li','cci','ia_cli'],cs);
   if(drKey)drFill(drKey)}
 // ---------- Panel ----------
 function drFill(k){const P=R.stages,c=R.cards[k];let t,sub,h;
